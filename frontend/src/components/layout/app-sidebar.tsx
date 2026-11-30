@@ -38,7 +38,6 @@ import {
   Mail,
   ScrollText,
   HardDrive,
-  XCircle,
   Settings,
 } from "lucide-react";
 
@@ -128,20 +127,14 @@ const navByRole: Record<string, NavGroup[]> = {
       { label: "Dashboard inventario", href: "/inventario", icon: LayoutDashboard },
     ]},
     { group: "Activos TI", items: [
-      { label: "Lista de activos", href: "/inventario", icon: Monitor },
       { label: "Registrar nuevo equipo", href: "/inventario/nuevo", icon: PlusCircle },
-      { label: "Dar de baja activo", href: "/inventario?action=decommission", icon: XCircle },
     ]},
     { group: "Mantenimiento", items: [
+      { label: "Mantenimientos", href: "/inventario/mantenimiento", icon: Calendar },
       { label: "Registrar mantenimiento", href: "/inventario/mantenimiento/nuevo", icon: Wrench },
-      { label: "Calendario", href: "/inventario/mantenimiento", icon: Calendar },
     ]},
     { group: "Responsables", items: [
       { label: "Cuentadantes", href: "/inventario?tab=holders", icon: User },
-    ]},
-    { group: "Analítica", items: [
-      { label: "Activos por sede", href: "/inventario?tab=by-campus", icon: Building2 },
-      { label: "Historial mantenimientos", href: "/inventario/mantenimiento", icon: ScrollText },
     ]},
   ],
   admin: [
@@ -167,8 +160,12 @@ const navByRole: Record<string, NavGroup[]> = {
     ]},
     { group: "Todo el Sistema", items: [
       { label: "Tickets", href: "/lider/tickets", icon: Ticket },
-      { label: "Inventario", href: "/lider/inventario", icon: Monitor },
       { label: "Reportes", href: "/admin/reportes", icon: LayoutDashboard },
+    ]},
+    { group: "Inventario", items: [
+      { label: "Lista de activos", href: "/inventario", icon: Monitor },
+      { label: "Nuevo activo", href: "/inventario/nuevo", icon: PlusCircle },
+      { label: "Mantenimientos", href: "/inventario/mantenimiento", icon: Wrench },
     ]},
   ],
 };

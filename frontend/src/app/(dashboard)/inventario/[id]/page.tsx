@@ -1,13 +1,17 @@
 'use client';
 
-import { use } from 'react';
+import { use, useState } from 'react';
 import Link from 'next/link';
-import { Laptop, Monitor, Printer } from 'lucide-react';
-import { useAsset } from '@/hooks/use-assets';
+import { Laptop, Monitor, Printer, Pencil, X } from 'lucide-react';
+import { useAsset, useUpdateAsset } from '@/hooks/use-assets';
+import type { AssetCategory, AssetStatus } from '@/types/asset';
 import { useMaintenances } from '@/hooks/use-maintenances';
-import { ASSET_STATUS_CONFIG } from '@/lib/constants';
+import { useUsers } from '@/hooks/use-users';
+import { useAuthStore } from '@/stores/auth-store';
+import { ASSET_STATUS_CONFIG, CAMPUSES } from '@/lib/constants';
+import { parseLocalDate } from '@/lib/utils';
 import { format } from 'date-fns';
-import { es } from 'date-fns/locale';
+import { toast } from 'sonner';
 
 const MAINT_TYPE_LABELS: Record<string, string> = {
   preventive: 'Preventivo',
@@ -16,11 +20,84 @@ const MAINT_TYPE_LABELS: Record<string, string> = {
   cleaning: 'Limpieza',
 };
 
+const CATEGORY_OPTIONS = [
+  { value: 'pc', label: 'PC' },
+  { value: 'laptop', label: 'Laptop' },
+  { value: 'printer', label: 'Impresora' },
+  { value: 'server', label: 'Servidor' },
+  { value: 'router', label: 'Router' },
+  { value: 'switch', label: 'Switch' },
+  { value: 'monitor', label: 'Monitor' },
+  { value: 'projector', label: 'Proyector' },
+  { value: 'other', label: 'Otro' },
+];
+
+const STATUS_OPTIONS = [
+  { value: 'new', label: 'Nuevo' },
+  { value: 'operational', label: 'Operativo' },
+  { value: 'damaged', label: 'Averiado' },
+  { value: 'in_repair', label: 'En reparación' },
+  { value: 'decommissioned', label: 'Dado de baja' },
+];
+
+const CAN_EDIT_ROLES = ['inventory_manager', 'admin', 'it_leader'];
+
 export default function DetalleActivoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const assetId = Number(id);
-  const { data: asset, isLoading } = useAsset(assetId);
-  const { data: maintenancesData } = useMaintenances({ asset_id: assetId, per_page: 20 });
+  const numericId = Number(id);
+  const isValidId = !isNaN(numericId) && numericId > 0;
+
+  const { data: asset, isLoading, isError, error } = useAsset(isValidId ? numericId : 0);
+  const { data: maintenancesData } = useMaintenances({ asset_id: numericId, per_page: 20 });
+  const updateAsset = useUpdateAsset();
+  const { user } = useAuthStore();
+  const canEdit = CAN_EDIT_ROLES.includes(user?.role || '');
+
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+
+  // Fetch holders (asset_holder role) for the edit form
+  const { data: holdersData } = useUsers({ role: 'asset_holder', per_page: 100 });
+
+  if (!isValidId) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de activo valido.</p>
+        <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
+      </div>
+    );
+  }
+
+  if (isError) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    if (status === 404) {
+      return (
+        <div className="max-w-2xl mx-auto text-center py-20">
+          <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Activo no encontrado</h2>
+          <p className="text-sm text-[var(--muted)] mb-6">No existe un activo con el ID #{numericId}.</p>
+          <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
+        </div>
+      );
+    }
+    if (status === 403) {
+      return (
+        <div className="max-w-2xl mx-auto text-center py-20">
+          <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Acceso denegado</h2>
+          <p className="text-sm text-[var(--muted)] mb-6">No tienes permisos para ver este activo.</p>
+          <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
+        </div>
+      );
+    }
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Error al cargar</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">Ocurrio un error inesperado al cargar el activo.</p>
+        <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
+      </div>
+    );
+  }
 
   if (isLoading || !asset) {
     return (
@@ -36,6 +113,55 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
 
   const sCfg = ASSET_STATUS_CONFIG[asset.status as keyof typeof ASSET_STATUS_CONFIG];
   const maintenances = maintenancesData?.data || [];
+
+  const startEditing = () => {
+    setForm({
+      name: asset.name || '',
+      brand: asset.brand || '',
+      model: asset.model || '',
+      serial: asset.serial || '',
+      category: asset.category || '',
+      status: asset.status || '',
+      campus: asset.campus || '',
+      location: asset.location || '',
+      holder_id: String(asset.holder_id || ''),
+      purchase_date: asset.purchase_date || '',
+      warranty_expiry: asset.warranty_expiry || '',
+    });
+    setEditing(true);
+  };
+
+  const handleSave = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      await updateAsset.mutateAsync({
+        id: numericId,
+        name: form.name,
+        brand: form.brand,
+        model: form.model,
+        serial: form.serial,
+        category: form.category as AssetCategory,
+        status: form.status as AssetStatus,
+        campus: form.campus,
+        location: form.location,
+        holder_id: form.holder_id ? Number(form.holder_id) : null,
+        purchase_date: form.purchase_date || null,
+        warranty_expiry: form.warranty_expiry || null,
+      });
+      toast.success('Activo actualizado correctamente');
+      setEditing(false);
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Error al actualizar el activo';
+      toast.error(msg);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const updateField = (field: string, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
 
   return (
     <div>
@@ -60,10 +186,92 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
             </div>
           </div>
         </div>
-        <Link href={`/inventario/mantenimiento/nuevo?asset_id=${asset.id}`} className="nw-btn primary">
-          Registrar Mantenimiento
-        </Link>
+        <div className="flex items-center gap-2">
+          {canEdit && !editing && (
+            <button onClick={startEditing} className="nw-btn flex items-center gap-2">
+              <Pencil className="w-4 h-4" />
+              Editar
+            </button>
+          )}
+          <Link href={`/inventario/mantenimiento/nuevo?asset_id=${asset.id}`} className="nw-btn primary">
+            Registrar Mantenimiento
+          </Link>
+        </div>
       </div>
+
+      {/* Edit Form */}
+      {editing && (
+        <div className="nw-card card-pad mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-semibold text-lg text-[var(--ink)]">Editar Activo</h2>
+            <button onClick={() => setEditing(false)} className="text-[var(--muted)] hover:text-[var(--ink)]">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="form-grid">
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Nombre</label>
+              <input className="nw-input" value={form.name} onChange={(e) => updateField('name', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Marca</label>
+              <input className="nw-input" value={form.brand} onChange={(e) => updateField('brand', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Modelo</label>
+              <input className="nw-input" value={form.model} onChange={(e) => updateField('model', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Serial</label>
+              <input className="nw-input" value={form.serial} onChange={(e) => updateField('serial', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Categoria</label>
+              <select className="nw-input" value={form.category} onChange={(e) => updateField('category', e.target.value)}>
+                {CATEGORY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Estado</label>
+              <select className="nw-input" value={form.status} onChange={(e) => updateField('status', e.target.value)}>
+                {STATUS_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Sede</label>
+              <select className="nw-input" value={form.campus} onChange={(e) => updateField('campus', e.target.value)}>
+                <option value="">Seleccionar sede</option>
+                {CAMPUSES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Ubicacion</label>
+              <input className="nw-input" value={form.location} onChange={(e) => updateField('location', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Cuentadante</label>
+              <select className="nw-input" value={form.holder_id} onChange={(e) => updateField('holder_id', e.target.value)}>
+                <option value="">Sin asignar</option>
+                {holdersData?.data?.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
+              </select>
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Fecha de compra</label>
+              <input type="date" className="nw-input" value={form.purchase_date} onChange={(e) => updateField('purchase_date', e.target.value)} />
+            </div>
+            <div className="field">
+              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Vencimiento garantia</label>
+              <input type="date" className="nw-input" value={form.warranty_expiry} onChange={(e) => updateField('warranty_expiry', e.target.value)} />
+            </div>
+          </div>
+          <div className="flex justify-end gap-3 mt-6">
+            <button onClick={() => setEditing(false)} className="nw-btn">Cancelar</button>
+            <button onClick={handleSave} disabled={saving} className="nw-btn primary disabled:opacity-50">
+              {saving ? 'Guardando...' : 'Guardar cambios'}
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         {/* Technical Info */}
@@ -78,8 +286,8 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
                 { label: 'Serial', value: asset.serial },
                 { label: 'Sede', value: asset.campus },
                 { label: 'Ubicación', value: `${asset.floor || ''} ${asset.location || ''}`.trim() || '-' },
-                { label: 'Fecha Compra', value: asset.purchase_date ? format(new Date(asset.purchase_date), 'dd/MM/yyyy') : '-' },
-                { label: 'Garantía', value: asset.warranty_expiry ? format(new Date(asset.warranty_expiry), 'dd/MM/yyyy') : 'Sin garantía' },
+                { label: 'Fecha Compra', value: asset.purchase_date ? format(parseLocalDate(asset.purchase_date), 'dd/MM/yyyy') : '-' },
+                { label: 'Garantía', value: asset.warranty_expiry ? format(parseLocalDate(asset.warranty_expiry), 'dd/MM/yyyy') : 'Sin garantía' },
               ].map(item => (
                 <div key={item.label}>
                   <p className="text-xs text-[var(--muted)] uppercase tracking-wide">{item.label}</p>
@@ -153,14 +361,14 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
               {asset.next_maintenance && (
                 <div>
                   <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Próximo Mantenimiento</p>
-                  <p className="text-sm font-medium text-[var(--ink)] mt-1">{format(new Date(asset.next_maintenance), 'dd/MM/yyyy')}</p>
+                  <p className="text-sm font-medium text-[var(--ink)] mt-1">{format(parseLocalDate(asset.next_maintenance), 'dd/MM/yyyy')}</p>
                 </div>
               )}
               {asset.warranty_expiry && (
                 <div>
                   <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Garantía</p>
-                  <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${new Date(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
-                    {new Date(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'}
+                  <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${parseLocalDate(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
+                    {parseLocalDate(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'}
                   </span>
                 </div>
               )}

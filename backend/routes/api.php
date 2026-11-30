@@ -126,7 +126,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('maintenances', [MaintenanceController::class, 'index']);
         Route::get('maintenances/{maintenance}', [MaintenanceController::class, 'show']);
     });
-    Route::middleware(['role:admin|it_leader|technician|inventory_manager'])->group(function () {
+    Route::middleware(['role:admin|it_leader|inventory_manager'])->group(function () {
         Route::post('maintenances', [MaintenanceController::class, 'store']);
         Route::put('maintenances/{maintenance}', [MaintenanceController::class, 'update']);
         Route::delete('maintenances/{maintenance}', [MaintenanceController::class, 'destroy']);

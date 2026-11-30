@@ -34,22 +34,35 @@ class AssetController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        if ($request->has('serial')) {
+            $request->merge(['serial' => strtoupper(trim($request->serial))]);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'category' => 'required|string|in:pc,laptop,printer,server,router,switch,monitor,projector,other',
-            'brand' => 'nullable|string|max:100',
-            'model' => 'nullable|string|max:100',
-            'serial' => 'nullable|string|max:100|unique:assets,serial',
-            'purchase_date' => 'nullable|date',
-            'campus' => 'nullable|string|max:100',
+            'brand' => 'required|string|max:100',
+            'model' => 'required|string|max:100',
+            'serial' => 'required|string|max:100|unique:assets,serial',
+            'purchase_date' => 'nullable|date|before_or_equal:today',
+            'campus' => 'required|string|max:100|in:Bucaramanga,Piedecuesta,Barrancabermeja,Yopal,Velez,Charala',
             'floor' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'holder_id' => 'nullable|exists:users,id',
-            'status' => 'nullable|string|in:new,operational,damaged,decommissioned,retired',
+            'status' => 'nullable|string|in:new,operational',
             'specs' => 'nullable|array',
             'warranty_expiry' => 'nullable|date',
             'next_maintenance' => 'nullable|date',
             'notes' => 'nullable|string',
+        ], [
+            'brand.required' => 'El campo marca es obligatorio.',
+            'model.required' => 'El campo modelo es obligatorio.',
+            'serial.required' => 'El campo serial es obligatorio.',
+            'serial.unique' => 'Ya existe un equipo con este número de serial.',
+            'campus.required' => 'El campo sede es obligatorio.',
+            'campus.in' => 'La sede seleccionada no es válida.',
+            'purchase_date.before_or_equal' => 'La fecha de compra no puede ser futura.',
+            'status.in' => 'Al crear un activo, el estado solo puede ser "new" u "operational".',
         ]);
 
         $asset = Asset::create($validated);
@@ -73,22 +86,30 @@ class AssetController extends Controller
 
     public function update(Request $request, Asset $asset): JsonResponse
     {
+        if ($request->has('serial')) {
+            $request->merge(['serial' => strtoupper(trim($request->serial))]);
+        }
+
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
             'category' => 'sometimes|string|in:pc,laptop,printer,server,router,switch,monitor,projector,other',
-            'brand' => 'nullable|string|max:100',
-            'model' => 'nullable|string|max:100',
-            'serial' => 'nullable|string|max:100|unique:assets,serial,'.$asset->id,
-            'purchase_date' => 'nullable|date',
-            'campus' => 'nullable|string|max:100',
+            'brand' => 'sometimes|string|max:100',
+            'model' => 'sometimes|string|max:100',
+            'serial' => 'sometimes|string|max:100|unique:assets,serial,'.$asset->id,
+            'purchase_date' => 'nullable|date|before_or_equal:today',
+            'campus' => 'nullable|string|max:100|in:Bucaramanga,Piedecuesta,Barrancabermeja,Yopal,Velez,Charala',
             'floor' => 'nullable|string|max:50',
             'location' => 'nullable|string|max:255',
             'holder_id' => 'nullable|exists:users,id',
-            'status' => 'nullable|string|in:new,operational,damaged,decommissioned,retired',
+            'status' => 'nullable|string|in:new,operational,in_repair,damaged,decommissioned,retired',
             'specs' => 'nullable|array',
             'warranty_expiry' => 'nullable|date',
             'next_maintenance' => 'nullable|date',
             'notes' => 'nullable|string',
+        ], [
+            'serial.unique' => 'Ya existe un equipo con este número de serial.',
+            'campus.in' => 'La sede seleccionada no es válida.',
+            'purchase_date.before_or_equal' => 'La fecha de compra no puede ser futura.',
         ]);
 
         $asset->update($validated);

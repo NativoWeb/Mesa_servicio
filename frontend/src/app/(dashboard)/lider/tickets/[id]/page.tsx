@@ -31,8 +31,10 @@ async function handleDownload(attachmentId: number, fileName: string) {
 
 export default function LiderTicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const ticketId = Number(id);
-  const { data: ticket, isLoading } = useTicket(ticketId);
+  const numericId = Number(id);
+  const isValidId = !isNaN(numericId) && numericId > 0;
+  const ticketId = numericId;
+  const { data: ticket, isLoading, isError, error } = useTicket(isValidId ? ticketId : 0);
   const updateTicket = useUpdateTicket();
   const { data: commentsData } = useComments('tickets', ticketId);
   const createComment = useCreateComment('tickets', ticketId);
@@ -44,6 +46,31 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
   const [isInternal, setIsInternal] = useState(true);
   const [showLinkAsset, setShowLinkAsset] = useState(false);
   const [linkingAsset, setLinkingAsset] = useState(false);
+
+  if (!isValidId) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
+        <Link href="/lider/tickets" className="nw-btn primary">Volver a tickets</Link>
+      </div>
+    );
+  }
+
+  if (isError) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
+          {status === 404 ? 'Ticket no encontrado' : status === 403 ? 'Acceso denegado' : 'Error al cargar'}
+        </h2>
+        <p className="text-sm text-[var(--muted)] mb-6">
+          {status === 404 ? `No existe un ticket con el ID #${numericId}.` : status === 403 ? 'No tienes permisos para ver este ticket.' : 'Ocurrio un error inesperado.'}
+        </p>
+        <Link href="/lider/tickets" className="nw-btn primary">Volver a tickets</Link>
+      </div>
+    );
+  }
 
   if (isLoading || !ticket) {
     return (
@@ -132,7 +159,23 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
           </div>
 
           {/* Status Update */}
-          {ticket.status !== 'closed' && (
+          {ticket.status === 'closed' ? (
+            <div className="nw-card p-5">
+              <h3 className="font-semibold text-[var(--ink)] text-sm mb-3">Ticket Cerrado</h3>
+              <p className="text-sm text-[var(--muted)] mb-3">Este ticket fue cerrado. Puedes reabrirlo si es necesario.</p>
+              <button
+                onClick={() => {
+                  updateTicket.mutateAsync({ id: ticketId, status: 'open' })
+                    .then(() => toast.success('Ticket reabierto'))
+                    .catch(() => toast.error('Error al reabrir el ticket'));
+                }}
+                disabled={updateTicket.isPending}
+                className="nw-btn w-full disabled:opacity-50"
+              >
+                {updateTicket.isPending ? 'Reabriendo...' : 'Reabrir ticket'}
+              </button>
+            </div>
+          ) : (
             <div className="nw-card p-5">
               <h3 className="font-semibold text-[var(--ink)] text-sm mb-3">Cambiar Estado</h3>
               <div className="flex gap-2">

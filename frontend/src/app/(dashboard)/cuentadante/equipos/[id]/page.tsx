@@ -6,6 +6,7 @@ import { Monitor } from 'lucide-react';
 import { useAsset } from '@/hooks/use-assets';
 import { useMaintenances } from '@/hooks/use-maintenances';
 import { ASSET_STATUS_CONFIG } from '@/lib/constants';
+import { parseLocalDate } from '@/lib/utils';
 import { format } from 'date-fns';
 
 const MAINT_TYPE_LABELS: Record<string, string> = {
@@ -17,9 +18,36 @@ const MAINT_TYPE_LABELS: Record<string, string> = {
 
 export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const assetId = Number(id);
-  const { data: asset, isLoading } = useAsset(assetId);
+  const numericId = Number(id);
+  const isValidId = !isNaN(numericId) && numericId > 0;
+  const assetId = numericId;
+  const { data: asset, isLoading, isError, error } = useAsset(isValidId ? assetId : 0);
   const { data: maintenancesData } = useMaintenances({ asset_id: assetId, per_page: 20 });
+
+  if (!isValidId) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de equipo valido.</p>
+        <Link href="/cuentadante" className="nw-btn primary">Volver a mis equipos</Link>
+      </div>
+    );
+  }
+
+  if (isError) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
+          {status === 404 ? 'Equipo no encontrado' : status === 403 ? 'Acceso denegado' : 'Error al cargar'}
+        </h2>
+        <p className="text-sm text-[var(--muted)] mb-6">
+          {status === 404 ? `No existe un equipo con el ID #${numericId}.` : status === 403 ? 'No tienes permisos para ver este equipo.' : 'Ocurrio un error inesperado.'}
+        </p>
+        <Link href="/cuentadante" className="nw-btn primary">Volver a mis equipos</Link>
+      </div>
+    );
+  }
 
   if (isLoading || !asset) {
     return (
@@ -47,12 +75,12 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
       </div>
 
       {/* Maintenance Alert */}
-      {asset.next_maintenance && new Date(asset.next_maintenance) <= new Date(Date.now() + 30 * 86400000) && (
+      {asset.next_maintenance && parseLocalDate(asset.next_maintenance) <= new Date(Date.now() + 30 * 86400000) && (
         <div className="banner warn mb-6 flex items-center gap-3">
           <span className="text-[var(--med)] text-xl">&#9888;</span>
           <div>
             <p className="text-sm font-semibold text-[var(--med)]">Mantenimiento Programado</p>
-            <p className="text-sm text-[var(--med)]">Próximo mantenimiento: {format(new Date(asset.next_maintenance), 'dd/MM/yyyy')}</p>
+            <p className="text-sm text-[var(--med)]">Próximo mantenimiento: {format(parseLocalDate(asset.next_maintenance), 'dd/MM/yyyy')}</p>
           </div>
         </div>
       )}
@@ -85,7 +113,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
                 { label: 'Marca', value: asset.brand },
                 { label: 'Modelo', value: asset.model },
                 { label: 'Serial', value: asset.serial },
-                { label: 'Fecha Compra', value: asset.purchase_date ? format(new Date(asset.purchase_date), 'dd/MM/yyyy') : '-' },
+                { label: 'Fecha Compra', value: asset.purchase_date ? format(parseLocalDate(asset.purchase_date), 'dd/MM/yyyy') : '-' },
                 { label: 'Ubicación', value: `${asset.campus}${asset.location ? ', ' + asset.location : ''}` },
               ].map((item) => (
                 <div key={item.label}>
@@ -133,8 +161,8 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
               {asset.warranty_expiry && (
                 <div>
                   <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Garantía</p>
-                  <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${new Date(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
-                    {new Date(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'} - {format(new Date(asset.warranty_expiry), 'dd/MM/yyyy')}
+                  <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${parseLocalDate(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
+                    {parseLocalDate(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'} - {format(parseLocalDate(asset.warranty_expiry), 'dd/MM/yyyy')}
                   </span>
                 </div>
               )}

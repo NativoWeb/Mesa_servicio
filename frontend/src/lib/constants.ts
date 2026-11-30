@@ -17,6 +17,7 @@ export const ASSET_STATUS_CONFIG = {
   new: { label: 'Nuevo', color: 'bg-[#e6f0f8] text-[#2d76b0]' },
   operational: { label: 'Operativo', color: 'bg-[#e5f4ea] text-[#2f8f57]' },
   damaged: { label: 'Averiado', color: 'bg-[#fdeceb] text-[#cf3b35]' },
+  in_repair: { label: 'En Reparación', color: 'bg-[#fdf0e6] text-[#e2742a]' },
   decommissioned: { label: 'Dado de Baja', color: 'bg-[#eef2ec] text-[#66756c]' },
   retired: { label: 'Retirado', color: 'bg-[#eef2ec] text-[#94a199]' },
 } as const;

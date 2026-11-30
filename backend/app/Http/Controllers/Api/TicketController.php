@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Api;
 use App\Events\TicketUpdated;
 use App\Http\Controllers\Controller;
 use App\Models\Ticket;
+use App\Models\TicketEvent;
 use App\Services\NotificationService;
 use App\Services\SlaService;
 use App\Services\TicketAssignmentService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
@@ -25,6 +27,10 @@ class TicketController extends Controller
     {
         $user = $request->user();
         $role = $user->roles->first()?->name;
+
+        if ($role === 'inventory_manager') {
+            throw new AccessDeniedHttpException('El rol inventario no tiene acceso a tickets.');
+        }
 
         $tickets = Ticket::with(['requester', 'assignedUser', 'asset'])
             ->when(in_array($role, ['end_user', 'asset_holder']), fn ($q) => $q->where('requester_id', $user->id))
@@ -47,8 +53,12 @@ class TicketController extends Controller
         $user = $request->user();
         $role = $user->roles->first()?->name;
 
-        if (in_array($role, ['admin', 'it_leader', 'inventory_manager'])) {
+        if (in_array($role, ['admin', 'it_leader'])) {
             return;
+        }
+
+        if ($role === 'inventory_manager') {
+            throw new AccessDeniedHttpException('El rol inventario no tiene acceso a tickets.');
         }
 
         if (in_array($role, ['end_user', 'asset_holder']) && $ticket->requester_id !== $user->id) {
@@ -62,6 +72,12 @@ class TicketController extends Controller
 
     public function store(Request $request): JsonResponse
     {
+        $role = $request->user()->roles->first()?->name;
+
+        if ($role === 'inventory_manager') {
+            throw new AccessDeniedHttpException('El rol inventario no tiene acceso a tickets.');
+        }
+
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
@@ -77,6 +93,13 @@ class TicketController extends Controller
 
         $ticket = Ticket::create($validated);
 
+        TicketEvent::create([
+            'ticket_id' => $ticket->id,
+            'user_id' => $request->user()->id,
+            'event_type' => 'created',
+            'description' => 'Ticket creado.',
+        ]);
+
         // Calcular deadline SLA según la prioridad del ticket
         $this->slaService->calculateDeadline($ticket);
 
@@ -84,6 +107,24 @@ class TicketController extends Controller
         $assignedTechnician = $this->assignmentService->autoAssign($ticket);
         if ($assignedTechnician) {
             $ticket->update(['status' => 'in_progress']);
+
+            TicketEvent::create([
+                'ticket_id' => $ticket->id,
+                'user_id' => $request->user()->id,
+                'event_type' => 'assigned',
+                'new_value' => (string) $ticket->assigned_to,
+                'description' => 'Técnico asignado automáticamente.',
+            ]);
+
+            TicketEvent::create([
+                'ticket_id' => $ticket->id,
+                'user_id' => $request->user()->id,
+                'event_type' => 'status_changed',
+                'old_value' => 'open',
+                'new_value' => 'in_progress',
+                'description' => 'Estado cambió de "open" a "in_progress" por asignación automática.',
+            ]);
+
             $this->notificationService->notifyTicketAssignment($ticket->fresh('assignedUser'));
         }
 
@@ -115,6 +156,20 @@ class TicketController extends Controller
             'events.user',
         ]);
 
+        if (in_array($role, ['end_user', 'asset_holder'])) {
+            $hiddenFields = ['email', 'campus', 'department', 'phone', 'roles'];
+            $ticket->assignedUser?->makeHidden($hiddenFields);
+            $ticket->requester?->makeHidden($hiddenFields);
+            $ticket->escalatedUser?->makeHidden($hiddenFields);
+
+            foreach ($ticket->comments as $comment) {
+                $comment->user?->makeHidden($hiddenFields);
+            }
+            foreach ($ticket->events as $event) {
+                $event->user?->makeHidden($hiddenFields);
+            }
+        }
+
         return response()->json($ticket);
     }
 
@@ -124,6 +179,10 @@ class TicketController extends Controller
 
         $user = $request->user();
         $role = $user->roles->first()?->name;
+
+        if ($role === 'inventory_manager') {
+            throw new AccessDeniedHttpException('El rol inventario no tiene acceso a tickets.');
+        }
 
         $validated = $request->validate([
             'title' => 'sometimes|string|max:255',
@@ -139,29 +198,74 @@ class TicketController extends Controller
             'escalation_reason' => 'nullable|string',
         ]);
 
-        // end_user solo puede editar título, descripción y ubicación de sus tickets abiertos
+        // end_user puede editar título, descripción, ubicación y reabrir tickets cerrados
         if ($role === 'end_user') {
-            $validated = array_intersect_key($validated, array_flip(['title', 'description', 'location']));
+            $allowed = ['title', 'description', 'location'];
+            if (isset($validated['status']) && $validated['status'] === 'open' && $ticket->status->value === 'closed') {
+                $allowed[] = 'status';
+            }
+            $validated = array_intersect_key($validated, array_flip($allowed));
         }
 
-        $oldStatus = $ticket->status->value;
+        // technician solo puede cambiar status (limitado) y escalation_reason
+        if ($role === 'technician') {
+            $validated = array_intersect_key($validated, array_flip(['status', 'escalation_reason']));
+            if (isset($validated['status']) && ! in_array($validated['status'], ['in_progress', 'pending', 'escalated'])) {
+                $validated = array_diff_key($validated, ['status' => true]);
+            }
+        }
+
+        // Capturar valores anteriores para registrar eventos
+        $oldValues = [
+            'status' => $ticket->status->value,
+            'assigned_to' => $ticket->assigned_to,
+            'priority' => $ticket->priority?->value ?? $ticket->priority,
+            'escalated_to' => $ticket->escalated_to,
+        ];
 
         if (isset($validated['status'])) {
-            if ($validated['status'] === 'closed' && $oldStatus !== 'closed') {
+            if ($validated['status'] === 'closed' && $oldValues['status'] !== 'closed') {
                 $validated['closed_at'] = now();
-            } elseif ($validated['status'] !== 'closed' && $oldStatus === 'closed') {
+            } elseif ($validated['status'] !== 'closed' && $oldValues['status'] === 'closed') {
                 $validated['closed_at'] = null;
             }
         }
 
-        $ticket->update($validated);
+        DB::transaction(function () use ($ticket, $validated, $oldValues, $user) {
+            $ticket->update($validated);
+
+            $eventMap = [
+                'status' => 'status_changed',
+                'assigned_to' => 'assigned',
+                'priority' => 'priority_changed',
+                'escalated_to' => 'escalated',
+            ];
+
+            foreach ($eventMap as $field => $eventType) {
+                if (! array_key_exists($field, $validated)) {
+                    continue;
+                }
+                $oldVal = (string) ($oldValues[$field] ?? '');
+                $newVal = (string) ($validated[$field] ?? '');
+                if ($oldVal !== $newVal) {
+                    TicketEvent::create([
+                        'ticket_id' => $ticket->id,
+                        'user_id' => $user->id,
+                        'event_type' => $eventType,
+                        'old_value' => $oldValues[$field],
+                        'new_value' => $validated[$field],
+                        'description' => "Campo {$field} cambió de \"{$oldValues[$field]}\" a \"{$validated[$field]}\".",
+                    ]);
+                }
+            }
+        });
+
         $ticket = $ticket->fresh(['requester', 'assignedUser', 'asset']);
 
         // Notificar cambio de estado
-        if (isset($validated['status']) && $validated['status'] !== $oldStatus) {
-            $this->notificationService->notifyTicketStatusChange($ticket, $oldStatus);
+        if (isset($validated['status']) && $validated['status'] !== $oldValues['status']) {
+            $this->notificationService->notifyTicketStatusChange($ticket, $oldValues['status']);
 
-            // Si fue escalado, notificar a lideres TI
             if ($validated['status'] === 'escalated') {
                 $this->notificationService->notifyTicketEscalation($ticket);
             }

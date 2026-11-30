@@ -74,30 +74,50 @@ interface TicketDetail {
 
 export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const numericId = Number(id);
+  const isValidId = !isNaN(numericId) && numericId > 0;
+
   const [comment, setComment] = useState('');
   const [ticket, setTicket] = useState<TicketDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [toast, setToast] = useState<string | null>(null);
+  const [loading, setLoading] = useState(isValidId);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
+  const [reopening, setReopening] = useState(false);
   const { user } = useAuthStore();
 
-  const ticketId = Number(id);
+  const ticketId = numericId;
   const { data: commentsData } = useComments('tickets', ticketId);
   const createComment = useCreateComment('tickets', ticketId);
 
   useEffect(() => {
+    if (!isValidId) return;
     const fetchTicket = async () => {
       try {
         const res = await api.get(`/tickets/${id}`);
         const data = res.data.data || res.data;
         setTicket(data);
-      } catch {
-        // ticket stays null on error
+      } catch (err: any) {
+        setErrorStatus(err?.response?.status || 500);
       } finally {
         setLoading(false);
       }
     };
     fetchTicket();
-  }, [id]);
+  }, [id, isValidId]);
+
+  const handleReopen = async () => {
+    if (reopening) return;
+    setReopening(true);
+    try {
+      const res = await api.put(`/tickets/${ticketId}`, { status: 'open' });
+      const updated = res.data.data || res.data;
+      setTicket(updated);
+      sonnerToast.success('Ticket reabierto correctamente');
+    } catch {
+      sonnerToast.error('Error al reabrir el ticket');
+    } finally {
+      setReopening(false);
+    }
+  };
 
   const handleSendComment = async () => {
     if (!comment.trim()) return;
@@ -110,11 +130,37 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
     }
   };
 
-  if (loading || !ticket) {
+  if (!isValidId) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
+        <Link href="/usuario/tickets" className="nw-btn primary">Volver a mis tickets</Link>
+      </div>
+    );
+  }
+
+  if (loading) {
     return (
       <div className="max-w-5xl mx-auto text-center py-20">
         <svg className="animate-spin h-8 w-8 mx-auto text-[var(--selva-500)] mb-3" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-        <p className="text-sm text-[var(--muted)]">{loading ? 'Cargando ticket...' : 'No se pudo cargar el ticket.'}</p>
+        <p className="text-sm text-[var(--muted)]">Cargando ticket...</p>
+      </div>
+    );
+  }
+
+  if (errorStatus || !ticket) {
+    const is404 = errorStatus === 404;
+    const is403 = errorStatus === 403;
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
+          {is404 ? 'Ticket no encontrado' : is403 ? 'Acceso denegado' : 'Error al cargar'}
+        </h2>
+        <p className="text-sm text-[var(--muted)] mb-6">
+          {is404 ? `No existe un ticket con el ID #${numericId}.` : is403 ? 'No tienes permisos para ver este ticket.' : 'Ocurrio un error inesperado.'}
+        </p>
+        <Link href="/usuario/tickets" className="nw-btn primary">Volver a mis tickets</Link>
       </div>
     );
   }
@@ -128,19 +174,12 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      {/* Toast */}
-      {toast && (
-        <div className="fixed top-6 right-6 bg-[var(--med-bg)] border border-[var(--line-2)] text-[var(--med)] px-4 py-3 rounded-xl shadow-lg text-sm z-50">
-          {toast}
-        </div>
-      )}
-
       {/* Breadcrumb */}
       <nav className="text-xs text-[var(--muted)] flex items-center gap-1">
         <Link href="/usuario" className="hover:text-[var(--ink-2)]">Inicio</Link>
-        <span className="text-[var(--faint)]">›</span>
+        <span className="text-[var(--faint)]">&rsaquo;</span>
         <Link href="/usuario/tickets" className="hover:text-[var(--ink-2)]">Mis Tickets</Link>
-        <span className="text-[var(--faint)]">›</span>
+        <span className="text-[var(--faint)]">&rsaquo;</span>
         <span className="text-[var(--ink-2)] font-medium">{displayId}</span>
       </nav>
 
@@ -306,12 +345,18 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
 
           {/* Actions */}
           <div className="space-y-2">
-            <button className="nw-btn w-full">
-              Reabrir ticket
-            </button>
-            <button className="nw-btn w-full">
+            {ticket.status === 'closed' && (
+              <button
+                onClick={handleReopen}
+                disabled={reopening}
+                className="nw-btn w-full disabled:opacity-50"
+              >
+                {reopening ? 'Reabriendo...' : 'Reabrir ticket'}
+              </button>
+            )}
+            <Link href="/usuario/tickets/nuevo" className="nw-btn w-full text-center block">
               Crear relacionado
-            </button>
+            </Link>
           </div>
 
           {/* Info banner */}

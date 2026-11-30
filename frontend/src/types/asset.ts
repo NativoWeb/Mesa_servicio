@@ -1,7 +1,7 @@
 import { User } from './user';
 import { Maintenance } from './maintenance';
 
-export type AssetStatus = 'new' | 'operational' | 'damaged' | 'decommissioned' | 'retired';
+export type AssetStatus = 'new' | 'operational' | 'damaged' | 'in_repair' | 'decommissioned' | 'retired';
 export type AssetCategory = 'pc' | 'laptop' | 'printer' | 'server' | 'router' | 'switch' | 'monitor' | 'projector' | 'other';
 
 export interface Asset {
@@ -12,11 +12,11 @@ export interface Asset {
   brand: string;
   model: string;
   serial: string;
-  purchase_date: string;
+  purchase_date: string | null;
   campus: string;
   floor: string;
   location: string;
-  holder_id: number;
+  holder_id: number | null;
   status: AssetStatus;
   specs: Record<string, string>;
   warranty_expiry: string | null;

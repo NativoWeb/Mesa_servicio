@@ -65,6 +65,9 @@ class AssetTest extends TestCase
                 'name' => 'Laptop Dell XPS',
                 'category' => 'laptop',
                 'brand' => 'Dell',
+                'model' => 'XPS 15',
+                'serial' => 'DLL-XPS-001',
+                'campus' => 'Bucaramanga',
                 'status' => 'operational',
             ]);
 
@@ -118,6 +121,10 @@ class AssetTest extends TestCase
             ->postJson('/api/assets', [
                 'name' => 'Monitor LG',
                 'category' => 'monitor',
+                'brand' => 'LG',
+                'model' => 'UltraWide 34',
+                'serial' => 'LG-MON-001',
+                'campus' => 'Bucaramanga',
                 'holder_id' => $holder->id,
                 'status' => 'operational',
             ]);

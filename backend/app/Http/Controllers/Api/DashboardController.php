@@ -57,8 +57,14 @@ class DashboardController extends Controller
                 ],
                 'maintenances' => [
                     'total' => $maintenancesSummary['total'],
-                    'pending_this_month' => Maintenance::where('status', '!=', 'completed')
-                        ->whereMonth('created_at', now()->month)->count(),
+                    'pending_this_month' => Maintenance::whereMonth('created_at', now()->month)
+                        ->whereYear('created_at', now()->year)
+                        ->where('status', '!=', 'completed')
+                        ->count(),
+                    'completed_this_month' => Maintenance::whereMonth('created_at', now()->month)
+                        ->whereYear('created_at', now()->year)
+                        ->where('status', 'completed')
+                        ->count(),
                     'by_type' => $maintenancesSummary['by_type'],
                     'by_status' => $maintenancesSummary['by_status'],
                 ],
@@ -145,6 +151,7 @@ class DashboardController extends Controller
                 'damaged' => Asset::where('holder_id', $user->id)->where('status', 'damaged')->count(),
                 'maintenance_this_month' => Maintenance::whereHas('asset', fn ($q) => $q->where('holder_id', $user->id))
                     ->whereMonth('created_at', now()->month)
+                    ->whereYear('created_at', now()->year)
                     ->count(),
             ];
         }

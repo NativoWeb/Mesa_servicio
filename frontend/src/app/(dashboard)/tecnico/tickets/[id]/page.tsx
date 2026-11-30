@@ -30,8 +30,10 @@ async function handleDownload(attachmentId: number, fileName: string) {
 
 export default function TecnicoTicketDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const ticketId = Number(id);
-  const { data: ticket, isLoading } = useTicket(ticketId);
+  const numericId = Number(id);
+  const isValidId = !isNaN(numericId) && numericId > 0;
+  const ticketId = numericId;
+  const { data: ticket, isLoading, isError, error } = useTicket(isValidId ? ticketId : 0);
   const updateTicket = useUpdateTicket();
   const { data: commentsData } = useComments('tickets', ticketId);
   const createComment = useCreateComment('tickets', ticketId);
@@ -44,6 +46,31 @@ export default function TecnicoTicketDetailPage({ params }: { params: Promise<{ 
   const [confirmRestore, setConfirmRestore] = useState(false);
   const [showLinkAsset, setShowLinkAsset] = useState(false);
   const [linkingAsset, setLinkingAsset] = useState(false);
+
+  if (!isValidId) {
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
+        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
+        <Link href="/tecnico" className="nw-btn primary">Volver a mi panel</Link>
+      </div>
+    );
+  }
+
+  if (isError) {
+    const status = (error as { response?: { status?: number } })?.response?.status;
+    return (
+      <div className="max-w-2xl mx-auto text-center py-20">
+        <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
+          {status === 404 ? 'Ticket no encontrado' : status === 403 ? 'Acceso denegado' : 'Error al cargar'}
+        </h2>
+        <p className="text-sm text-[var(--muted)] mb-6">
+          {status === 404 ? `No existe un ticket con el ID #${numericId}.` : status === 403 ? 'No tienes permisos para ver este ticket.' : 'Ocurrio un error inesperado.'}
+        </p>
+        <Link href="/tecnico" className="nw-btn primary">Volver a mi panel</Link>
+      </div>
+    );
+  }
 
   if (isLoading || !ticket) {
     return (

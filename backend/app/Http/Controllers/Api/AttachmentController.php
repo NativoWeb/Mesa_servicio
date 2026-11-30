@@ -47,7 +47,7 @@ class AttachmentController extends Controller
 
         if ($parent instanceof Ticket) {
             if ($role === 'inventory_manager') {
-                return;
+                throw new AccessDeniedHttpException('El rol inventario no tiene acceso a tickets.');
             }
             if (in_array($role, ['end_user', 'asset_holder']) && $parent->requester_id === $user->id) {
                 return;
