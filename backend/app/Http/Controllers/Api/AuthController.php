@@ -10,7 +10,6 @@ use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
@@ -26,6 +25,12 @@ class AuthController extends Controller
         if (! $user || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
                 'email' => ['Las credenciales proporcionadas son incorrectas.'],
+            ]);
+        }
+
+        if (! $user->is_active) {
+            throw ValidationException::withMessages([
+                'email' => ['Tu cuenta ha sido desactivada. Contacta al administrador.'],
             ]);
         }
 
@@ -56,16 +61,14 @@ class AuthController extends Controller
     /** Enviar enlace de restablecimiento de contrasena */
     public function forgotPassword(ForgotPasswordRequest $request): JsonResponse
     {
-        $status = Password::sendResetLink(
-            $request->validated()
-        );
-
-        if ($status === Password::RESET_LINK_SENT) {
-            return response()->json(['message' => 'Se ha enviado un enlace de restablecimiento a tu correo.']);
+        try {
+            Password::sendResetLink($request->validated());
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Password reset email failed', ['error' => $e->getMessage()]);
         }
 
-        throw ValidationException::withMessages([
-            'email' => [__($status)],
+        return response()->json([
+            'message' => 'Si el correo existe en nuestro sistema, recibirás un enlace de restablecimiento.',
         ]);
     }
 

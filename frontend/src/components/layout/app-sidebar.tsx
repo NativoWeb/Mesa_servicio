@@ -158,6 +158,10 @@ const navByRole: Record<string, NavGroup[]> = {
       { label: "Logs", href: "/admin/logs", icon: ScrollText },
       { label: "Backup", href: "/admin/configuracion?tab=backup", icon: HardDrive },
     ]},
+    { group: "Comunicación", items: [
+      { label: "Mensajeria masiva", href: "/lider/mensajeria", icon: Send },
+      { label: "Plantillas", href: "/lider/mensajeria?tab=templates", icon: FileText },
+    ]},
     { group: "Todo el Sistema", items: [
       { label: "Tickets", href: "/lider/tickets", icon: Ticket },
       { label: "Reportes", href: "/admin/reportes", icon: LayoutDashboard },

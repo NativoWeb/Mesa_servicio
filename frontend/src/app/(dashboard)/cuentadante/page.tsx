@@ -55,6 +55,20 @@ export default function CuentadanteDashboardPage() {
         </div>
       )}
 
+      {/* Alert for upcoming maintenance */}
+      {dashboard?.maintenance_alerts && dashboard.maintenance_alerts.length > 0 && (
+        <div className="banner info mb-6">
+          <p className="font-semibold text-sm mb-2">Mantenimiento(s) programado(s) proximamente</p>
+          <ul className="space-y-1">
+            {dashboard.maintenance_alerts.map((m) => (
+              <li key={m.id} className="text-sm">
+                {m.asset_name} ({m.asset_code}) &mdash; {m.type} &mdash; {new Date(m.scheduled_date).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       {/* Tabla Inventario */}
       <div className="nw-card card-pad">
         <h2 className="font-semibold mb-4 text-lg">Inventario de Equipos</h2>

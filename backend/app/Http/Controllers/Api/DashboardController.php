@@ -95,7 +95,7 @@ class DashboardController extends Controller
                 ->whereNull('assigned_to')
                 ->where('status', '!=', 'closed')
                 ->orderBy('created_at')
-                ->limit(10)
+                ->limit(100)
                 ->get();
         }
 
@@ -143,6 +143,21 @@ class DashboardController extends Controller
                     ->where('next_maintenance', '<=', now()->addDays(7))
                     ->count(),
             ];
+
+            $base['maintenance_alerts'] = Maintenance::where('status', '!=', 'completed')
+                ->where('started_at', '<=', now()->addDays(7))
+                ->with('asset:id,name,asset_code')
+                ->orderBy('started_at')
+                ->limit(20)
+                ->get()
+                ->map(fn ($m) => [
+                    'id' => $m->id,
+                    'asset_name' => $m->asset?->name,
+                    'asset_code' => $m->asset?->asset_code,
+                    'type' => $m->type,
+                    'scheduled_date' => $m->started_at,
+                    'status' => $m->status,
+                ]);
         }
 
         if ($role === 'asset_holder') {
@@ -154,6 +169,21 @@ class DashboardController extends Controller
                     ->whereYear('created_at', now()->year)
                     ->count(),
             ];
+
+            $base['maintenance_alerts'] = Maintenance::whereHas('asset', fn ($q) => $q->where('holder_id', $user->id))
+                ->where('status', '!=', 'completed')
+                ->where('started_at', '<=', now()->addDays(7))
+                ->with('asset:id,name,asset_code')
+                ->orderBy('started_at')
+                ->get()
+                ->map(fn ($m) => [
+                    'id' => $m->id,
+                    'asset_name' => $m->asset?->name,
+                    'asset_code' => $m->asset?->asset_code,
+                    'type' => $m->type,
+                    'scheduled_date' => $m->started_at,
+                    'status' => $m->status,
+                ]);
         }
 
         return response()->json($base);

@@ -41,6 +41,38 @@ class ReportController extends Controller
         );
     }
 
+    /** REP-01: Tickets agrupados por tecnico */
+    public function ticketsByTechnician(Request $request): JsonResponse
+    {
+        return response()->json(
+            $this->reportService->ticketsByTechnician($request->all())
+        );
+    }
+
+    /** REP-03: Cumplimiento SLA por prioridad */
+    public function slaCompliance(Request $request): JsonResponse
+    {
+        return response()->json(
+            $this->reportService->slaComplianceReport($request->all())
+        );
+    }
+
+    /** REP-04: Historial detallado de mantenimientos */
+    public function maintenancesDetailed(Request $request): JsonResponse
+    {
+        return response()->json(
+            $this->reportService->maintenancesDetailed($request->all())
+        );
+    }
+
+    /** REP-05: Actividad de usuarios */
+    public function userActivity(Request $request): JsonResponse
+    {
+        return response()->json(
+            $this->reportService->userActivity($request->all())
+        );
+    }
+
     /** Exportar reporte en Excel */
     public function exportExcel(Request $request)
     {

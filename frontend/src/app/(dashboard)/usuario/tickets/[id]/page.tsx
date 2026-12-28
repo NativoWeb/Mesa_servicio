@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, use } from 'react';
+import { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
-import { FileText, MapPin, Building2, Tag, User, Paperclip, Monitor } from 'lucide-react';
+import { FileText, MapPin, Building2, Tag, User, Paperclip, Monitor, Upload } from 'lucide-react';
 import api from '@/lib/api';
 import { useAuthStore } from '@/stores/auth-store';
 import { useComments, useCreateComment } from '@/hooks/use-comments';
@@ -82,6 +82,8 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
   const [loading, setLoading] = useState(isValidId);
   const [errorStatus, setErrorStatus] = useState<number | null>(null);
   const [reopening, setReopening] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { user } = useAuthStore();
 
   const ticketId = numericId;
@@ -127,6 +129,36 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
       sonnerToast.success('Comentario enviado');
     } catch {
       sonnerToast.error('Error al enviar comentario');
+    }
+  };
+
+  const ALLOWED_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/gif', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!ALLOWED_TYPES.includes(file.type)) {
+      sonnerToast.error('Tipo de archivo no permitido. Usa PDF, JPG, PNG, GIF o DOC/DOCX.');
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      await api.post(`/tickets/${ticketId}/attachments`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      sonnerToast.success('Archivo adjuntado correctamente');
+      // Reload ticket to show new attachment
+      const res = await api.get(`/tickets/${id}`);
+      const data = res.data.data || res.data;
+      setTicket(data);
+    } catch {
+      sonnerToast.error('Error al adjuntar el archivo');
+    } finally {
+      setUploading(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
     }
   };
 
@@ -323,9 +355,9 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
           <div className="nw-card card-pad">
             <h3 className="font-semibold text-[var(--ink)] text-sm mb-3">Adjuntos ({attachments.length})</h3>
             {attachments.length === 0 ? (
-              <p className="text-xs text-[var(--faint)]">Sin adjuntos</p>
+              <p className="text-xs text-[var(--faint)] mb-3">Sin adjuntos</p>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2 mb-3">
                 {attachments.map((a) => (
                   <div key={a.id} className="flex items-center gap-2 bg-[var(--canvas)] rounded-lg px-3 py-2 text-sm hover:bg-[var(--surface-3)] transition-colors">
                     <Paperclip className="w-3.5 h-3.5 text-[var(--faint)] shrink-0" />
@@ -340,6 +372,25 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
                   </div>
                 ))}
               </div>
+            )}
+            {ticket.status !== 'closed' && (
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.gif,.doc,.docx"
+                  onChange={handleFileUpload}
+                  className="hidden"
+                />
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploading}
+                  className="nw-btn w-full inline-flex items-center justify-center gap-1.5 text-sm disabled:opacity-50"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  {uploading ? 'Subiendo...' : 'Adjuntar archivo'}
+                </button>
+              </>
             )}
           </div>
 

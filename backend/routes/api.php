@@ -71,10 +71,14 @@ Route::middleware('auth:sanctum')->group(function () {
         ->name('attachments.download');
     Route::delete('attachments/{attachment}', [AttachmentController::class, 'destroy']);
 
-    // --- Solo admin ---
-    Route::middleware(['role:admin'])->group(function () {
+    // --- Admin + IT Leader: crear y editar usuarios ---
+    Route::middleware(['role:admin|it_leader'])->group(function () {
         Route::post('users', [UserController::class, 'store']);
         Route::put('users/{user}', [UserController::class, 'update']);
+    });
+
+    // --- Solo admin ---
+    Route::middleware(['role:admin'])->group(function () {
         Route::delete('users/{user}', [UserController::class, 'destroy']);
         Route::apiResource('tenants', TenantController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
         Route::get('system-configs', [SystemConfigController::class, 'index']);
@@ -103,11 +107,12 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('{message}/send', [MessageController::class, 'send']);
         });
 
-        // Reportes
+        // Reportes (solo admin/it_leader)
         Route::prefix('reports')->group(function () {
             Route::get('tickets', [ReportController::class, 'ticketsSummary']);
-            Route::get('assets', [ReportController::class, 'assetsSummary']);
-            Route::get('maintenances', [ReportController::class, 'maintenancesSummary']);
+            Route::get('tickets-by-technician', [ReportController::class, 'ticketsByTechnician']);
+            Route::get('sla-compliance', [ReportController::class, 'slaCompliance']);
+            Route::get('user-activity', [ReportController::class, 'userActivity']);
             Route::get('export', [ReportController::class, 'export']);
             Route::get('export/excel', [ReportController::class, 'exportExcel']);
             Route::get('export/pdf', [ReportController::class, 'exportPdf']);
@@ -119,6 +124,13 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::put('{shift}', [ShiftController::class, 'update']);
             Route::delete('{shift}', [ShiftController::class, 'destroy']);
         });
+    });
+
+    // --- Reportes de assets/maintenances: admin + it_leader + inventory_manager ---
+    Route::middleware(['role:admin|it_leader|inventory_manager'])->prefix('reports')->group(function () {
+        Route::get('assets', [ReportController::class, 'assetsSummary']);
+        Route::get('maintenances', [ReportController::class, 'maintenancesSummary']);
+        Route::get('maintenances-detailed', [ReportController::class, 'maintenancesDetailed']);
     });
 
     // --- Mantenimientos: CRUD para admin/lider/técnico/inventario, lectura para asset_holder ---

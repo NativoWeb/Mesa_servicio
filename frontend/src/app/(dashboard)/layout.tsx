@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAuthStore, getRoleRoute } from '@/stores/auth-store';
 import { useTenantStore } from '@/stores/tenant-store';
@@ -21,6 +21,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const pathname = usePathname();
   const { isAuthenticated, isHydrated, user } = useAuthStore();
   const loadBranding = useTenantStore((s) => s.loadBranding);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (isHydrated && !isAuthenticated) {
@@ -28,9 +29,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     }
   }, [isHydrated, isAuthenticated, router]);
 
-  // Proteger rutas por rol
+  // Proteger rutas por rol (admin tiene acceso total)
   useEffect(() => {
     if (!isHydrated || !isAuthenticated || !user) return;
+    if (user.role === 'admin') return;
     const allowedPrefix = ROLE_PREFIXES[user.role];
     if (allowedPrefix && pathname !== '/' && !pathname.startsWith(allowedPrefix)) {
       router.replace(getRoleRoute(user.role));
@@ -41,6 +43,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   useEffect(() => {
     loadBranding();
   }, [loadBranding]);
+
+  // Close mobile sidebar on route change (sync with Next.js router)
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSidebarOpen(false);
+  }, [pathname]);
 
   if (!isHydrated) {
     return (
@@ -62,12 +70,25 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen" style={{ background: 'var(--canvas)' }}>
+      {/* Mobile sidebar overlay */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50"
+            onClick={() => setSidebarOpen(false)}
+          />
+          <div className="fixed inset-y-0 left-0 z-50 w-[272px] overflow-y-auto">
+            <AppSidebar />
+          </div>
+        </div>
+      )}
+
       <div className="flex">
         <div className="hidden lg:block">
           <AppSidebar />
         </div>
         <main className="flex-1 flex flex-col min-h-screen">
-          <Header />
+          <Header onMenuToggle={() => setSidebarOpen(true)} />
           <div className="flex-1 p-6">{children}</div>
           <footer
             className="px-6 py-3 text-xs flex items-center justify-between"

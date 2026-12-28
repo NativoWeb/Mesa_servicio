@@ -8,14 +8,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
-use Spatie\Permission\Traits\HasRoles;
-use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens, HasRoles, LogsActivity;
+    use HasApiTokens, HasFactory, HasRoles, LogsActivity, Notifiable;
 
     protected string $guard_name = 'web';
 
@@ -29,6 +29,7 @@ class User extends Authenticatable
         'phone',
         'campus',
         'department',
+        'is_active',
     ];
 
     /**
@@ -44,6 +45,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_active' => 'boolean',
         ];
     }
 
@@ -86,16 +88,11 @@ class User extends Authenticatable
     }
 
     /** Agrega el rol principal y estado al JSON */
-    protected $appends = ['role', 'is_active'];
+    protected $appends = ['role'];
 
     public function getRoleAttribute(): ?string
     {
         return $this->roles->first()?->name;
-    }
-
-    public function getIsActiveAttribute(): bool
-    {
-        return true;
     }
 
     public function getActivitylogOptions(): LogOptions

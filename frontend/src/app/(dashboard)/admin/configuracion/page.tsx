@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { toast } from 'sonner';
@@ -32,10 +33,14 @@ const CAMPUS_OPTIONS = [
   'Charala',
 ];
 
-type TabKey = 'general' | 'smtp' | 'backup';
+type TabKey = 'general' | 'smtp' | 'ldap' | 'templates' | 'backup';
 
 export default function AdminConfigPage() {
-  const [activeTab, setActiveTab] = useState<TabKey>('general');
+  const searchParams = useSearchParams();
+  const tabFromUrl = searchParams.get('tab') as TabKey | null;
+  const validTabs: TabKey[] = ['general', 'smtp', 'ldap', 'templates', 'backup'];
+  const initialTab = tabFromUrl && validTabs.includes(tabFromUrl) ? tabFromUrl : 'general';
+  const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
   const [form, setForm] = useState<ConfigData>({});
   const queryClient = useQueryClient();
 
@@ -46,6 +51,13 @@ export default function AdminConfigPage() {
       return data.data;
     },
   });
+
+  useEffect(() => {
+    if (tabFromUrl && validTabs.includes(tabFromUrl) && tabFromUrl !== activeTab) {
+      setActiveTab(tabFromUrl);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- sync only when URL param changes
+  }, [tabFromUrl]);
 
   useEffect(() => {
     if (data) {
@@ -83,6 +95,8 @@ export default function AdminConfigPage() {
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'general', label: 'General' },
     { key: 'smtp', label: 'Correo SMTP' },
+    { key: 'ldap', label: 'LDAP / SSO' },
+    { key: 'templates', label: 'Plantillas' },
     { key: 'backup', label: 'Backup' },
   ];
 
@@ -189,6 +203,28 @@ export default function AdminConfigPage() {
         </div>
       )}
 
+      {/* LDAP */}
+      {activeTab === 'ldap' && (
+        <div className="nw-card card-pad space-y-4">
+          <h2 className="font-semibold text-[var(--ink)] mb-2">Integracion LDAP / SSO</h2>
+          <div className="banner info">
+            <p className="font-medium mb-1">Proximamente</p>
+            <p>La integracion con servidores LDAP/Active Directory para autenticacion unificada (SSO) estara disponible en una proxima actualizacion. Contacte al equipo de desarrollo para mas informacion.</p>
+          </div>
+        </div>
+      )}
+
+      {/* Templates */}
+      {activeTab === 'templates' && (
+        <div className="nw-card card-pad space-y-4">
+          <h2 className="font-semibold text-[var(--ink)] mb-2">Plantillas de Notificacion</h2>
+          <div className="banner info">
+            <p className="font-medium mb-1">Proximamente</p>
+            <p>La personalizacion de plantillas de correo electronico para notificaciones del sistema estara disponible en una proxima actualizacion.</p>
+          </div>
+        </div>
+      )}
+
       {/* Backup */}
       {activeTab === 'backup' && (
         <div className="nw-card card-pad space-y-4">
@@ -214,8 +250,8 @@ export default function AdminConfigPage() {
         </div>
       )}
 
-      {/* Save button (not shown on backup tab) */}
-      {activeTab !== 'backup' && (
+      {/* Save button (not shown on placeholder/info-only tabs) */}
+      {activeTab !== 'backup' && activeTab !== 'ldap' && activeTab !== 'templates' && (
         <div className="flex justify-end">
           <button
             onClick={handleSave}

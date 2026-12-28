@@ -27,6 +27,11 @@ class SystemConfigController extends Controller
         'default_ticket_priority',
         'auto_assign_tickets',
         'sla_enabled',
+        'support_email',
+        'default_campus',
+        'scheduled_report_tickets',
+        'scheduled_report_assets',
+        'scheduled_report_maintenances',
     ];
 
     public function index(): JsonResponse
