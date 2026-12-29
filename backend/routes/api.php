@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\MaintenanceController;
 use App\Http\Controllers\Api\MessageController;
+use App\Http\Controllers\Api\MessageTemplateController;
 use App\Http\Controllers\Api\NotificationController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RoleController;
@@ -106,6 +107,10 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('{message}', [MessageController::class, 'destroy']);
             Route::post('{message}/send', [MessageController::class, 'send']);
         });
+
+        // Plantillas de mensajes
+        Route::apiResource('message-templates', MessageTemplateController::class);
+        Route::post('message-templates/{message_template}/preview', [MessageTemplateController::class, 'preview']);
 
         // Reportes (solo admin/it_leader)
         Route::prefix('reports')->group(function () {

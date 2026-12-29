@@ -7,8 +7,8 @@ import { CAMPUSES } from '@/lib/constants';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { FileText } from 'lucide-react';
 import type { MessageChannel } from '@/types/message';
+import TemplateManager from '@/components/templates/template-manager';
 
 const ROLE_OPTIONS = [
   { value: 'technician', label: 'Tecnicos' },
@@ -25,7 +25,7 @@ export default function MensajeriaPage() {
   );
 }
 
-function TemplatesPlaceholder() {
+function TemplatesSection() {
   return (
     <div>
       <div className="page-head">
@@ -34,16 +34,7 @@ function TemplatesPlaceholder() {
           <p>Crea y gestiona plantillas reutilizables para tus comunicaciones</p>
         </div>
       </div>
-      <div className="nw-card p-12 text-center">
-        <div className="w-16 h-16 bg-[var(--surface-3)] rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <FileText className="w-8 h-8 text-[var(--faint)]" />
-        </div>
-        <h2 className="text-lg font-semibold text-[var(--ink)] mb-2">Proximamente</h2>
-        <p className="text-[var(--muted)] max-w-md mx-auto">
-          Aqui podras crear plantillas de correo y SMS personalizables con variables dinamicas
-          para agilizar tus comunicaciones institucionales.
-        </p>
-      </div>
+      <TemplateManager />
     </div>
   );
 }
@@ -53,7 +44,7 @@ function MensajeriaContent() {
   const activeTab = searchParams.get('tab') || '';
 
   if (activeTab === 'templates') {
-    return <TemplatesPlaceholder />;
+    return <TemplatesSection />;
   }
 
   return <MensajeriaForm />;

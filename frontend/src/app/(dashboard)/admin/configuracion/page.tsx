@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { toast } from 'sonner';
+import TemplateManager from '@/components/templates/template-manager';
 
 type ConfigData = Record<string, string>;
 
@@ -215,15 +216,7 @@ export default function AdminConfigPage() {
       )}
 
       {/* Templates */}
-      {activeTab === 'templates' && (
-        <div className="nw-card card-pad space-y-4">
-          <h2 className="font-semibold text-[var(--ink)] mb-2">Plantillas de Notificacion</h2>
-          <div className="banner info">
-            <p className="font-medium mb-1">Proximamente</p>
-            <p>La personalizacion de plantillas de correo electronico para notificaciones del sistema estara disponible en una proxima actualizacion.</p>
-          </div>
-        </div>
-      )}
+      {activeTab === 'templates' && <TemplateManager />}
 
       {/* Backup */}
       {activeTab === 'backup' && (

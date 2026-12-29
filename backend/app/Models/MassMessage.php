@@ -34,4 +34,9 @@ class MassMessage extends Model
     {
         return $this->belongsTo(User::class, 'sender_id');
     }
+
+    public function template(): BelongsTo
+    {
+        return $this->belongsTo(MessageTemplate::class, 'template_id');
+    }
 }

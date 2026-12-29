@@ -18,3 +18,17 @@ export interface MassMessage {
   updated_at: string;
   sender?: User;
 }
+
+export interface MessageTemplate {
+  id: number;
+  name: string;
+  subject: string;
+  body: string;
+  channel: MessageChannel;
+  variables: string[] | null;
+  is_active: boolean;
+  created_by: number | null;
+  creator?: { id: number; name: string };
+  created_at: string;
+  updated_at: string;
+}
