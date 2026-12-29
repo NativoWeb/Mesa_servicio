@@ -3,11 +3,12 @@
 import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useMessages, useCreateMessage, useSendMessage } from '@/hooks/use-messages';
+import { useTemplates } from '@/hooks/use-templates';
 import { CAMPUSES } from '@/lib/constants';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale';
-import type { MessageChannel } from '@/types/message';
+import type { MessageChannel, MessageTemplate } from '@/types/message';
 import TemplateManager from '@/components/templates/template-manager';
 
 const ROLE_OPTIONS = [
@@ -56,10 +57,26 @@ function MensajeriaForm() {
   const [body, setBody] = useState('');
   const [roleFilter, setRoleFilter] = useState('');
   const [campusFilter, setCampusFilter] = useState('');
+  const [selectedTemplateId, setSelectedTemplateId] = useState<number | null>(null);
 
   const { data: messagesData, isLoading } = useMessages({ per_page: 10 });
+  const { data: templatesData } = useTemplates({ active: 1, per_page: 50 });
   const createMessage = useCreateMessage();
   const sendMessage = useSendMessage();
+
+  const activeTemplates = (templatesData?.data ?? []) as MessageTemplate[];
+
+  const handleTemplateSelect = (templateId: string) => {
+    if (!templateId) return;
+    const tpl = activeTemplates.find(t => t.id === Number(templateId));
+    if (tpl) {
+      setSubject(tpl.subject);
+      setBody(tpl.body);
+      if (tpl.channel) setChannel(tpl.channel);
+      setSelectedTemplateId(tpl.id);
+      toast.success(`Plantilla "${tpl.name}" aplicada`);
+    }
+  };
 
   const handleSend = async () => {
     if (!subject.trim() || !body.trim()) {
@@ -71,6 +88,7 @@ function MensajeriaForm() {
         subject,
         body,
         channel,
+        ...(selectedTemplateId && { template_id: selectedTemplateId }),
         recipients_filter: {
           ...(roleFilter && { role: roleFilter }),
           ...(campusFilter && { campus: campusFilter }),
@@ -81,6 +99,7 @@ function MensajeriaForm() {
       toast.success('Mensaje enviado correctamente');
       setSubject('');
       setBody('');
+      setSelectedTemplateId(null);
     } catch {
       toast.error('Error al enviar el mensaje');
     }
@@ -115,6 +134,20 @@ function MensajeriaForm() {
                 ))}
               </div>
             </div>
+            {activeTemplates.length > 0 && (
+              <div>
+                <label className="block text-sm font-medium text-[var(--ink-2)] mb-1">Usar plantilla</label>
+                <select value={selectedTemplateId ?? ''} onChange={e => handleTemplateSelect(e.target.value)} className="nw-input">
+                  <option value="">— Escribir desde cero —</option>
+                  {activeTemplates.map(t => (
+                    <option key={t.id} value={t.id}>{t.name}</option>
+                  ))}
+                </select>
+                {activeTemplates.some(t => t.variables && t.variables.length > 0) && (
+                  <p className="text-xs text-[var(--muted)] mt-1">Las variables entre llaves se pueden editar despues de aplicar la plantilla</p>
+                )}
+              </div>
+            )}
             <div>
               <label className="block text-sm font-medium text-[var(--ink-2)] mb-1">Asunto del mensaje</label>
               <input value={subject} onChange={e => setSubject(e.target.value)} className="nw-input" placeholder="Ej: Actualizacion obligatoria de plataforma" />

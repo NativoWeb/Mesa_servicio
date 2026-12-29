@@ -70,7 +70,7 @@ class DashboardController extends Controller
                 ],
                 'users' => [
                     'total' => User::count(),
-                    'active_technicians' => User::role('technician')->count(),
+                    'active_technicians' => User::role('technician')->where('is_active', true)->count(),
                 ],
                 'critical_unresolved' => Ticket::where('priority', 'critical')
                     ->whereNotIn('status', ['closed'])

@@ -22,6 +22,15 @@ export const ASSET_STATUS_CONFIG = {
   retired: { label: 'Retirado', color: 'bg-[#eef2ec] text-[#94a199]' },
 } as const;
 
+export const ROLE_LABELS: Record<string, string> = {
+  admin: 'Administrador',
+  it_leader: 'Líder de TI',
+  technician: 'Técnico',
+  end_user: 'Usuario Final',
+  inventory_manager: 'Gestor de Inventario',
+  asset_holder: 'Cuentadante',
+};
+
 export const CAMPUSES = [
   'Bucaramanga',
   'Piedecuesta',

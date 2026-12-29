@@ -49,7 +49,7 @@ export interface DashboardData {
   my_tickets?: { open: number; in_progress: number; pending: number; closed_today: number };
   // Datos extra para cuentadante
   my_assets?: { total: number; damaged: number; maintenance_this_month: number };
-  maintenance_alerts?: { id: number; asset_name: string; asset_code: string; type: string; scheduled_date: string }[];
+  maintenance_alerts?: { id: number; asset_name: string; asset_code: string; type: string; scheduled_date: string; status: string }[];
 }
 
 export function useDashboard() {

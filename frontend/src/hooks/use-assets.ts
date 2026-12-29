@@ -5,13 +5,14 @@ import api from '@/lib/api';
 import { Asset } from '@/types/asset';
 import { PaginatedResponse } from '@/types/api';
 
-export function useAssets(params?: Record<string, string | number>) {
+export function useAssets(params?: Record<string, string | number>, options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: ['assets', params],
     queryFn: async () => {
       const { data } = await api.get<PaginatedResponse<Asset>>('/assets', { params });
       return data;
     },
+    enabled: options?.enabled,
   });
 }
 

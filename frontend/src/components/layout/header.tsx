@@ -136,7 +136,7 @@ export function Header({ onMenuToggle }: { onMenuToggle?: () => void }) {
             <>
               <div className="fixed inset-0 z-30" onClick={() => setShowNotifs(false)} />
               <div
-                className="absolute right-0 top-full mt-1 w-80 z-40"
+                className="absolute right-0 top-full mt-1 w-[min(20rem,calc(100vw-2rem))] z-40"
                 style={{
                   background: 'var(--surface)',
                   borderRadius: '12px',

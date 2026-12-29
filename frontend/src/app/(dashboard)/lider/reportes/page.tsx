@@ -10,7 +10,7 @@ import {
   useMaintenancesDetailedReport,
   useUserActivityReport,
 } from '@/hooks/use-reports';
-import { STATUS_CONFIG, PRIORITY_CONFIG, ASSET_STATUS_CONFIG, CAMPUSES } from '@/lib/constants';
+import { STATUS_CONFIG, PRIORITY_CONFIG, ASSET_STATUS_CONFIG, CAMPUSES, ROLE_LABELS } from '@/lib/constants';
 import api from '@/lib/api';
 import { toast } from 'sonner';
 import { X } from 'lucide-react';
@@ -64,8 +64,8 @@ function getStatusOptionsForTab(tab: TabKey): { value: string; label: string }[]
 
 async function handleExport(format: 'pdf' | 'excel' | 'csv', type: string) {
   try {
-    const res = await api.get(`/reports/export/${format}`, {
-      params: { type },
+    const res = await api.get('/reports/export', {
+      params: { type, format },
       responseType: 'blob',
     });
     const extMap: Record<string, string> = { excel: 'xlsx', pdf: 'pdf', csv: 'csv' };
@@ -406,7 +406,7 @@ export default function LiderReportesPage() {
                   {(Array.isArray(userActivity) ? userActivity : []).map((row, i) => (
                     <tr key={i} className="border-b last:border-b-0">
                       <td className="py-2 pr-4 font-medium text-[var(--ink)]">{row.user}</td>
-                      <td className="py-2 pr-4 text-[var(--ink-2)]">{row.role}</td>
+                      <td className="py-2 pr-4 text-[var(--ink-2)]">{ROLE_LABELS[row.role] || row.role}</td>
                       <td className="py-2 pr-4 text-[var(--muted)]">{row.last_activity ? new Date(row.last_activity).toLocaleString('es-CO') : '-'}</td>
                       <td className="py-2 text-right font-bold">{row.total_actions}</td>
                     </tr>
