@@ -16,7 +16,7 @@ class NotificationController extends Controller
         $user = $request->user();
         $role = $user->roles->first()?->name;
 
-        $query = Activity::with('causer')
+        $query = Activity::with(['causer', 'subject'])
             ->orderByDesc('created_at');
 
         if ($role === 'end_user') {
@@ -40,6 +40,57 @@ class NotificationController extends Controller
         }
         // admin/it_leader see all activities
 
-        return response()->json($query->paginate($request->integer('per_page', 20)));
+        $paginated = $query->paginate($request->integer('per_page', 20));
+
+        $paginated->getCollection()->transform(function (Activity $activity) {
+            $activity->description = self::humanDescription($activity);
+
+            return $activity;
+        });
+
+        return response()->json($paginated);
+    }
+
+    private static function humanDescription(Activity $activity): string
+    {
+        $event = $activity->event ?? $activity->description ?? 'actualizado';
+        $subjectType = class_basename($activity->subject_type ?? '');
+        $subjectId = $activity->subject_id;
+
+        $entityLabels = [
+            'Ticket' => 'ticket',
+            'Asset' => 'activo',
+            'Maintenance' => 'mantenimiento',
+            'User' => 'usuario',
+        ];
+        $eventLabels = [
+            'created' => 'creó',
+            'updated' => 'actualizó',
+            'deleted' => 'eliminó',
+        ];
+
+        $entity = $entityLabels[$subjectType] ?? strtolower($subjectType);
+        $verb = $eventLabels[$event] ?? $event;
+        $causerName = $activity->causer?->name ?? 'Sistema';
+
+        $identifier = '';
+        if ($subjectType === 'Ticket' && $activity->subject) {
+            $identifier = ' #'.($activity->subject->ticket_number ?? $subjectId);
+        } elseif ($subjectType === 'Asset' && $activity->subject) {
+            $identifier = ' '.($activity->subject->asset_code ?? $subjectId);
+        } elseif ($subjectId) {
+            $identifier = " #{$subjectId}";
+        }
+
+        $changes = '';
+        $props = $activity->properties['attributes'] ?? [];
+        if ($event === 'updated' && ! empty($props)) {
+            $keys = array_keys($props);
+            $fieldLabels = ['status' => 'estado', 'priority' => 'prioridad', 'assigned_to' => 'asignación', 'campus' => 'sede', 'title' => 'título', 'name' => 'nombre'];
+            $translated = array_map(fn ($k) => $fieldLabels[$k] ?? $k, array_slice($keys, 0, 3));
+            $changes = ' ('.implode(', ', $translated).')';
+        }
+
+        return "{$causerName} {$verb} el {$entity}{$identifier}{$changes}";
     }
 }
