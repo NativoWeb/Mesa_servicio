@@ -4,13 +4,13 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { TenantConfig, TenantBranding } from '@/types/tenant';
 
-const DEFAULT_BRANDING: TenantBranding = {
+export const DEFAULT_BRANDING: TenantBranding = {
   primary: '#1B5E20',
   primary_light: '#4CAF50',
-  primary_dark: '#0D3B0D',
+  primary_dark: '#0c3324',
   accent: '#b8d432',
-  sidebar_from: '#1B3A1B',
-  sidebar_to: '#2E5A2E',
+  sidebar_from: '#0f3d2b',
+  sidebar_to: '#08261b',
   background: '#FAFAFA',
   card: '#FFFFFF',
   text_primary: '#1A1A1A',
@@ -45,7 +45,7 @@ interface TenantState {
   isFeatureEnabled: (feature: keyof TenantConfig['features']) => boolean;
 }
 
-function applyBrandingToDOM(branding: TenantBranding) {
+export function applyBrandingToDOM(branding: TenantBranding) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   root.style.setProperty('--brand-primary', branding.primary);
@@ -60,6 +60,24 @@ function applyBrandingToDOM(branding: TenantBranding) {
   root.style.setProperty('--brand-text-secondary', branding.text_secondary);
 }
 
+function applyFaviconToDOM(faviconUrl: string | null) {
+  if (typeof document === 'undefined') return;
+  const existing = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (faviconUrl) {
+    if (existing) {
+      existing.href = faviconUrl;
+    } else {
+      const link = document.createElement('link');
+      link.rel = 'icon';
+      link.href = faviconUrl;
+      link.dataset.dynamic = 'true';
+      document.head.appendChild(link);
+    }
+  } else if (existing && existing.dataset.dynamic) {
+    existing.remove();
+  }
+}
+
 export const useTenantStore = create<TenantState>()(
   persist(
     (set, get) => ({
@@ -69,8 +87,7 @@ export const useTenantStore = create<TenantState>()(
       loadBranding: async () => {
         try {
           const baseURL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
-          const domain = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-          const response = await fetch(`${baseURL}/tenant/branding?domain=${encodeURIComponent(domain)}`);
+          const response = await fetch(`${baseURL}/branding`);
 
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
@@ -80,7 +97,7 @@ export const useTenantStore = create<TenantState>()(
 
           const config: TenantConfig = {
             id: data.id,
-            name: data.name || DEFAULT_CONFIG.name,
+            name: data.app_name || DEFAULT_CONFIG.name,
             short_name: data.short_name || DEFAULT_CONFIG.short_name,
             logo_url: data.logo_url ?? null,
             favicon_url: data.favicon_url ?? null,
@@ -92,9 +109,9 @@ export const useTenantStore = create<TenantState>()(
           };
 
           applyBrandingToDOM(config.branding);
+          applyFaviconToDOM(config.favicon_url);
           set({ config, isLoaded: true });
         } catch {
-          // Si la API no responde, usar defaults y aplicarlos al DOM
           applyBrandingToDOM(get().config.branding);
           set({ isLoaded: true });
         }

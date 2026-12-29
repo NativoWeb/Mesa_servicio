@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\BrandingSetting;
 use App\Models\SlaConfig;
 use App\Models\Tenant;
 use App\Models\User;
@@ -110,6 +111,28 @@ class DatabaseSeeder extends Seeder
                 ['value' => $config['value'], 'updated_at' => now(), 'created_at' => now()]
             );
         }
+
+        // --- Branding por defecto (contexto central) ---
+        BrandingSetting::firstOrCreate(
+            ['tenant_id' => null],
+            [
+                'app_name' => 'Mesa de Servicio TI',
+                'short_name' => 'SD',
+                'branding' => [
+                    'primary' => '#1B5E20',
+                    'primary_light' => '#4CAF50',
+                    'primary_dark' => '#0c3324',
+                    'accent' => '#b8d432',
+                    'sidebar_from' => '#0f3d2b',
+                    'sidebar_to' => '#08261b',
+                    'background' => '#FAFAFA',
+                    'card' => '#FFFFFF',
+                    'text_primary' => '#1A1A1A',
+                    'text_secondary' => '#6B7280',
+                ],
+                'timezone' => 'America/Bogota',
+            ]
+        );
 
         // --- Tenant UTS por defecto (crear o actualizar) ---
         $existingTenant = Tenant::find('uts');

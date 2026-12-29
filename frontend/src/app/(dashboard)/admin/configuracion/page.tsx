@@ -6,6 +6,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import api from '@/lib/api';
 import { toast } from 'sonner';
 import TemplateManager from '@/components/templates/template-manager';
+import BrandingSettings from '@/components/settings/branding-settings';
 
 type ConfigData = Record<string, string>;
 
@@ -34,12 +35,12 @@ const CAMPUS_OPTIONS = [
   'Charala',
 ];
 
-type TabKey = 'general' | 'smtp' | 'ldap' | 'templates' | 'backup';
+type TabKey = 'general' | 'smtp' | 'ldap' | 'templates' | 'backup' | 'branding';
 
 export default function AdminConfigPage() {
   const searchParams = useSearchParams();
   const tabFromUrl = searchParams.get('tab') as TabKey | null;
-  const validTabs: TabKey[] = ['general', 'smtp', 'ldap', 'templates', 'backup'];
+  const validTabs: TabKey[] = ['general', 'smtp', 'ldap', 'templates', 'backup', 'branding'];
   const initialTab = tabFromUrl && validTabs.includes(tabFromUrl) ? tabFromUrl : 'general';
   const [activeTab, setActiveTab] = useState<TabKey>(initialTab);
   const [form, setForm] = useState<ConfigData>({});
@@ -99,6 +100,7 @@ export default function AdminConfigPage() {
     { key: 'ldap', label: 'LDAP / SSO' },
     { key: 'templates', label: 'Plantillas' },
     { key: 'backup', label: 'Backup' },
+    { key: 'branding', label: 'Marca' },
   ];
 
   if (isLoading) {
@@ -138,7 +140,7 @@ export default function AdminConfigPage() {
         <div className="nw-card card-pad space-y-4">
           <h2 className="font-semibold text-[var(--ink)] mb-2">Configuración General</h2>
           <div className="banner warn">
-            Estos ajustes aplican a notificaciones y correos del sistema. El logo, nombre y colores del sidebar se configuran en <strong>Tenants</strong>.
+            Estos ajustes aplican a notificaciones y correos del sistema. El logo, nombre y colores del sidebar se configuran en la pestana <strong>Marca</strong>.
           </div>
           {GENERAL_KEYS.map(({ key, label, placeholder }) => (
             <div key={key}>
@@ -218,6 +220,9 @@ export default function AdminConfigPage() {
       {/* Templates */}
       {activeTab === 'templates' && <TemplateManager />}
 
+      {/* Branding */}
+      {activeTab === 'branding' && <BrandingSettings />}
+
       {/* Backup */}
       {activeTab === 'backup' && (
         <div className="nw-card card-pad space-y-4">
@@ -244,7 +249,7 @@ export default function AdminConfigPage() {
       )}
 
       {/* Save button (not shown on placeholder/info-only tabs) */}
-      {activeTab !== 'backup' && activeTab !== 'ldap' && activeTab !== 'templates' && (
+      {activeTab !== 'backup' && activeTab !== 'ldap' && activeTab !== 'templates' && activeTab !== 'branding' && (
         <div className="flex justify-end">
           <button
             onClick={handleSave}

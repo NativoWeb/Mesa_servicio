@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AssetController;
 use App\Http\Controllers\Api\AttachmentController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BrandingSettingController;
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\MaintenanceController;
@@ -15,7 +16,6 @@ use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\ShiftController;
 use App\Http\Controllers\Api\SlaConfigController;
 use App\Http\Controllers\Api\SystemConfigController;
-use App\Http\Controllers\Api\TenantBrandingController;
 use App\Http\Controllers\Api\TenantController;
 use App\Http\Controllers\Api\TicketController;
 use App\Http\Controllers\Api\UserController;
@@ -27,8 +27,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// --- Branding del tenant (publico, sin auth) ---
-Route::get('tenant/branding', [TenantBrandingController::class, 'show']);
+// --- Branding (publico, sin auth) ---
+Route::get('branding', [BrandingSettingController::class, 'show']);
+Route::get('tenant/branding', [BrandingSettingController::class, 'show']);
 
 // --- Autenticacion (publicas, con rate limit) ---
 Route::prefix('auth')->middleware('throttle:5,1')->group(function () {
@@ -88,6 +89,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('sla-configs', SlaConfigController::class)->only(['index', 'store', 'update']);
         Route::apiResource('roles', RoleController::class);
         Route::get('permissions', [RoleController::class, 'permissions']);
+
+        // Branding (admin)
+        Route::put('branding', [BrandingSettingController::class, 'update']);
+        Route::post('branding/logo', [BrandingSettingController::class, 'uploadLogo']);
+        Route::post('branding/favicon', [BrandingSettingController::class, 'uploadFavicon']);
+        Route::delete('branding/logo', [BrandingSettingController::class, 'deleteLogo']);
+        Route::delete('branding/favicon', [BrandingSettingController::class, 'deleteFavicon']);
     });
 
     // --- Admin + IT Leader + Inventory Manager: lectura de usuarios ---

@@ -253,7 +253,7 @@ function AppSidebarInner() {
   return (
     <aside
       className="w-[272px] min-h-screen text-white flex flex-col sticky top-0 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #0f3d2b, #08261b)' }}
+      style={{ background: 'linear-gradient(180deg, var(--brand-sidebar-from, #0f3d2b), var(--brand-sidebar-to, #08261b))' }}
     >
       {/* Decorative glow */}
       <div
@@ -274,7 +274,7 @@ function AppSidebarInner() {
           ) : (
             <div
               className="w-10 h-10 flex items-center justify-center font-[800] text-[15px]"
-              style={{ background: '#b8d432', color: '#0c3324', borderRadius: '11px', letterSpacing: '-0.04em', boxShadow: '0 6px 18px -6px rgba(184,212,50,.6)' }}
+              style={{ background: 'var(--brand-accent, #b8d432)', color: 'var(--brand-primary-dark, #0c3324)', borderRadius: '11px', letterSpacing: '-0.04em', boxShadow: '0 6px 18px -6px rgba(184,212,50,.6)' }}
             >
               {logoInitials}
             </div>

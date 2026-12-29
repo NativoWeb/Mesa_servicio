@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { useAuthStore, getRoleRoute } from '@/stores/auth-store';
+import { useTenantStore } from '@/stores/tenant-store';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -14,6 +15,12 @@ export default function LoginPage() {
   const { login } = useAuth();
   const router = useRouter();
   const { isAuthenticated, user, isHydrated } = useAuthStore();
+  const config = useTenantStore((s) => s.config);
+  const loadBranding = useTenantStore((s) => s.loadBranding);
+
+  useEffect(() => {
+    loadBranding();
+  }, [loadBranding]);
 
   useEffect(() => {
     if (isHydrated && isAuthenticated && user) {
@@ -48,7 +55,7 @@ export default function LoginPage() {
       {/* Panel izquierdo — branding */}
       <div
         className="hidden lg:flex relative overflow-hidden"
-        style={{ background: 'linear-gradient(140deg, #0f3d2b, #08261b)' }}
+        style={{ background: 'linear-gradient(140deg, var(--brand-sidebar-from, #0f3d2b), var(--brand-sidebar-to, #08261b))' }}
       >
         {/* Dot pattern */}
         <div
@@ -62,28 +69,37 @@ export default function LoginPage() {
         <div
           className="absolute w-[500px] h-[500px] -bottom-32 -right-32 animate-pulse"
           style={{
-            background: 'radial-gradient(circle, rgba(184,212,50,.35), transparent 65%)',
+            background: `radial-gradient(circle, color-mix(in srgb, var(--brand-accent, #b8d432) 35%, transparent), transparent 65%)`,
           }}
         />
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <div
-                className="w-10 h-10 flex items-center justify-center font-bold text-sm"
-                style={{ background: '#b8d432', color: '#0c3324', borderRadius: '11px' }}
-              >
-                SD
-              </div>
+              {config.logo_url ? (
+                <img
+                  src={config.logo_url}
+                  alt={config.short_name || 'Logo'}
+                  className="w-10 h-10 object-contain"
+                  style={{ borderRadius: '11px' }}
+                />
+              ) : (
+                <div
+                  className="w-10 h-10 flex items-center justify-center font-bold text-sm"
+                  style={{ background: 'var(--brand-accent, #b8d432)', color: 'var(--brand-primary-dark, #0c3324)', borderRadius: '11px' }}
+                >
+                  {(config.short_name || 'SD').slice(0, 2).toUpperCase()}
+                </div>
+              )}
               <div>
-                <h2 className="text-white font-semibold text-lg leading-tight">Service Desk</h2>
-                <p style={{ color: '#b6cfbf' }} className="text-sm">Mesa de Servicio TI</p>
+                <h2 className="text-white font-semibold text-lg leading-tight">{config.short_name || 'Service Desk'}</h2>
+                <p style={{ color: '#b6cfbf' }} className="text-sm">{config.name || 'Mesa de Servicio TI'}</p>
               </div>
             </div>
           </div>
 
           <div>
             <h1 className="text-white leading-tight mb-4" style={{ fontSize: 'clamp(34px, 4vw, 54px)', fontWeight: 850 }}>
-              Mesa de Servicio TI
+              {config.name || 'Mesa de Servicio TI'}
             </h1>
             <p style={{ color: '#b6cfbf' }} className="text-lg leading-relaxed max-w-md">
               Plataforma de gestion de soporte tecnico e inventario de activos tecnologicos institucionales.
@@ -111,7 +127,7 @@ export default function LoginPage() {
           </div>
 
           <p style={{ color: 'rgba(184,212,50,.45)' }} className="text-xs">
-            &copy; 2026 Mesa de Servicio TI
+            &copy; 2026 {config.name || 'Mesa de Servicio TI'}
           </p>
         </div>
       </div>
@@ -122,13 +138,17 @@ export default function LoginPage() {
           {/* Logo movil */}
           <div className="lg:hidden text-center mb-8">
             <div className="inline-flex items-center gap-2 mb-4">
-              <div
-                className="w-10 h-10 flex items-center justify-center font-bold text-sm"
-                style={{ background: '#b8d432', color: '#0c3324', borderRadius: '11px' }}
-              >
-                SD
-              </div>
-              <span className="text-xl font-bold" style={{ color: 'var(--ink)' }}>Mesa de Servicio TI</span>
+              {config.logo_url ? (
+                <img src={config.logo_url} alt={config.short_name || 'Logo'} className="w-10 h-10 object-contain" style={{ borderRadius: '11px' }} />
+              ) : (
+                <div
+                  className="w-10 h-10 flex items-center justify-center font-bold text-sm"
+                  style={{ background: 'var(--brand-accent, #b8d432)', color: 'var(--brand-primary-dark, #0c3324)', borderRadius: '11px' }}
+                >
+                  {(config.short_name || 'SD').slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <span className="text-xl font-bold" style={{ color: 'var(--ink)' }}>{config.name || 'Mesa de Servicio TI'}</span>
             </div>
           </div>
 
@@ -143,12 +163,16 @@ export default function LoginPage() {
           >
             {/* Brand mark */}
             <div className="mb-6">
-              <div
-                className="w-10 h-10 flex items-center justify-center font-bold text-sm mb-4 hidden lg:flex"
-                style={{ background: '#b8d432', color: '#0c3324', borderRadius: '11px' }}
-              >
-                SD
-              </div>
+              {config.logo_url ? (
+                <img src={config.logo_url} alt={config.short_name || 'Logo'} className="w-10 h-10 object-contain mb-4 hidden lg:block" style={{ borderRadius: '11px' }} />
+              ) : (
+                <div
+                  className="w-10 h-10 flex items-center justify-center font-bold text-sm mb-4 hidden lg:flex"
+                  style={{ background: 'var(--brand-accent, #b8d432)', color: 'var(--brand-primary-dark, #0c3324)', borderRadius: '11px' }}
+                >
+                  {(config.short_name || 'SD').slice(0, 2).toUpperCase()}
+                </div>
+              )}
               <h1 className="font-[800] text-[28px]" style={{ color: 'var(--ink)' }}>Iniciar sesion</h1>
               <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>Ingresa con tu cuenta institucional</p>
             </div>
@@ -308,7 +332,7 @@ export default function LoginPage() {
           </div>
 
           <p className="text-center text-xs mt-6" style={{ color: 'var(--faint)' }}>
-            Mesa de Servicio TI
+            {config.name || 'Mesa de Servicio TI'}
           </p>
         </div>
       </div>
