@@ -274,12 +274,13 @@ export default function AdminReportesPage() {
       {/* TAB: By Technician (REP-01) */}
       {activeTab === 'by_technician' && (
         lbt ? <Skeleton /> : (
-          <div className="nw-card card-pad overflow-x-auto">
+          <div className="nw-card card-pad">
             <h3 className="font-semibold text-[var(--ink)] mb-4">Tickets por Tecnico</h3>
             {!byTechData || (Array.isArray(byTechData) && byTechData.length === 0) ? (
               <p className="text-[var(--faint)] text-center py-4">Sin datos</p>
             ) : (
-              <table className="w-full text-sm">
+              <div className="nw-table-wrap">
+              <table className="nw-table w-full text-sm">
                 <thead>
                   <tr className="text-left text-[var(--muted)] border-b">
                     <th className="py-2 pr-4">Tecnico</th>
@@ -303,6 +304,7 @@ export default function AdminReportesPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         )
@@ -318,12 +320,13 @@ export default function AdminReportesPage() {
                 <p className="text-4xl font-bold text-[var(--selva-500)]">{slaData.overall_rate}%</p>
               </div>
             )}
-            <div className="nw-card card-pad overflow-x-auto">
+            <div className="nw-card card-pad">
               <h3 className="font-semibold text-[var(--ink)] mb-4">Cumplimiento SLA por Prioridad</h3>
               {!slaData?.data?.length ? (
                 <p className="text-[var(--faint)] text-center py-4">Sin datos</p>
               ) : (
-                <table className="w-full text-sm">
+                <div className="nw-table-wrap">
+                <table className="nw-table w-full text-sm">
                   <thead>
                     <tr className="text-left text-[var(--muted)] border-b">
                       <th className="py-2 pr-4">Prioridad</th>
@@ -347,6 +350,7 @@ export default function AdminReportesPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
           </div>
@@ -356,12 +360,13 @@ export default function AdminReportesPage() {
       {/* TAB: Maintenance Detailed (REP-04) */}
       {activeTab === 'maint_detailed' && (
         lmd ? <Skeleton /> : (
-          <div className="nw-card card-pad overflow-x-auto">
+          <div className="nw-card card-pad">
             <h3 className="font-semibold text-[var(--ink)] mb-4">Historial Detallado de Mantenimientos</h3>
             {!maintDetailed || (Array.isArray(maintDetailed) && maintDetailed.length === 0) ? (
               <p className="text-[var(--faint)] text-center py-4">Sin datos</p>
             ) : (
-              <table className="w-full text-sm">
+              <div className="nw-table-wrap">
+              <table className="nw-table w-full text-sm">
                 <thead>
                   <tr className="text-left text-[var(--muted)] border-b">
                     <th className="py-2 pr-4">ID</th>
@@ -387,6 +392,7 @@ export default function AdminReportesPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         )
@@ -395,12 +401,13 @@ export default function AdminReportesPage() {
       {/* TAB: User Activity (REP-05) */}
       {activeTab === 'user_activity' && (
         lua ? <Skeleton /> : (
-          <div className="nw-card card-pad overflow-x-auto">
+          <div className="nw-card card-pad">
             <h3 className="font-semibold text-[var(--ink)] mb-4">Actividad de Usuarios</h3>
             {!userActivity || (Array.isArray(userActivity) && userActivity.length === 0) ? (
               <p className="text-[var(--faint)] text-center py-4">Sin datos</p>
             ) : (
-              <table className="w-full text-sm">
+              <div className="nw-table-wrap">
+              <table className="nw-table w-full text-sm">
                 <thead>
                   <tr className="text-left text-[var(--muted)] border-b">
                     <th className="py-2 pr-4">Usuario</th>
@@ -420,6 +427,7 @@ export default function AdminReportesPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </div>
         )

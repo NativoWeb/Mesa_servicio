@@ -232,7 +232,7 @@ export default function LiderDashboardPage() {
         </div>
         <div className="card-body p-0">
           {unassigned_tickets && unassigned_tickets.length > 0 ? (
-            <div className="overflow-x-auto">
+            <div className="nw-table-wrap">
               <table className="nw-table">
                 <thead>
                   <tr>

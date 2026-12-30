@@ -109,7 +109,7 @@ function LiderTicketsContent() {
             />
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="nw-table-wrap">
           <table className="nw-table">
             <thead>
               <tr>

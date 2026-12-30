@@ -51,7 +51,7 @@ export default function NotificacionesPage() {
           data.data.map((n: Notification) => (
             <div
               key={n.id}
-              className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-5 flex items-start gap-4 hover:shadow-[var(--sh-1)] transition-shadow"
+              className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-5 flex items-start gap-4 hover:shadow-[var(--el-2)] transition-shadow"
             >
               {/* Icono */}
               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${subjectColor(n.subject_type)}`}>

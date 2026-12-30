@@ -402,8 +402,8 @@ function CalendarView() {
         </div>
       ) : (
         <div className="nw-card overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="nw-table-wrap">
+            <table className="nw-table w-full text-sm">
               <thead>
                 <tr className="border-b bg-[var(--surface-2)]">
                   <th className="text-left p-3 pl-4 font-semibold text-[var(--muted)] text-xs uppercase sticky left-0 bg-[var(--surface-2)] min-w-[160px]">
@@ -429,7 +429,7 @@ function CalendarView() {
               </thead>
               <tbody>
                 {technicians.map(tech => (
-                  <tr key={tech.id} className="border-b last:border-b-0 hover:bg-[var(--surface-2)]">
+                  <tr key={tech.id} className="border-b last:border-b-0">
                     <td className="p-3 pl-4 sticky left-0 bg-[var(--surface)]">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-full bg-[var(--low-bg)] flex items-center justify-center text-[var(--selva-500)] text-[10px] font-bold shrink-0">
@@ -458,7 +458,7 @@ function CalendarView() {
                                   <button
                                     key={shift.id}
                                     onClick={() => openEdit(shift)}
-                                    className={`w-full text-left p-1.5 rounded-lg text-[11px] border transition-all hover:shadow-[var(--sh-1)] ${sCfg.color} border-current/10`}
+                                    className={`w-full text-left p-1.5 rounded-lg text-[11px] border transition-all hover:shadow-[var(--el-2)] ${sCfg.color} border-current/10`}
                                   >
                                     <div className="flex items-center gap-1 font-medium">
                                       <Clock className="w-3 h-3 shrink-0" />

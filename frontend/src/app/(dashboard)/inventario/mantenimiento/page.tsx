@@ -35,7 +35,8 @@ export default function MantenimientosPage() {
       </div>
 
       <div className="bg-[var(--surface)] rounded-xl border overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+        <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
               <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
@@ -57,7 +58,7 @@ export default function MantenimientosPage() {
               data.data.map(m => {
                 const sLabel = m.status ? STATUS_LABELS[m.status] : null;
                 return (
-                  <tr key={m.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={m.id} className="border-b transition-colors">
                     <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">#{m.id}</td>
                     <td className="p-3 text-[var(--ink)] font-medium">{m.asset?.name || `Activo #${m.asset_id}`}</td>
                     <td className="p-3 text-[var(--ink-2)]">{TYPE_LABELS[m.type] || m.type}</td>
@@ -76,6 +77,7 @@ export default function MantenimientosPage() {
             )}
           </tbody>
         </table>
+        </div>
         {data && data.last_page > 1 && (
           <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
             <span>Pagina {data.current_page} de {data.last_page}</span>

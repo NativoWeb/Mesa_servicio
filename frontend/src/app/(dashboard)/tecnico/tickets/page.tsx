@@ -62,7 +62,7 @@ function TecnicoTicketsContent() {
       <div className="bg-[var(--surface)] rounded-xl border border-[var(--line)]">
         <div className="p-6 pb-0">
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <div className="flex gap-1 bg-[var(--surface-3)] rounded-lg p-1">
+            <div className="flex gap-1 bg-[var(--surface-3)] rounded-lg p-1 min-w-0 overflow-x-auto">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
@@ -70,7 +70,7 @@ function TecnicoTicketsContent() {
                     setPage(1);
                     router.push(tab.key ? `/tecnico/tickets?status=${tab.key}` : '/tecnico/tickets');
                   }}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap ${
                     statusFilter === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
                   }`}
                 >
@@ -87,8 +87,8 @@ function TecnicoTicketsContent() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+          <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-y border-[var(--line)] bg-[var(--surface-2)]">
                 <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
@@ -119,7 +119,7 @@ function TecnicoTicketsContent() {
                     <tr
                       key={t.id}
                       onClick={() => router.push(`/tecnico/tickets/${t.id}`)}
-                      className="border-b border-[var(--line)] hover:bg-[var(--surface-2)] transition-colors cursor-pointer"
+                      className="border-b border-[var(--line)] transition-colors cursor-pointer"
                     >
                       <td className="p-3 pl-6">
                         <span className="font-mono font-medium text-[var(--selva-500)]">

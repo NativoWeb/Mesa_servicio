@@ -250,19 +250,39 @@ function AppSidebarInner() {
     })
     .filter(Boolean) as NavGroup[];
 
+  // Un unico item activo en toda la navegacion. El match por prefijo hacia
+  // que, p. ej. en /admin/usuarios, se marcaran a la vez "/admin" y
+  // "/admin/usuarios": dos aria-current="page" y un lector de pantalla
+  // anunciando dos paginas actuales. Gana el match mas especifico:
+  // coincidencia exacta de query primero, y si no, la ruta mas larga.
+  const activeKey = (() => {
+    let best: { key: string; score: number } | null = null;
+    for (const group of nav) {
+      for (const item of group.items) {
+        const [itemPath, itemQuery] = item.href.split("?");
+        let score = -1;
+        if (itemQuery) {
+          if (pathname === itemPath && currentSearch === itemQuery) {
+            score = 1000 + itemPath.length;
+          }
+        } else if (pathname === itemPath || pathname.startsWith(itemPath + "/")) {
+          score = itemPath.length;
+        }
+        if (score >= 0 && (!best || score > best.score)) {
+          best = { key: item.href + item.label, score };
+        }
+      }
+    }
+    return best?.key ?? null;
+  })();
+
   return (
-    <aside
-      className="w-[272px] min-h-screen text-white flex flex-col sticky top-0 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, var(--brand-sidebar-from, #0f3d2b), var(--brand-sidebar-to, #08261b))' }}
-    >
+    <aside className="nw-sidebar">
       {/* Decorative glow */}
-      <div
-        className="pointer-events-none absolute bottom-0 right-0 w-48 h-48"
-        style={{ background: 'radial-gradient(circle at 100% 100%, rgba(184,212,50,.16), transparent 65%)' }}
-      />
+      <div className="nw-sidebar__glow" />
 
       {/* Header — brand */}
-      <div style={{ padding: '20px 20px 14px', borderBottom: '1px solid rgba(255,255,255,.07)' }}>
+      <div className="nw-sidebar__head">
         <div className="flex items-center gap-3">
           {config.logo_url ? (
             <img
@@ -272,12 +292,7 @@ function AppSidebarInner() {
               style={{ borderRadius: '11px' }}
             />
           ) : (
-            <div
-              className="w-10 h-10 flex items-center justify-center font-[800] text-[15px]"
-              style={{ background: 'var(--brand-accent, #b8d432)', color: 'var(--brand-primary-dark, #0c3324)', borderRadius: '11px', letterSpacing: '-0.04em', boxShadow: '0 6px 18px -6px rgba(184,212,50,.6)' }}
-            >
-              {logoInitials}
-            </div>
+            <div className="nw-sidebar__logo">{logoInitials}</div>
           )}
           <div>
             <p className="text-[15px] font-bold leading-tight text-white">{config.short_name || 'SD'}</p>
@@ -286,92 +301,34 @@ function AppSidebarInner() {
             </p>
           </div>
         </div>
-        <div
-          className="mt-2.5 inline-flex items-center gap-1.5"
-          style={{
-            background: 'rgba(184,212,50,.14)',
-            color: 'var(--lima-400)',
-            border: '1px solid rgba(184,212,50,.28)',
-            borderRadius: '99px',
-            padding: '4px 10px',
-            fontSize: '12px',
-            fontWeight: 700,
-          }}
-        >
-          <i style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--lima-500)', boxShadow: '0 0 0 3px rgba(184,212,50,.2)', display: 'inline-block' }} />
+        <div className="nw-sidebar__role">
+          <i />
           {roleLabel}
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto relative z-10" style={{ padding: '6px 12px 20px', scrollbarWidth: 'thin', scrollbarColor: 'rgba(255,255,255,.15) transparent' }}>
+      <nav className="nw-sidebar__nav">
         {nav.map((group) => (
-          <div key={group.group} style={{ marginTop: 14 }}>
-            <span className="block" style={{ padding: '0 10px 6px', fontSize: '11.5px', fontWeight: 600, color: '#7f9e8c', letterSpacing: '0.02em' }}>
-              {group.group}
-            </span>
+          <div key={group.group} className="nw-nav-group">
+            <span className="nw-nav-group__label">{group.group}</span>
             <div>
               {group.items.map((item) => {
-                const [itemPath, itemQuery] = item.href.split("?");
-                let isActive: boolean;
-                if (itemQuery) {
-                  isActive = pathname === itemPath && currentSearch === itemQuery;
-                } else {
-                  const pathMatches = pathname === itemPath || pathname.startsWith(itemPath + "/");
-                  const siblingWithQueryMatches = group.items.some((sibling) => {
-                    const [sibPath, sibQuery] = sibling.href.split("?");
-                    return sibQuery && sibPath === itemPath && currentSearch === sibQuery;
-                  });
-                  isActive = pathMatches && !siblingWithQueryMatches;
-                }
+                const isActive = activeKey === item.href + item.label;
                 return (
                   <Link
                     key={item.href + item.label}
                     href={item.href}
-                    className="flex items-center relative"
-                    style={{
-                      gap: '11px',
-                      padding: '9px 10px',
-                      margin: '1px 0',
-                      borderRadius: '10px',
-                      textDecoration: 'none',
-                      fontSize: '14px',
-                      fontWeight: isActive ? 650 : 500,
-                      background: isActive ? 'rgba(184,212,50,.14)' : undefined,
-                      color: isActive ? '#ffffff' : '#c9dbcf',
-                      transition: 'background .18s, color .18s',
-                    }}
-                    onMouseEnter={(e) => {
-                      if (!isActive) {
-                        e.currentTarget.style.background = 'rgba(255,255,255,.06)';
-                        e.currentTarget.style.color = '#fff';
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (!isActive) {
-                        e.currentTarget.style.background = '';
-                        e.currentTarget.style.color = '#c9dbcf';
-                      }
-                    }}
+                    className={isActive ? "nw-nav-item is-active" : "nw-nav-item"}
+                    aria-current={isActive ? "page" : undefined}
                   >
-                    {isActive && (
-                      <span
-                        className="absolute"
-                        style={{ left: '-12px', top: '8px', bottom: '8px', width: '4px', background: 'var(--lima-500)', borderRadius: '0 4px 4px 0' }}
-                      />
-                    )}
-                    <item.icon
-                      className="w-[18px] h-[18px] shrink-0"
-                      style={{ color: isActive ? 'var(--lima-500)' : undefined }}
-                    />
-                    <span>{item.label}</span>
+                    {isActive && <span className="nw-nav-item__bar" />}
+                    <span className="nw-nav-item__ico">
+                      <item.icon aria-hidden="true" />
+                    </span>
+                    <span className="nw-nav-item__label">{item.label}</span>
                     {item.badge && item.badge > 0 && (
-                      <span
-                        className="ml-auto"
-                        style={{ minWidth: 22, height: 20, padding: '0 6px', borderRadius: '99px', background: 'var(--crit)', color: '#fff', fontSize: '11.5px', fontWeight: 700, display: 'grid', placeItems: 'center' }}
-                      >
-                        {item.badge}
-                      </span>
+                      <span className="nw-nav-item__badge">{item.badge}</span>
                     )}
                   </Link>
                 );
@@ -382,13 +339,8 @@ function AppSidebarInner() {
       </nav>
 
       {/* User footer */}
-      <div className="relative z-10 flex items-center" style={{ padding: '14px 16px 18px', borderTop: '1px solid rgba(255,255,255,.07)', gap: '10px' }}>
-          <div
-            className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0"
-            style={{ background: 'rgba(255,255,255,.1)' }}
-          >
-            {initials}
-          </div>
+      <div className="nw-sidebar__foot">
+          <div className="nw-sidebar__foot-avatar">{initials}</div>
           <div className="flex-1 min-w-0">
             <p className="text-[13.5px] font-bold text-white truncate">{user?.name}</p>
             <p className="text-[12px] truncate" style={{ color: '#8fae9c' }}>{roleLabel}</p>
@@ -396,11 +348,9 @@ function AppSidebarInner() {
           {role === 'admin' && (
             <button
               onClick={() => router.push('/admin/configuracion')}
-              className="transition-colors p-1"
-              style={{ color: 'rgba(255,255,255,.4)', background: 'rgba(255,255,255,.06)', borderRadius: '8px' }}
+              className="nw-sidebar__icon-btn"
               title="Configuracion"
-              onMouseEnter={(e) => { e.currentTarget.style.color = '#ffffff'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(255,255,255,.4)'; }}
+              aria-label="Configuracion"
             >
               <Settings className="w-4 h-4" />
             </button>

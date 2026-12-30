@@ -55,7 +55,8 @@ function MaintenanceView() {
       </div>
 
       <div className="bg-[var(--surface)] rounded-xl border overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+        <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
               <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
@@ -82,7 +83,7 @@ function MaintenanceView() {
               data.data.map((m) => {
                 const mStatus = MAINTENANCE_STATUS_CONFIG[m.status || ''];
                 return (
-                  <tr key={m.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={m.id} className="border-b transition-colors">
                     <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">#{m.id}</td>
                     <td className="p-3">
                       <p className="font-medium text-[var(--ink)]">{m.asset?.name || `Activo #${m.asset_id}`}</p>
@@ -106,6 +107,7 @@ function MaintenanceView() {
             )}
           </tbody>
         </table>
+        </div>
         {data && data.last_page > 1 && (
           <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} registros)</span>
@@ -171,7 +173,8 @@ function AssetsView() {
       </div>
 
       <div className="bg-[var(--surface)] rounded-xl border overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+        <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
               <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">Codigo</th>
@@ -193,7 +196,7 @@ function AssetsView() {
               data.data.map(a => {
                 const sCfg = ASSET_STATUS_CONFIG[a.status as keyof typeof ASSET_STATUS_CONFIG];
                 return (
-                  <tr key={a.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={a.id} className="border-b transition-colors">
                     <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">{a.asset_code}</td>
                     <td className="p-3">
                       <p className="font-medium text-[var(--ink)]">{a.name}</p>
@@ -213,6 +216,7 @@ function AssetsView() {
             )}
           </tbody>
         </table>
+        </div>
         {data && data.last_page > 1 && (
           <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} activos)</span>

@@ -56,7 +56,7 @@ export default function CuentadanteNotificacionesPage() {
           data.data.map((n: Notification) => (
             <div
               key={n.id}
-              className="nw-card card-pad border-l-4 border-l-green-600 flex items-start gap-4 hover:shadow-[var(--sh-1)] transition-shadow"
+              className="nw-card card-pad border-l-4 border-l-green-600 flex items-start gap-4 hover:shadow-[var(--el-2)] transition-shadow"
             >
               {/* Icono */}
               <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${subjectColor(n.subject_type)}`}>

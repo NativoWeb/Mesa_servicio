@@ -91,7 +91,7 @@ function CuentadanteContent() {
           {!dashboard?.maintenance_alerts || dashboard.maintenance_alerts.length === 0 ? (
             <p className="text-[var(--faint)] text-center py-8">No hay mantenimientos programados</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="nw-table-wrap">
               <table className="nw-table">
                 <thead>
                   <tr>
@@ -133,7 +133,7 @@ function CuentadanteContent() {
             <p className="text-[var(--faint)] text-center py-8">No tienes equipos asignados</p>
           ) : (
             <>
-              <div className="overflow-x-auto">
+              <div className="nw-table-wrap">
                 <table className="nw-table">
                   <thead>
                     <tr>

@@ -9,7 +9,7 @@ interface StatsCardProps {
 
 export function StatsCard({ label, value, icon, trend, trendUp, color = "text-[var(--ink)]" }: StatsCardProps) {
   return (
-    <div className="bg-[var(--surface)] rounded-xl border p-4 hover:shadow-[var(--sh-1)] transition-shadow">
+    <div className="bg-[var(--surface)] rounded-xl border p-4 hover:shadow-[var(--el-2)] transition-shadow">
       <div className="flex items-start justify-between">
         <div>
           <p className="text-xs text-[var(--muted)] uppercase tracking-wider">{label}</p>

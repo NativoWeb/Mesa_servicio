@@ -21,7 +21,8 @@ export default function TecnicoEquiposPage() {
       <p className="text-[var(--muted)] mb-6">Activos del inventario asociados a tus tickets asignados.</p>
 
       <div className="bg-[var(--surface)] rounded-xl border border-[var(--line)] overflow-hidden">
-        <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+        <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--line)] bg-[var(--surface-2)]">
               <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">Codigo Activo</th>
@@ -50,7 +51,7 @@ export default function TecnicoEquiposPage() {
                 const asset = t.asset!;
                 const sCfg = STATUS_CONFIG[t.status as keyof typeof STATUS_CONFIG];
                 return (
-                  <tr key={`${t.id}-${asset.id}`} className="border-b border-[var(--line)] hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={`${t.id}-${asset.id}`} className="border-b border-[var(--line)] transition-colors">
                     <td className="p-3 pl-6">
                       <span className="font-mono font-medium text-[var(--selva-500)]">{asset.asset_code}</span>
                     </td>
@@ -72,6 +73,7 @@ export default function TecnicoEquiposPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

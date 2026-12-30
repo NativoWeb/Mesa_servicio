@@ -138,7 +138,7 @@ export default function InventarioDashboardPage() {
           { label: 'Averiados', value: dashboard?.assets.damaged ?? '-', color: 'text-[var(--crit)]' },
           { label: 'Dados de Baja', value: dashboard?.assets.decommissioned ?? '-', color: 'text-[var(--med)]' },
         ].map((s) => (
-          <div key={s.label} className="nw-card card-pad hover:shadow-[var(--sh-1)] transition-shadow">
+          <div key={s.label} className="nw-card nw-card--raised card-pad hover:shadow-[var(--el-3)] transition-shadow">
             <p className="text-xs text-[var(--muted)] uppercase tracking-wider">{s.label}</p>
             <p className={`text-2xl font-bold mt-1 ${s.color}`}>{s.value}</p>
           </div>
@@ -216,6 +216,7 @@ export default function InventarioDashboardPage() {
 
       {/* Table */}
       <div className="nw-card overflow-hidden">
+        <div className="nw-table-wrap">
         <table className="nw-table">
           <thead>
             <tr>
@@ -247,7 +248,7 @@ export default function InventarioDashboardPage() {
               data.data.map((a: Asset) => {
                 const sCfg = ASSET_STATUS_CONFIG[a.status as keyof typeof ASSET_STATUS_CONFIG];
                 return (
-                  <tr key={a.id} className={`border-b hover:bg-[var(--surface-2)] transition-colors ${selectedIds.has(a.id) ? 'bg-[var(--low-bg)]' : ''}`}>
+                  <tr key={a.id} className={`border-b transition-colors ${selectedIds.has(a.id) ? 'bg-[var(--low-bg)]' : ''}`}>
                     <td className="p-3 pl-6">
                       <input
                         type="checkbox"
@@ -276,6 +277,7 @@ export default function InventarioDashboardPage() {
             )}
           </tbody>
         </table>
+        </div>
         {data && data.last_page > 1 && (
           <div className="pager">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} activos)</span>

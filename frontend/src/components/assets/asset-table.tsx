@@ -1,7 +1,8 @@
 export function AssetTable() {
   return (
     <div className="bg-[var(--surface)] rounded-xl border overflow-hidden">
-      <table className="w-full text-sm">
+      <div className="nw-table-wrap">
+      <table className="nw-table w-full text-sm">
         <thead>
           <tr className="border-b bg-[var(--surface-2)]">
             <th className="text-left p-3 text-xs font-semibold text-[var(--muted)]">Equipo</th>
@@ -21,6 +22,7 @@ export function AssetTable() {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

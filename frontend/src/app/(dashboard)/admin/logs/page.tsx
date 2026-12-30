@@ -119,7 +119,7 @@ export default function AdminLogsPage() {
           <div className="text-center py-12 text-[var(--crit)]">Error al cargar los logs de auditoría</div>
         ) : (
           <>
-            <div className="overflow-x-auto">
+            <div className="nw-table-wrap">
               <table className="nw-table w-full">
                 <thead>
                   <tr>

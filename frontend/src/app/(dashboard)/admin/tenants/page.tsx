@@ -166,6 +166,7 @@ export default function AdminTenantsPage() {
 
       {/* Table */}
       <div className="nw-card overflow-hidden">
+        <div className="nw-table-wrap">
         <table className="nw-table">
           <thead>
             <tr>
@@ -194,7 +195,7 @@ export default function AdminTenantsPage() {
               </tr>
             ) : (
               tenants.map(tenant => (
-                <tr key={tenant.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                <tr key={tenant.id} className="border-b transition-colors">
                   <td className="p-3 pl-6 font-mono text-xs text-[var(--ink-2)]">{tenant.id}</td>
                   <td className="p-3 font-medium text-[var(--ink)]">{tenant.data?.name || '-'}</td>
                   <td className="p-3 text-[var(--ink-2)]">
@@ -219,6 +220,7 @@ export default function AdminTenantsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

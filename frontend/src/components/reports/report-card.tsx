@@ -7,7 +7,7 @@ interface ReportCardProps {
 
 export function ReportCard({ id, title, description, formats }: ReportCardProps) {
   return (
-    <div className="bg-[var(--surface)] rounded-xl border p-6 hover:shadow-[var(--sh-1)] transition-shadow">
+    <div className="bg-[var(--surface)] rounded-xl border p-6 hover:shadow-[var(--el-2)] transition-shadow">
       <p className="text-xs text-[var(--muted)] font-medium">{id}</p>
       <h3 className="font-semibold text-[var(--ink)] mt-1">{title}</h3>
       <p className="text-xs text-[var(--muted)] mt-1">{description}</p>

@@ -53,7 +53,7 @@ export default function TecnicoDashboardPage() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {kpis.map((stat) => (
-          <div key={stat.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-4 hover:shadow-[var(--sh-1)] transition-shadow">
+          <div key={stat.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-4 hover:shadow-[var(--el-2)] transition-shadow">
             <div className={`w-10 h-10 ${stat.bg} rounded-lg flex items-center justify-center ${stat.color} mb-2`}>
               <div className="w-3 h-3 rounded-full bg-current" />
             </div>
@@ -72,12 +72,12 @@ export default function TecnicoDashboardPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
-            <div className="flex gap-1 bg-[var(--surface-3)] rounded-lg p-1">
+            <div className="flex gap-1 bg-[var(--surface-3)] rounded-lg p-1 min-w-0 overflow-x-auto">
               {tabs.map((tab) => (
                 <button
                   key={tab.key}
                   onClick={() => { setActiveTab(tab.key); setPage(1); }}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap ${
                     activeTab === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
                   }`}
                 >
@@ -98,8 +98,8 @@ export default function TecnicoDashboardPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
+        <div className="nw-table-wrap">
+          <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-y border-[var(--line)] bg-[var(--surface-2)]">
                 <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
@@ -126,7 +126,7 @@ export default function TecnicoDashboardPage() {
                   const sCfg = STATUS_CONFIG[t.status as keyof typeof STATUS_CONFIG];
                   const pCfg = PRIORITY_CONFIG[t.priority as keyof typeof PRIORITY_CONFIG];
                   return (
-                    <tr key={t.id} className="border-b border-[var(--line)] hover:bg-[var(--surface-2)] transition-colors">
+                    <tr key={t.id} className="border-b border-[var(--line)] transition-colors">
                       <td className="p-3 pl-6">
                         <Link href={`/tecnico/tickets/${t.id}`} className="font-mono font-medium text-[var(--selva-500)] hover:underline">
                           #{t.id}

@@ -68,7 +68,7 @@ export default function MiTurnoPage() {
           { label: 'Total turnos', value: shifts.length, sub: 'Registrados' },
           { label: 'Sede principal', value: user?.campus || '-', sub: 'Asignada' },
         ].map((stat) => (
-          <div key={stat.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-5 hover:shadow-[var(--sh-1)] transition-shadow">
+          <div key={stat.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-5 hover:shadow-[var(--el-2)] transition-shadow">
             <p className="text-xl font-bold text-[var(--ink)]">{stat.value}</p>
             <p className="text-sm text-[var(--ink-2)]">{stat.label}</p>
             <p className="text-xs text-[var(--faint)] mt-0.5">{stat.sub}</p>

@@ -195,7 +195,8 @@ export default function AdminUsuariosPage() {
 
       {/* Table */}
       <div className="nw-card overflow-hidden">
-        <table className="nw-table">
+        <div className="nw-table-wrap">
+          <table className="nw-table">
           <thead>
             <tr>
               <th>Nombre</th>
@@ -214,7 +215,7 @@ export default function AdminUsuariosPage() {
               <tr><td colSpan={5} className="text-center py-12 text-[var(--faint)]">No se encontraron usuarios</td></tr>
             ) : (
               data.data.map(u => (
-                <tr key={u.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                <tr key={u.id} className="border-b transition-colors">
                   <td className="p-3 pl-6 font-medium text-[var(--ink)]">{u.name}</td>
                   <td className="p-3 text-[var(--ink-2)]">{u.email}</td>
                   <td className="p-3">
@@ -229,7 +230,8 @@ export default function AdminUsuariosPage() {
               ))
             )}
           </tbody>
-        </table>
+          </table>
+        </div>
         {data && data.last_page > 1 && (
           <div className="pager">
             <span>Página {data.current_page} de {data.last_page} ({data.total} usuarios)</span>

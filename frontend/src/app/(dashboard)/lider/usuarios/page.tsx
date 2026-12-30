@@ -222,7 +222,7 @@ export default function UsuariosRolesPage() {
           </select>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="nw-table-wrap">
           <table className="nw-table">
             <thead>
               <tr>
@@ -243,7 +243,7 @@ export default function UsuariosRolesPage() {
                 <tr><td colSpan={6} className="text-center py-12 text-[var(--faint)]">No se encontraron usuarios</td></tr>
               ) : (
                 data.data.map(u => (
-                  <tr key={u.id} className="border-b hover:bg-[var(--surface-2)] transition-colors">
+                  <tr key={u.id} className="border-b transition-colors">
                     <td className="p-3 pl-6">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-[var(--low-bg)] flex items-center justify-center text-[var(--selva-500)] text-xs font-bold">

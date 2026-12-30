@@ -26,7 +26,7 @@ const priorityLabels = {
 
 export function TicketCard({ ticketNumber, title, category, priority, status, date, assignee }: TicketCardProps) {
   return (
-    <div className="bg-[var(--surface)] rounded-xl border p-4 hover:shadow-[var(--sh-1)] transition-shadow">
+    <div className="bg-[var(--surface)] rounded-xl border p-4 hover:shadow-[var(--el-2)] transition-shadow">
       <div className="flex items-start justify-between mb-2">
         <span className="text-sm font-mono font-medium text-[var(--ink)]">{ticketNumber}</span>
         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${priorityColors[priority]}`}>

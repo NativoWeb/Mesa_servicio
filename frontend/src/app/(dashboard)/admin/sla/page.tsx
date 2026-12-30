@@ -155,6 +155,7 @@ export default function AdminSlaPage() {
       </div>
 
       <div className="nw-card overflow-hidden">
+        <div className="nw-table-wrap">
         <table className="nw-table">
           <thead>
             <tr>
@@ -165,7 +166,7 @@ export default function AdminSlaPage() {
           </thead>
           <tbody>
             {editableRows.map((row, index) => (
-              <tr key={row.id} className="border-b hover:bg-[var(--surface-2)]">
+              <tr key={row.id} className="border-b">
                 <td className="p-4">
                   <span className={`text-xs px-2 py-1 rounded-full font-medium ${priorityColors[row.priority] || 'bg-[var(--surface-3)] text-[var(--ink-2)]'}`}>
                     {priorityLabels[row.priority] || row.priority}
@@ -208,6 +209,7 @@ export default function AdminSlaPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   );

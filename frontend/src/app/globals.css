@@ -79,6 +79,17 @@
   --sh-1:0 1px 2px rgba(16,40,28,.05),0 1px 1px rgba(16,40,28,.03);
   --sh-2:0 6px 18px -8px rgba(12,51,36,.18),0 2px 4px rgba(12,51,36,.05);
   --sh-3:0 24px 60px -20px rgba(8,38,27,.35),0 8px 18px -10px rgba(8,38,27,.2);
+
+  /* Escala de elevacion — jerarquia visual.
+     No sustituye a --sh-1/2/3 (se conservan); anade niveles intermedios
+     para que tarjetas, KPIs, flotantes y modales no se lean al mismo nivel. */
+  --el-1:0 1px 2px rgba(16,40,28,.055),0 2px 6px -3px rgba(12,51,36,.07);
+  --el-2:0 1px 2px rgba(16,40,28,.05),0 8px 18px -10px rgba(12,51,36,.22);
+  --el-3:0 2px 4px rgba(16,40,28,.06),0 18px 34px -16px rgba(12,51,36,.30);
+  --el-float:0 10px 24px -12px rgba(12,51,36,.28),0 2px 6px -2px rgba(12,51,36,.12);
+  /* Sombra del header sticky de tabla (necesita contraparte en .dark) */
+  --th-shadow:rgba(12,51,36,.34);
+
   --ease:cubic-bezier(.2,.8,.2,1); --ease-out:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.56,.64,1);
 
   /* shadcn semantic tokens — mapped to NativoWeb palette */
@@ -134,6 +145,14 @@
   --line:#22312a; --line-2:#2e4037;
   --crit-bg:#3a1716; --high-bg:#3a2414; --med-bg:#352d10; --low-bg:#13301f; --info-bg:#132a3b; --violet-bg:#231d3d;
   --lima-100:#25300c;
+
+  /* Elevacion en oscuro: la sombra verde no se ve sobre fondos oscuros */
+  --el-1:0 1px 2px rgba(0,0,0,.34),0 2px 6px -3px rgba(0,0,0,.40);
+  --el-2:0 1px 2px rgba(0,0,0,.40),0 8px 18px -10px rgba(0,0,0,.62);
+  --el-3:0 2px 4px rgba(0,0,0,.44),0 18px 34px -16px rgba(0,0,0,.72);
+  --el-float:0 10px 24px -12px rgba(0,0,0,.66),0 2px 6px -2px rgba(0,0,0,.44);
+  /* La sombra verde no se ve sobre fondo oscuro */
+  --th-shadow:rgba(0,0,0,.70);
 
   /* shadcn dark tokens */
   /* --canvas #0b1310 → hsl(152, 28%, 5%) */
@@ -204,27 +223,44 @@
 
 @layer components {
 
-/* Cards */
+/* Cards — nivel 1 de la jerarquia de elevacion */
 .nw-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
-  box-shadow: var(--sh-1);
+  box-shadow: var(--el-1);
   min-width: 0;
+  transition: box-shadow .22s var(--ease), border-color .22s var(--ease);
 }
+/* Nivel 0 — tarjetas anidadas o secundarias, sin sombra propia */
+.nw-card--flat { box-shadow: none; background: var(--surface-2); }
+/* Nivel 2 — tarjeta protagonista de la pantalla */
+.nw-card--raised { box-shadow: var(--el-2); }
 .card-pad { padding: 20px 22px; }
 .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px 0; }
 .card-head h3 { font-size: 16px; font-weight: 720; }
 .card-body { padding: 16px 22px 20px; }
 
-/* KPI cards */
+/* KPI cards — nivel 2: son el foco de la pantalla, se despegan del resto */
 .kpi {
   position: relative;
   padding: 18px 20px;
   overflow: hidden;
-  transition: transform .25s var(--ease), box-shadow .25s;
+  box-shadow: var(--el-2);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
-.kpi:hover { transform: translateY(-2px); box-shadow: var(--sh-2); }
+/* Filo de acento superior: da peso al KPI sin sumar otra sombra */
+.kpi::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--lima-500), transparent 72%);
+  opacity: .55;
+  transition: opacity .25s var(--ease);
+}
+.kpi:hover { transform: translateY(-3px); box-shadow: var(--el-3); }
+.kpi:hover::after { opacity: 1; }
 .kpi-ico {
   width: 38px;
   height: 38px;
@@ -233,6 +269,15 @@
   place-items: center;
   background: var(--surface-3);
   color: var(--selva-500);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background .25s var(--ease), color .25s var(--ease);
+}
+.kpi:hover .kpi-ico { background: var(--lima-100); color: var(--selva-600); }
+/* En oscuro --lima-100 es verde oliva oscuro: el icono debe aclararse, no oscurecerse */
+.dark .kpi:hover .kpi-ico { color: var(--lima-400); }
+@media (prefers-reduced-motion: reduce) {
+  .kpi, .kpi::after, .kpi-ico { transition: none; }
+  .kpi:hover { transform: none; }
 }
 .kpi-value {
   font-size: 30px;
@@ -279,16 +324,32 @@
   text-decoration: none;
   transition: transform .14s var(--ease), background .2s, border-color .2s, box-shadow .2s;
 }
-.nw-btn:hover { border-color: var(--line-2); background: var(--surface-2); }
-.nw-btn:active { transform: scale(.97); }
+.nw-btn:hover { border-color: var(--line-2); background: var(--surface-2); box-shadow: var(--el-1); }
+.nw-btn:active { transform: scale(.97); box-shadow: none; }
+.nw-btn:focus-visible { outline: none; box-shadow: var(--focus); border-color: var(--selva-500); }
+.nw-btn:disabled, .nw-btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
 .nw-btn.primary {
   background: var(--lima-500);
   border-color: var(--lima-500);
   color: var(--lima-ink);
   box-shadow: 0 8px 20px -10px rgba(140,170,20,.8);
 }
-.nw-btn.primary:hover { background: var(--lima-400); border-color: var(--lima-400); }
+.nw-btn.primary:hover {
+  background: var(--lima-400);
+  border-color: var(--lima-400);
+  box-shadow: 0 10px 24px -10px rgba(140,170,20,.95);
+}
+.nw-btn.primary:focus-visible { border-color: var(--selva-700); }
 .nw-btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 9px; }
+@media (prefers-reduced-motion: reduce) {
+  .nw-btn { transition: none; }
+  .nw-btn:active { transform: none; }
+}
 
 /* Badges with dot */
 .nw-badge {
@@ -313,33 +374,26 @@
   opacity: .9;
 }
 
-/* Tables */
-table.nw-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 13.5px;
+/* Tables — todo lo que una pagina tiene derecho a pisar con una utilidad
+   suelta vive AQUI dentro de la capa: alineacion, color del texto, fondo de
+   la fila (zebra/hover) y alineacion vertical. Asi `text-[var(--crit)]`,
+   `bg-[var(--low-bg)]` o `align-top` en una celda siguen ganando.
+   El acabado que debe imponerse (padding, bordes, tipografia del header)
+   vive fuera de @layer mas abajo. */
+table.nw-table { width: 100%; }
+table.nw-table th { text-align: left; }
+table.nw-table tbody td { vertical-align: middle; color: var(--ink-2); }
+
+/* Zebra sutil: --surface-2 sobre --surface, mismo contraste de texto.
+   Una fila con su propio bg- (p. ej. seleccion multiple) le gana. */
+table.nw-table tbody tr { background: var(--surface); transition: background .15s var(--ease); }
+table.nw-table tbody tr:nth-child(even) { background: var(--surface-2); }
+
+/* Hover claramente visible, teñido de marca, sin tapar el texto */
+table.nw-table tbody tr:hover,
+table.nw-table tbody tr:nth-child(even):hover {
+  background: color-mix(in srgb, var(--lima-100) 72%, var(--surface));
 }
-table.nw-table th {
-  position: sticky;
-  top: 0;
-  text-align: left;
-  font-weight: 650;
-  font-size: 12.5px;
-  color: var(--muted);
-  padding: 11px 14px;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-table.nw-table td {
-  padding: 13px 14px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: middle;
-}
-table.nw-table tbody tr { transition: background .15s; }
-table.nw-table tbody tr:hover { background: var(--surface-2); }
-table.nw-table tbody tr:last-child td { border-bottom: 0; }
 
 /* SLA meter */
 .sla { display: flex; align-items: center; gap: 8px; min-width: 120px; }
@@ -439,7 +493,13 @@ table.nw-table tbody tr:last-child td { border-bottom: 0; }
   border-radius: 12px;
   background: var(--surface-3);
   border: 1px solid var(--line);
+  /* En movil se desplaza dentro de si mismo en vez de ensanchar la pagina */
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.seg::-webkit-scrollbar { display: none; }
 .seg button {
   flex: none;
   height: 32px;
@@ -459,7 +519,11 @@ table.nw-table tbody tr:last-child td { border-bottom: 0; }
 .seg button.on {
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--sh-1);
+  box-shadow: var(--el-1);
+}
+.seg button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
 }
 
 /* Pager */
@@ -527,8 +591,24 @@ table.nw-table tbody tr:last-child td { border-bottom: 0; }
   font-size: 14.5px;
   transition: border-color .18s, box-shadow .18s;
 }
+.nw-input::placeholder { color: var(--faint); }
 .nw-input:hover { border-color: var(--faint); }
-.nw-input:focus { outline: none; border-color: var(--selva-500); box-shadow: var(--focus); }
+.nw-input:focus, .nw-input:focus-visible {
+  outline: none;
+  border-color: var(--selva-500);
+  box-shadow: var(--focus);
+}
+.nw-input:disabled, .nw-input[readonly] {
+  background: var(--surface-3);
+  /* --faint, no --muted: ese token colisiona con el triplete HSL de shadcn */
+  color: var(--faint);
+  cursor: not-allowed;
+}
+.nw-input[aria-invalid="true"] { border-color: var(--crit); }
+.nw-input[aria-invalid="true"]:focus {
+  border-color: var(--crit);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--crit) 28%, transparent);
+}
 
 /* Avatar */
 .nw-avatar {
@@ -634,6 +714,207 @@ table.nw-table tbody tr:last-child td { border-bottom: 0; }
 /* Content area padding matching prototype */
 .nw-main { padding: 8px 28px 56px; max-width: 1480px; width: 100%; margin: 0 auto; }
 
+/* =========================================================
+   Sidebar — estados :hover / :focus-visible resueltos en CSS.
+   Los colores de marca siguen leyendose de var(--brand-*) con
+   el mismo fallback que antes, para no romper el branding por tenant.
+   ========================================================= */
+.nw-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  width: 272px;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-sidebar-from, #0f3d2b), var(--brand-sidebar-to, #08261b));
+}
+.nw-sidebar__glow {
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 12rem;
+  height: 12rem;
+  background: radial-gradient(circle at 100% 100%, rgba(184,212,50,.16), transparent 65%);
+}
+.nw-sidebar__head {
+  position: relative;
+  z-index: 1;
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nw-sidebar__logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  background: var(--brand-accent, #b8d432);
+  color: var(--brand-primary-dark, #0c3324);
+  box-shadow: 0 6px 18px -6px rgba(184,212,50,.6);
+}
+.nw-sidebar__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(184,212,50,.14);
+  border: 1px solid rgba(184,212,50,.28);
+  color: var(--lima-400);
+}
+.nw-sidebar__role i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lima-500);
+  box-shadow: 0 0 0 3px rgba(184,212,50,.2);
+}
+.nw-sidebar__nav {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 12px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,.15) transparent;
+}
+.nw-nav-group { margin-top: 14px; }
+.nw-nav-group__label {
+  display: block;
+  padding: 0 10px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #7f9e8c;
+}
+
+.nw-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin: 1px 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #c9dbcf;
+  transition: background .18s var(--ease), color .18s var(--ease);
+}
+.nw-nav-item:hover { background: rgba(255,255,255,.07); color: #fff; }
+.nw-nav-item:focus-visible {
+  outline: 2px solid var(--lima-400);
+  outline-offset: 2px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+}
+.nw-nav-item:hover .nw-nav-item__ico,
+.nw-nav-item:focus-visible .nw-nav-item__ico {
+  background: rgba(255,255,255,.09);
+  color: #fff;
+}
+.nw-nav-item.is-active {
+  background: rgba(184,212,50,.14);
+  color: #fff;
+  font-weight: 650;
+}
+/* Contenedor del icono: da ritmo vertical y un ancla visual al item activo */
+.nw-nav-item__ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+  color: #a9c4b5;
+  transition: background .18s var(--ease), color .18s var(--ease);
+}
+.nw-nav-item.is-active .nw-nav-item__ico {
+  background: rgba(184,212,50,.18);
+  color: var(--lima-400);
+}
+.nw-nav-item__ico svg { width: 16px; height: 16px; }
+/* Indicador de activo: pastilla redondeada con halo, no una barra plana */
+.nw-nav-item__bar {
+  position: absolute;
+  left: -12px;
+  top: 9px;
+  bottom: 9px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--lima-500);
+  box-shadow: 0 0 10px 0 rgba(184,212,50,.55);
+}
+.nw-nav-item__label { min-width: 0; }
+.nw-nav-item__badge {
+  margin-left: auto;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: var(--crit);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.nw-sidebar__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 18px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.nw-sidebar__foot-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(255,255,255,.1);
+}
+.nw-sidebar__icon-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.55);
+  transition: background .18s var(--ease), color .18s var(--ease);
+}
+.nw-sidebar__icon-btn:hover { background: rgba(255,255,255,.14); color: #fff; }
+.nw-sidebar__icon-btn:focus-visible {
+  outline: 2px solid var(--lima-400);
+  outline-offset: 2px;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-nav-item, .nw-nav-item__ico, .nw-sidebar__icon-btn { transition: none; }
+}
+
 } /* end @layer components */
 
 /* =========================================================
@@ -644,7 +925,7 @@ table.nw-table tbody tr:last-child td { border-bottom: 0; }
 /* Card → match .card from prototype */
 [data-slot="card"] {
   border-radius: var(--r-lg) !important;
-  box-shadow: var(--sh-1) !important;
+  box-shadow: var(--el-1) !important;
   border-color: var(--line) !important;
   --card-spacing: 20px !important;
 }
@@ -750,7 +1031,116 @@ textarea[data-slot="input"] {
 }
 @keyframes tabin { from { transform: scaleX(.3); opacity: 0; } }
 
-/* Table → match table.t from prototype */
+/* =========================================================
+   Tablas — estilo "refinada"
+   Fuera de @layer a proposito: las utilidades de Tailwind que las
+   paginas ponen sueltas en <td>/<tr> (p-3, hover:bg-...) viven en la
+   capa `utilities` y ganarian a cualquier regla de @layer components.
+   Sin esto, el padding y el zebra no se aplicarian de forma uniforme.
+   ========================================================= */
+
+/* Contenedor con scroll propio: es lo que hace que el header sticky
+   tenga contra que pegarse y da scroll horizontal en movil. */
+.nw-table-wrap {
+  overflow: auto;
+  min-width: 0;
+  border-radius: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+/* La altura acotada (y con ella el header sticky vertical) solo en escritorio.
+   En movil un contenedor mas bajo que la pantalla secuestra el gesto de
+   arrastre: el dedo desplazaria la tabla en vez de la pagina. */
+@media (min-width: 1024px) {
+  .nw-table-wrap { max-height: min(68vh, 720px); }
+}
+/* Solo se redondean los bordes que de verdad tocan el borde de la card.
+   Si encima hay un toolbar o debajo un pager, ese lado queda recto. */
+.nw-card > .nw-table-wrap:first-child {
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.nw-card > .nw-table-wrap:last-child {
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+}
+/* Card con padding: la tabla va embebida, con su propio radio y filete.
+   `:not(.p-0)` excluye el card-body sin padding, donde la tabla va a sangre
+   y su borde se sumaria al de la card (doble filete). */
+.nw-card.card-pad > .nw-table-wrap,
+.nw-card .card-body:not(.p-0) > .nw-table-wrap {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+}
+/* Tabla a sangre al final de la card: redondea con ella */
+.nw-card > .card-body.p-0:last-child > .nw-table-wrap:last-child {
+  border-bottom-left-radius: var(--r-lg);
+  border-bottom-right-radius: var(--r-lg);
+}
+.nw-table-wrap::-webkit-scrollbar { width: 10px; height: 10px; }
+.nw-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border: 3px solid var(--surface);
+  border-radius: 99px;
+}
+.nw-table-wrap::-webkit-scrollbar-track { background: transparent; }
+
+table.nw-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13.5px;
+}
+
+/* Header: MAYUSCULAS + tracking para separarlo tipograficamente del cuerpo.
+   OJO con el color: NO se puede usar var(--muted) aqui. El token se declara
+   dos veces en :root — como hex en la paleta y despues como triplete HSL de
+   shadcn — y gana el triplete, que no es un <color> valido: la declaracion
+   se descarta y el texto hereda negro puro. Se deriva de --ink-2, que no
+   colisiona, mezclado con el fondo del propio header para quedar por debajo
+   del peso visual de los datos (y funciona igual en claro y en oscuro). */
+table.nw-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: color-mix(in srgb, var(--ink-2) 85%, var(--surface-3));
+  padding: 14px 16px;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--line-2);
+  white-space: nowrap;
+}
+/* Celdas: padding generoso. `:not([colspan])` deja fuera las celdas de
+   estado vacio / esqueleto, que traen su propio espaciado (py-12). */
+table.nw-table tbody td:not([colspan]) { padding: 15px 16px; }
+table.nw-table tbody td { border-bottom: 1px solid var(--line); }
+table.nw-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Columna congelada (utilidad `sticky` en la celda, p. ej. el calendario de
+   turnos): tiene que heredar el fondo de la fila, si no el zebra y el hover
+   se le quedan debajo y la columna se ve blanca sobre fila tintada.
+   Y necesita ir por encima de las columnas de dia, que van despues en el DOM
+   y con la misma z-index la taparian al desplazar en horizontal. */
+table.nw-table tbody td.sticky { background: inherit; }
+table.nw-table thead th.sticky { background: var(--surface-3); z-index: 3; }
+
+/* Sombra del header sticky, solo cuando el contenedor ya se desplazo */
+@supports (animation-timeline: scroll()) {
+  .nw-table-wrap table.nw-table thead th {
+    animation: nw-th-shadow linear both;
+    animation-timeline: scroll(nearest block);
+    animation-range: 0 24px;
+  }
+}
+@keyframes nw-th-shadow {
+  from { box-shadow: 0 6px 12px -6px transparent; }
+  to { box-shadow: 0 6px 12px -6px var(--th-shadow); }
+}
+
+/* El equivalente shadcn, por si alguna pantalla usa <Table> en vez de .nw-table */
 [data-slot="table"] {
   border-collapse: separate !important;
   border-spacing: 0 !important;
@@ -759,24 +1149,32 @@ textarea[data-slot="input"] {
 [data-slot="table-head"] {
   position: sticky !important;
   top: 0 !important;
-  font-weight: 650 !important;
-  font-size: 12.5px !important;
-  color: var(--muted) !important;
-  padding: 11px 14px !important;
-  background: var(--surface-2) !important;
-  border-bottom: 1px solid var(--line) !important;
+  z-index: 2 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .07em !important;
+  /* var(--muted) es una declaracion muerta aqui: ver nota en table.nw-table th */
+  color: color-mix(in srgb, var(--ink-2) 85%, var(--surface-3)) !important;
+  padding: 14px 16px !important;
+  background: var(--surface-3) !important;
+  border-bottom: 1px solid var(--line-2) !important;
   height: auto !important;
 }
 [data-slot="table-cell"] {
-  padding: 13px 14px !important;
+  padding: 15px 16px !important;
   border-bottom: 1px solid var(--line) !important;
   vertical-align: middle !important;
 }
 [data-slot="table-row"] {
+  background: var(--surface) !important;
   transition: background .15s !important;
 }
-[data-slot="table-row"]:hover {
+[data-slot="table-body"] [data-slot="table-row"]:nth-child(even) {
   background: var(--surface-2) !important;
+}
+[data-slot="table-body"] [data-slot="table-row"]:hover {
+  background: color-mix(in srgb, var(--lima-100) 72%, var(--surface)) !important;
 }
 [data-slot="table-row"]:last-child [data-slot="table-cell"] {
   border-bottom: 0 !important;
@@ -790,14 +1188,54 @@ textarea[data-slot="input"] {
   font-size: 12px !important;
   font-weight: 700 !important;
   gap: 6px !important;
+  letter-spacing: .01em !important;
+  /* Aro interior: define el badge sobre zebra y sobre el hover de fila */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 22%, transparent) !important;
 }
 
-/* Dialog/Modal → match .modal from prototype */
+/* Dialog/Modal — nivel maximo de la jerarquia de elevacion */
 [data-slot="dialog-content"] {
   border-radius: var(--r-xl) !important;
   box-shadow: var(--sh-3) !important;
   border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
 }
+[data-slot="dialog-backdrop"],
+[data-slot="dialog-overlay"] {
+  background: color-mix(in srgb, var(--selva-900) 55%, transparent) !important;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+[data-slot="dialog-title"] {
+  font-size: 17px !important;
+  font-weight: 720 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Flotantes (menus, popovers, selects): por encima de las tarjetas,
+   por debajo de los modales */
+[data-slot="popover-content"],
+[data-slot="select-content"],
+[data-slot="dropdown-menu-content"] {
+  border-radius: var(--r-md) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--el-float) !important;
+}
+
+/* Foco visible y consistente en los controles de shadcn */
+[data-slot="button"]:focus-visible,
+[data-slot="select-trigger"]:focus-visible,
+[data-slot="checkbox"]:focus-visible,
+[data-slot="switch"]:focus-visible {
+  outline: none !important;
+  box-shadow: var(--focus) !important;
+}
+[data-slot="input"]:focus-visible {
+  outline: none !important;
+  border-color: var(--selva-500) !important;
+  box-shadow: var(--focus) !important;
+}
+[data-slot="input"]::placeholder { color: var(--faint) !important; }
 
 /* Checkbox → match prototype accent */
 [data-slot="checkbox"] {

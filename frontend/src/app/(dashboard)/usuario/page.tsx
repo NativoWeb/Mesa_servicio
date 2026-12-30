@@ -87,7 +87,7 @@ export default function UsuarioDashboardPage() {
           { label: 'En Progreso', value: String(kpis.in_progress).padStart(2, '0'), icon: Clock, bg: 'bg-[var(--med-bg)]', color: 'text-[var(--med)]', iconColor: 'text-[var(--med)]' },
           { label: 'Cerrados', value: String(kpis.closed).padStart(2, '0'), icon: CheckCircle, bg: 'bg-[var(--low-bg)]', color: 'text-[var(--selva-500)]', iconColor: 'text-[var(--selva-500)]' },
         ].map((s) => (
-          <div key={s.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-6 hover:shadow-[var(--sh-1)] transition-shadow">
+          <div key={s.label} className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-6 hover:shadow-[var(--el-2)] transition-shadow">
             <div className={`w-10 h-10 ${s.bg} rounded-lg flex items-center justify-center mb-3`}>
               <s.icon className={`w-5 h-5 ${s.iconColor}`} />
             </div>
@@ -116,7 +116,8 @@ export default function UsuarioDashboardPage() {
               <Link href="/usuario/tickets/nuevo" className="text-[var(--selva-500)] hover:underline text-sm font-medium mt-1 inline-block">Crear tu primer ticket</Link>
             </div>
           ) : (
-          <table className="w-full text-sm">
+          <div className="nw-table-wrap">
+          <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-b">
                 <th className="text-left py-3 font-semibold text-[var(--muted)] text-xs uppercase">ID Ticket</th>
@@ -127,7 +128,7 @@ export default function UsuarioDashboardPage() {
             </thead>
             <tbody>
               {recentTickets.map((t) => (
-                <tr key={t.id} className="border-b border-[var(--line)] last:border-0 hover:bg-[var(--surface-2)] transition-colors cursor-pointer">
+                <tr key={t.id} className="border-b border-[var(--line)] last:border-0 transition-colors cursor-pointer">
                   <td className="py-3.5">
                     <span className="font-mono font-semibold text-[var(--selva-500)]">#{t.ticket_number || `T-${String(t.id).padStart(4, '0')}`}</span>
                   </td>
@@ -145,6 +146,7 @@ export default function UsuarioDashboardPage() {
               ))}
             </tbody>
           </table>
+          </div>
           )}
         </div>
       </div>

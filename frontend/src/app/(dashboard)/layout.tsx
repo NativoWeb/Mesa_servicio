@@ -87,7 +87,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <div className="hidden lg:block">
           <AppSidebar />
         </div>
-        <main className="flex-1 flex flex-col min-h-screen">
+        {/* min-w-0: sin esto el <main> se dimensiona al contenido (min-width:auto
+            de un flex item) y las tablas anchas provocan scroll horizontal en movil */}
+        <main className="flex-1 min-w-0 flex flex-col min-h-screen">
           <Header onMenuToggle={() => setSidebarOpen(true)} />
           <div className="flex-1 p-6">{children}</div>
           <footer
