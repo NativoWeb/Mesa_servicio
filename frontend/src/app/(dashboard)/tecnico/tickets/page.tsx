@@ -45,7 +45,7 @@ function TecnicoTicketsContent() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <p className="text-[var(--crit)] font-medium mb-2">Error al cargar los tickets</p>
-          <p className="text-sm text-[var(--muted)]">{(error as Error)?.message || 'Intenta recargar la pagina'}</p>
+          <p className="text-sm text-[var(--muted-ink)]">{(error as Error)?.message || 'Intenta recargar la pagina'}</p>
         </div>
       </div>
     );
@@ -56,7 +56,7 @@ function TecnicoTicketsContent() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Mis Tickets Asignados</h1>
-          <p className="text-[var(--muted)]">Tickets de soporte asignados a ti</p>
+          <p className="text-[var(--muted-ink)]">Tickets de soporte asignados a ti</p>
         </div>
       </div>
       <div className="bg-[var(--surface)] rounded-xl border border-[var(--line)]">
@@ -71,7 +71,7 @@ function TecnicoTicketsContent() {
                     router.push(tab.key ? `/tecnico/tickets?status=${tab.key}` : '/tecnico/tickets');
                   }}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap ${
-                    statusFilter === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
+                    statusFilter === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted-ink)] hover:text-[var(--ink-2)]'
                   }`}
                 >
                   {tab.label}
@@ -91,13 +91,13 @@ function TecnicoTicketsContent() {
           <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-y border-[var(--line)] bg-[var(--surface-2)]">
-                <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Asunto</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Solicitante</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Prioridad</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Sede</th>
-                <th className="text-left p-3 pr-6 font-semibold text-[var(--muted)] text-xs uppercase">Creado</th>
+                <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">ID</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Asunto</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Solicitante</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Prioridad</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Sede</th>
+                <th className="text-left p-3 pr-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Creado</th>
               </tr>
             </thead>
             <tbody>
@@ -135,7 +135,7 @@ function TecnicoTicketsContent() {
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sCfg?.color || ''}`}>{sCfg?.label || t.status}</span>
                       </td>
                       <td className="p-3 text-[var(--ink-2)]">{t.campus}</td>
-                      <td className="p-3 pr-6 text-[var(--muted)] text-xs">
+                      <td className="p-3 pr-6 text-[var(--muted-ink)] text-xs">
                         {formatDistanceToNow(new Date(t.created_at), { locale: es, addSuffix: true })}
                       </td>
                     </tr>
@@ -147,7 +147,7 @@ function TecnicoTicketsContent() {
         </div>
 
         {data && data.last_page > 1 && (
-          <div className="px-6 py-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="px-6 py-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted-ink)]">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} tickets)</span>
             <div className="flex gap-1">
               <button

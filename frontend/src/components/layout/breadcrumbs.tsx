@@ -33,7 +33,7 @@ export function Breadcrumbs() {
   if (segments.length <= 1) return null;
 
   return (
-    <nav className="text-xs text-[var(--muted)] mb-4 flex items-center gap-1">
+    <nav className="text-xs text-[var(--muted-ink)] mb-4 flex items-center gap-1">
       <Link href="/" className="hover:text-[var(--ink-2)]">Inicio</Link>
       {segments.map((segment, i) => {
         const href = "/" + segments.slice(0, i + 1).join("/");

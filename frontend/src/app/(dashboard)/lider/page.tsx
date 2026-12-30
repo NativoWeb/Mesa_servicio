@@ -115,7 +115,7 @@ export default function LiderDashboardPage() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="text-center">
                     <p className="text-2xl font-bold text-[var(--ink)]">{totalPriority}</p>
-                    <p className="text-[10px] text-[var(--muted)] uppercase">Total</p>
+                    <p className="text-[10px] text-[var(--muted-ink)] uppercase">Total</p>
                   </div>
                 </div>
               </div>
@@ -175,7 +175,7 @@ export default function LiderDashboardPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <span className="text-sm font-medium text-[var(--ink)] truncate">{tech.name}</span>
-                        <span className="text-xs text-[var(--muted)]">{tech.open_tickets} Tickets</span>
+                        <span className="text-xs text-[var(--muted-ink)]">{tech.open_tickets} Tickets</span>
                       </div>
                       <div className="load-track">
                         <div className={fillClass} style={{ width: `${pct}%` }} />
@@ -222,7 +222,7 @@ export default function LiderDashboardPage() {
         <div className="card-head">
           <div>
             <h3>Cola de Espera: Tickets sin asignar</h3>
-            <p className="text-[13px] text-[var(--muted)] mt-0.5">Priorización por tiempo de espera</p>
+            <p className="text-[13px] text-[var(--muted-ink)] mt-0.5">Priorización por tiempo de espera</p>
           </div>
           {unassigned_tickets && unassigned_tickets.length > 0 && (
             <span className="nw-badge" style={{ background: 'var(--crit-bg)', color: 'var(--crit)' }}>
@@ -252,7 +252,7 @@ export default function LiderDashboardPage() {
                         <td className="font-mono font-medium text-[var(--ink)]">#{t.id}</td>
                         <td>
                           <p className="font-medium text-[var(--ink)]">{t.requester?.name || 'N/A'}</p>
-                          <p className="text-xs text-[var(--muted)]">{t.campus}</p>
+                          <p className="text-xs text-[var(--muted-ink)]">{t.campus}</p>
                         </td>
                         <td className="text-[var(--ink-2)] max-w-xs truncate">{t.title}</td>
                         <td>

@@ -31,7 +31,7 @@ export default function MiTurnoPage() {
     <div className="max-w-5xl mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Mi Turno</h1>
-        <p className="text-[var(--muted)] text-sm">Consulta tu horario semanal asignado</p>
+        <p className="text-[var(--muted-ink)] text-sm">Consulta tu horario semanal asignado</p>
       </div>
 
       {/* Active Shift Card */}
@@ -50,13 +50,13 @@ export default function MiTurnoPage() {
                   {format(new Date(activeShift.date), "EEEE d 'de' MMMM", { locale: es })}
                   {activeShift.start_time && activeShift.end_time && ` · ${activeShift.start_time} - ${activeShift.end_time}`}
                 </p>
-                <p className="text-sm text-[var(--muted)]">{activeShift.campus || 'Sin sede'}{activeShift.building ? ` · ${activeShift.building}` : ''}</p>
+                <p className="text-sm text-[var(--muted-ink)]">{activeShift.campus || 'Sin sede'}{activeShift.building ? ` · ${activeShift.building}` : ''}</p>
               </div>
             </div>
           </div>
         </div>
       ) : (
-        <div className="bg-[var(--canvas)] rounded-xl border border-[var(--line)] p-6 text-center text-[var(--muted)]">
+        <div className="bg-[var(--canvas)] rounded-xl border border-[var(--line)] p-6 text-center text-[var(--muted-ink)]">
           No tienes turno activo hoy
         </div>
       )}
@@ -79,7 +79,7 @@ export default function MiTurnoPage() {
       {/* Weekly Calendar */}
       <div className="bg-[var(--surface)] rounded-xl border border-[var(--line)] p-6">
         <h2 className="font-semibold text-[var(--ink)] mb-1">Calendario Semanal</h2>
-        <p className="text-sm text-[var(--muted)] mb-5">
+        <p className="text-sm text-[var(--muted-ink)] mb-5">
           Semana del {format(weekStart, "d 'de' MMMM", { locale: es })}
         </p>
 
@@ -113,7 +113,7 @@ export default function MiTurnoPage() {
                     {shift.start_time && shift.end_time && (
                       <p className="text-[11px] font-medium text-[var(--ink-2)]">{shift.start_time} - {shift.end_time}</p>
                     )}
-                    <p className="text-[10px] text-[var(--muted)]">{shift.campus}</p>
+                    <p className="text-[10px] text-[var(--muted-ink)]">{shift.campus}</p>
                     {shift.building && <p className="text-[10px] text-[var(--faint)]">{shift.building}</p>}
                   </div>
                 ) : (

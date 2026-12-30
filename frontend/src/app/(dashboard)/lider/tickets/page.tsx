@@ -72,7 +72,7 @@ function LiderTicketsContent() {
       <div className="page-head">
         <div>
           <h1>{title}</h1>
-          <p className="text-[var(--muted)] mt-1.5">{subtitle}</p>
+          <p className="text-[var(--muted-ink)] mt-1.5">{subtitle}</p>
         </div>
       </div>
       <div className="nw-card">
@@ -159,7 +159,7 @@ function LiderTicketsContent() {
                       </td>
                       <td className="text-[var(--ink-2)]">{t.campus}</td>
                       <td className="text-[var(--ink-2)]">{t.assignee?.name || <span className="text-[var(--crit)] text-xs">Sin asignar</span>}</td>
-                      <td className="text-[var(--muted)] text-xs">
+                      <td className="text-[var(--muted-ink)] text-xs">
                         {formatDistanceToNow(new Date(t.created_at), { locale: es, addSuffix: true })}
                       </td>
                     </tr>

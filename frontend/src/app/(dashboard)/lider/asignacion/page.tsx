@@ -147,11 +147,11 @@ function AssignmentView() {
                     className={`w-full text-left p-3 rounded-lg border transition-colors ${selectedTicket === t.id ? 'border-[var(--selva-500)] bg-[var(--low-bg)]' : 'hover:bg-[var(--surface-2)]'}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-[var(--muted)]">#{t.id}</span>
+                      <span className="font-mono text-xs text-[var(--muted-ink)]">#{t.id}</span>
                       <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${pCfg?.color || ''}`}>{pCfg?.label || t.priority}</span>
                     </div>
                     <p className="text-sm font-medium text-[var(--ink)] mt-1 truncate">{t.title}</p>
-                    <div className="flex items-center gap-2 mt-1 text-xs text-[var(--muted)]">
+                    <div className="flex items-center gap-2 mt-1 text-xs text-[var(--muted-ink)]">
                       <span>{t.requester?.name}</span>
                       <span>&middot;</span>
                       <span>{t.campus}</span>
@@ -182,7 +182,7 @@ function AssignmentView() {
                     </div>
                     <div>
                       <p className="text-sm font-medium text-[var(--ink)]">{tech.name}</p>
-                      <p className="text-xs text-[var(--muted)]">{tech.campus || 'Sin sede'}</p>
+                      <p className="text-xs text-[var(--muted-ink)]">{tech.campus || 'Sin sede'}</p>
                     </div>
                   </div>
                   <button
@@ -347,7 +347,7 @@ function CalendarView() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Calendario de Turnos</h1>
-          <p className="text-[var(--muted)] text-sm">Gestiona los turnos semanales de los tecnicos</p>
+          <p className="text-[var(--muted-ink)] text-sm">Gestiona los turnos semanales de los tecnicos</p>
         </div>
         <button
           onClick={() => openCreate()}
@@ -398,7 +398,7 @@ function CalendarView() {
       ) : technicians.length === 0 ? (
         <div className="nw-card p-12 text-center">
           <Users className="w-10 h-10 text-[var(--faint)] mx-auto mb-2" />
-          <p className="text-[var(--muted)]">No hay tecnicos registrados</p>
+          <p className="text-[var(--muted-ink)]">No hay tecnicos registrados</p>
         </div>
       ) : (
         <div className="nw-card overflow-hidden">
@@ -406,7 +406,7 @@ function CalendarView() {
             <table className="nw-table w-full text-sm">
               <thead>
                 <tr className="border-b bg-[var(--surface-2)]">
-                  <th className="text-left p-3 pl-4 font-semibold text-[var(--muted)] text-xs uppercase sticky left-0 bg-[var(--surface-2)] min-w-[160px]">
+                  <th className="text-left p-3 pl-4 font-semibold text-[var(--muted-ink)] text-xs uppercase sticky left-0 bg-[var(--surface-2)] min-w-[160px]">
                     Tecnico
                   </th>
                   {weekDays.map(day => {
@@ -415,7 +415,7 @@ function CalendarView() {
                       <th
                         key={day.toISOString()}
                         className={`text-center p-3 font-medium text-xs uppercase min-w-[140px] ${
-                          today ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'text-[var(--muted)]'
+                          today ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'text-[var(--muted-ink)]'
                         }`}
                       >
                         <div>{format(day, 'EEE', { locale: es })}</div>
@@ -437,7 +437,7 @@ function CalendarView() {
                         </div>
                         <div className="min-w-0">
                           <p className="text-sm font-medium text-[var(--ink)] truncate">{tech.name}</p>
-                          <p className="text-[10px] text-[var(--muted)] truncate">{tech.campus || 'Sin sede'}</p>
+                          <p className="text-[10px] text-[var(--muted-ink)] truncate">{tech.campus || 'Sin sede'}</p>
                         </div>
                       </div>
                     </td>
@@ -699,7 +699,7 @@ function WorkloadView() {
       ) : !techWorkload.length ? (
         <div className="nw-card p-12 text-center">
           <Users className="w-10 h-10 text-[var(--faint)] mx-auto mb-2" />
-          <p className="text-[var(--muted)]">No hay tecnicos registrados</p>
+          <p className="text-[var(--muted-ink)]">No hay tecnicos registrados</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -718,9 +718,9 @@ function WorkloadView() {
                     <div className="flex items-center justify-between mb-1">
                       <div>
                         <p className="font-medium text-[var(--ink)]">{tech.name}</p>
-                        <p className="text-xs text-[var(--muted)]">{tech.campus || 'Sin sede'}</p>
+                        <p className="text-xs text-[var(--muted-ink)]">{tech.campus || 'Sin sede'}</p>
                       </div>
-                      <div className="flex items-center gap-4 text-xs text-[var(--muted)] shrink-0">
+                      <div className="flex items-center gap-4 text-xs text-[var(--muted-ink)] shrink-0">
                         <span className="flex items-center gap-1">
                           <Ticket className="w-3.5 h-3.5" />
                           {ticketCount} tickets

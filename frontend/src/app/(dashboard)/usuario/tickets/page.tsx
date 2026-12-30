@@ -80,7 +80,7 @@ export default function MisTicketsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Mis Tickets</h1>
-          <p className="text-[var(--muted)] text-sm">Tienes {activeCount} tickets activos</p>
+          <p className="text-[var(--muted-ink)] text-sm">Tienes {activeCount} tickets activos</p>
         </div>
         <Link href="/usuario/tickets/nuevo" className="nw-btn primary">
           <span className="text-lg leading-none">+</span> Crear nuevo ticket
@@ -114,7 +114,7 @@ export default function MisTicketsPage() {
       {loading && (
         <div className="text-center py-12">
           <svg className="animate-spin h-8 w-8 mx-auto text-[var(--selva-500)] mb-3" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-          <p className="text-sm text-[var(--muted)]">Cargando tickets...</p>
+          <p className="text-sm text-[var(--muted-ink)]">Cargando tickets...</p>
         </div>
       )}
 
@@ -149,7 +149,7 @@ export default function MisTicketsPage() {
                   <span className="text-xs text-[var(--faint)]">{dateStr}</span>
                 </div>
                 {assigneeName && (
-                  <div className="flex items-center gap-1.5 mt-2 text-xs text-[var(--muted)]">
+                  <div className="flex items-center gap-1.5 mt-2 text-xs text-[var(--muted-ink)]">
                     <div className="w-5 h-5 rounded-full bg-[var(--low-bg)] flex items-center justify-center text-[var(--selva-500)] text-[10px] font-bold">
                       {assigneeName.split(' ').map((n: string) => n[0]).join('')}
                     </div>

@@ -47,7 +47,7 @@ export default function TecnicoDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Mi Panel</h1>
-        <p className="text-[var(--muted)] text-sm">Tecnico de Soporte &middot; Vista General</p>
+        <p className="text-[var(--muted-ink)] text-sm">Tecnico de Soporte &middot; Vista General</p>
       </div>
 
       {/* KPI Cards */}
@@ -58,7 +58,7 @@ export default function TecnicoDashboardPage() {
               <div className="w-3 h-3 rounded-full bg-current" />
             </div>
             <p className={`text-3xl font-bold ${stat.color}`}>{stat.value}</p>
-            <p className="text-[11px] text-[var(--muted)] uppercase tracking-wider mt-0.5">{stat.label}</p>
+            <p className="text-[11px] text-[var(--muted-ink)] uppercase tracking-wider mt-0.5">{stat.label}</p>
           </div>
         ))}
       </div>
@@ -68,7 +68,7 @@ export default function TecnicoDashboardPage() {
         <div className="p-6 pb-0">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-[var(--ink)] text-lg">Mis Tickets Asignados</h2>
-            <span className="text-xs text-[var(--muted)]">{ticketsData?.total ?? 0} tickets</span>
+            <span className="text-xs text-[var(--muted-ink)]">{ticketsData?.total ?? 0} tickets</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -78,7 +78,7 @@ export default function TecnicoDashboardPage() {
                   key={tab.key}
                   onClick={() => { setActiveTab(tab.key); setPage(1); }}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors shrink-0 whitespace-nowrap ${
-                    activeTab === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted)] hover:text-[var(--ink-2)]'
+                    activeTab === tab.key ? 'bg-[var(--surface)] text-[var(--ink)] shadow-[var(--sh-1)]' : 'text-[var(--muted-ink)] hover:text-[var(--ink-2)]'
                   }`}
                 >
                   {tab.label}
@@ -102,12 +102,12 @@ export default function TecnicoDashboardPage() {
           <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-y border-[var(--line)] bg-[var(--surface-2)]">
-                <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Asunto</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Prioridad</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
-                <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Sede</th>
-                <th className="text-left p-3 pr-6 font-semibold text-[var(--muted)] text-xs uppercase">Creado</th>
+                <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">ID</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Asunto</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Prioridad</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
+                <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Sede</th>
+                <th className="text-left p-3 pr-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Creado</th>
               </tr>
             </thead>
             <tbody>
@@ -140,7 +140,7 @@ export default function TecnicoDashboardPage() {
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sCfg?.color || ''}`}>{sCfg?.label || t.status}</span>
                       </td>
                       <td className="p-3 text-[var(--ink-2)]">{t.campus}</td>
-                      <td className="p-3 pr-6 text-[var(--muted)] text-xs">
+                      <td className="p-3 pr-6 text-[var(--muted-ink)] text-xs">
                         {formatDistanceToNow(new Date(t.created_at), { locale: es, addSuffix: true })}
                       </td>
                     </tr>
@@ -152,7 +152,7 @@ export default function TecnicoDashboardPage() {
         </div>
 
         {ticketsData && ticketsData.last_page > 1 && (
-          <div className="px-6 py-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="px-6 py-3 border-t border-[var(--line)] flex items-center justify-between text-xs text-[var(--muted-ink)]">
             <span>Pagina {ticketsData.current_page} de {ticketsData.last_page}</span>
             <div className="flex gap-1">
               <button disabled={ticketsData.current_page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded border border-[var(--line)] hover:bg-[var(--surface-2)] disabled:opacity-50">Anterior</button>

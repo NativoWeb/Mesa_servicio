@@ -36,7 +36,7 @@ function CuentadanteContent() {
     <div>
       <div className="page-head">
         <div>
-          <p className="text-xs text-[var(--muted)] uppercase tracking-wider">Dashboard Cuentadante</p>
+          <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">Dashboard Cuentadante</p>
           <h1>Hola, {user?.name || 'Cuentadante'}.</h1>
           <p>Estos son los equipos bajo tu responsabilidad.</p>
         </div>
@@ -51,7 +51,7 @@ function CuentadanteContent() {
         ].map((s) => (
           <div key={s.label} className="nw-card card-pad flex items-start gap-4">
             <div>
-              <p className="text-xs text-[var(--muted)] uppercase">{s.label}</p>
+              <p className="text-xs text-[var(--muted-ink)] uppercase">{s.label}</p>
               <p className="text-3xl font-bold mt-1">{s.value}</p>
             </div>
           </div>

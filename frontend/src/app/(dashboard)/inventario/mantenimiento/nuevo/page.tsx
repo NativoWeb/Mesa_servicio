@@ -86,7 +86,7 @@ export default function NuevoMantenimientoPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <nav className="text-xs text-[var(--muted)] flex items-center gap-1 mb-1">
+        <nav className="text-xs text-[var(--muted-ink)] flex items-center gap-1 mb-1">
           <Link href="/inventario" className="hover:text-[var(--ink-2)]">Inventario</Link>
           <span className="text-[var(--faint)]">&rsaquo;</span>
           <Link href="/inventario/mantenimiento" className="hover:text-[var(--ink-2)]">Mantenimientos</Link>
@@ -105,9 +105,9 @@ export default function NuevoMantenimientoPage() {
           </div>
           <div className="flex-1">
             <p className="font-semibold text-[var(--ink)]">{asset.name}</p>
-            <p className="text-xs text-[var(--muted)]">Serial: {asset.serial}</p>
+            <p className="text-xs text-[var(--muted-ink)]">Serial: {asset.serial}</p>
           </div>
-          <div className="text-right text-xs text-[var(--muted)]">
+          <div className="text-right text-xs text-[var(--muted-ink)]">
             <p><strong>Sede:</strong> {asset.campus}</p>
             <p><strong>Cuentadante:</strong> {asset.holder?.name || '-'}</p>
           </div>

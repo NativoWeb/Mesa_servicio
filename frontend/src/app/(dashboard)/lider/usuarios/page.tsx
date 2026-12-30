@@ -117,7 +117,7 @@ export default function UsuariosRolesPage() {
           { label: 'Cerrados', value: dashboard?.tickets.closed ?? '-' },
         ].map((s) => (
           <div key={s.label} className="nw-card p-4">
-            <p className="text-xs text-[var(--muted)] uppercase">{s.label}</p>
+            <p className="text-xs text-[var(--muted-ink)] uppercase">{s.label}</p>
             <p className="text-2xl font-bold mt-1">{s.value}</p>
           </div>
         ))}

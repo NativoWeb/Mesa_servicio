@@ -77,7 +77,7 @@ export default function UsuarioDashboardPage() {
       {/* Greeting */}
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Buenos dias, {firstName}</h1>
-        <p className="text-[var(--muted)] text-sm">Aqui puedes crear y hacer seguimiento a tus solicitudes de soporte tecnico institucional.</p>
+        <p className="text-[var(--muted-ink)] text-sm">Aqui puedes crear y hacer seguimiento a tus solicitudes de soporte tecnico institucional.</p>
       </div>
 
       {/* KPI Cards */}
@@ -92,7 +92,7 @@ export default function UsuarioDashboardPage() {
               <s.icon className={`w-5 h-5 ${s.iconColor}`} />
             </div>
             <p className={`text-3xl font-bold ${s.color}`}>{loading ? '--' : s.value}</p>
-            <p className="text-xs text-[var(--muted)] uppercase tracking-wider mt-1">{s.label}</p>
+            <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider mt-1">{s.label}</p>
           </div>
         ))}
       </div>
@@ -120,10 +120,10 @@ export default function UsuarioDashboardPage() {
           <table className="nw-table w-full text-sm">
             <thead>
               <tr className="border-b">
-                <th className="text-left py-3 font-semibold text-[var(--muted)] text-xs uppercase">ID Ticket</th>
-                <th className="text-left py-3 font-semibold text-[var(--muted)] text-xs uppercase">Categoria</th>
-                <th className="text-left py-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
-                <th className="text-right py-3 font-semibold text-[var(--muted)] text-xs uppercase">Fecha</th>
+                <th className="text-left py-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">ID Ticket</th>
+                <th className="text-left py-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Categoria</th>
+                <th className="text-left py-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
+                <th className="text-right py-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Fecha</th>
               </tr>
             </thead>
             <tbody>
@@ -134,14 +134,14 @@ export default function UsuarioDashboardPage() {
                   </td>
                   <td className="py-3.5">
                     <p className="font-medium text-[var(--ink)]">{t.title}</p>
-                    <p className="text-xs text-[var(--muted)]">{t.category || t.description?.substring(0, 40)}</p>
+                    <p className="text-xs text-[var(--muted-ink)]">{t.category || t.description?.substring(0, 40)}</p>
                   </td>
                   <td className="py-3.5">
                     <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${statusStyles[t.status] || 'bg-[var(--surface-3)] text-[var(--ink-2)]'}`}>
                       {statusLabelMap[t.status] || t.status}
                     </span>
                   </td>
-                  <td className="py-3.5 text-right text-[var(--muted)]">{new Date(t.created_at).toLocaleDateString('es-CO')}</td>
+                  <td className="py-3.5 text-right text-[var(--muted-ink)]">{new Date(t.created_at).toLocaleDateString('es-CO')}</td>
                 </tr>
               ))}
             </tbody>

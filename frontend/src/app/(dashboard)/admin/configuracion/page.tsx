@@ -108,7 +108,7 @@ export default function AdminConfigPage() {
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Configuración del Sistema</h1>
-          <p className="text-[var(--muted)]">Cargando configuración...</p>
+          <p className="text-[var(--muted-ink)]">Cargando configuración...</p>
         </div>
         <div className="h-64 bg-[var(--surface-3)] rounded-xl animate-pulse" />
       </div>
@@ -119,7 +119,7 @@ export default function AdminConfigPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Configuración del Sistema</h1>
-        <p className="text-[var(--muted)]">Ajustes generales, correo SMTP y backup</p>
+        <p className="text-[var(--muted-ink)]">Ajustes generales, correo SMTP y backup</p>
       </div>
 
       {/* Tabs */}
@@ -174,7 +174,7 @@ export default function AdminConfigPage() {
       {activeTab === 'smtp' && (
         <div className="nw-card card-pad space-y-4">
           <h2 className="font-semibold text-[var(--ink)] mb-2">Configuración SMTP</h2>
-          <p className="text-sm text-[var(--muted)] mb-4">
+          <p className="text-sm text-[var(--muted-ink)] mb-4">
             Configure el servidor de correo para notificaciones y reportes programados.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

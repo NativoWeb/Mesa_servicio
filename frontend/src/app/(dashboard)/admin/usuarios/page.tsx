@@ -98,7 +98,7 @@ export default function AdminUsuariosPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Gestión de Usuarios</h1>
-          <p className="text-[var(--muted)]">Administración centralizada de usuarios del sistema</p>
+          <p className="text-[var(--muted-ink)]">Administración centralizada de usuarios del sistema</p>
         </div>
         <button onClick={handleCancel} className="nw-btn primary">
           {showCreate ? 'Cancelar' : 'Crear usuario'}

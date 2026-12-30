@@ -134,7 +134,7 @@ export default function AdminLogsPage() {
                   {data?.data && data.data.length > 0 ? (
                     data.data.map((log) => (
                       <tr key={log.id}>
-                        <td className="font-mono text-xs text-[var(--muted)] whitespace-nowrap">{formatDate(log.created_at)}</td>
+                        <td className="font-mono text-xs text-[var(--muted-ink)] whitespace-nowrap">{formatDate(log.created_at)}</td>
                         <td className="font-medium text-[var(--ink)]">{log.causer?.name || 'Sistema'}</td>
                         <td>
                           <span className={`nw-badge ${DESC_COLORS[log.description] || 'bg-[var(--surface-3)] text-[var(--ink-2)]'}`}>
@@ -142,7 +142,7 @@ export default function AdminLogsPage() {
                           </span>
                         </td>
                         <td className="text-[var(--ink-2)]">{formatSubjectType(log.subject_type)}</td>
-                        <td className="text-[var(--muted)] max-w-xs truncate text-xs">
+                        <td className="text-[var(--muted-ink)] max-w-xs truncate text-xs">
                           {log.properties && Object.keys(log.properties).length > 0
                             ? JSON.stringify(log.properties.attributes || log.properties)
                             : '-'}

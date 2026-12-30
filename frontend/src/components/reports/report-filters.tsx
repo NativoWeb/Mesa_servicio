@@ -4,18 +4,18 @@ export function ReportFilters() {
   return (
     <div className="bg-[var(--surface)] rounded-xl border p-4 flex items-center gap-4 flex-wrap">
       <div>
-        <label className="block text-xs text-[var(--muted)] mb-1">Rango de fechas</label>
+        <label className="block text-xs text-[var(--muted-ink)] mb-1">Rango de fechas</label>
         <input type="date" className="px-3 py-1.5 border rounded-lg text-sm" />
       </div>
       <div>
-        <label className="block text-xs text-[var(--muted)] mb-1">Sede</label>
+        <label className="block text-xs text-[var(--muted-ink)] mb-1">Sede</label>
         <select className="px-3 py-1.5 border rounded-lg text-sm">
           <option>Todas</option>
           {CAMPUSES.map(c => <option key={c} value={c}>{c}</option>)}
         </select>
       </div>
       <div>
-        <label className="block text-xs text-[var(--muted)] mb-1">Prioridad</label>
+        <label className="block text-xs text-[var(--muted-ink)] mb-1">Prioridad</label>
         <select className="px-3 py-1.5 border rounded-lg text-sm">
           <option>Todas</option>
           <option>Alta</option>

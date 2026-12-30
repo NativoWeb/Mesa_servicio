@@ -157,7 +157,7 @@ export default function AdminReportesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Reportes y Metricas</h1>
-        <p className="text-[var(--muted)]">Datos en tiempo real del sistema</p>
+        <p className="text-[var(--muted-ink)]">Datos en tiempo real del sistema</p>
       </div>
 
       {/* Tabs */}
@@ -282,7 +282,7 @@ export default function AdminReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">Tecnico</th>
                     <th className="py-2 pr-4">Sede</th>
                     <th className="py-2 pr-4 text-right">Abiertos</th>
@@ -328,7 +328,7 @@ export default function AdminReportesPage() {
                 <div className="nw-table-wrap">
                 <table className="nw-table w-full text-sm">
                   <thead>
-                    <tr className="text-left text-[var(--muted)] border-b">
+                    <tr className="text-left text-[var(--muted-ink)] border-b">
                       <th className="py-2 pr-4">Prioridad</th>
                       <th className="py-2 pr-4 text-right">Total</th>
                       <th className="py-2 pr-4 text-right">Cumplidos</th>
@@ -368,7 +368,7 @@ export default function AdminReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">ID</th>
                     <th className="py-2 pr-4">Activo</th>
                     <th className="py-2 pr-4">Tipo</th>
@@ -381,11 +381,11 @@ export default function AdminReportesPage() {
                 <tbody>
                   {(Array.isArray(maintDetailed) ? maintDetailed : []).map((row) => (
                     <tr key={row.id} className="border-b last:border-b-0">
-                      <td className="py-2 pr-4 font-mono text-[var(--muted)]">#{row.id}</td>
+                      <td className="py-2 pr-4 font-mono text-[var(--muted-ink)]">#{row.id}</td>
                       <td className="py-2 pr-4 text-[var(--ink)]">{row.asset_name}</td>
                       <td className="py-2 pr-4">{MAINT_TYPE_LABELS[row.type] || row.type}</td>
                       <td className="py-2 pr-4">{MAINT_STATUS_LABELS[row.status] || row.status}</td>
-                      <td className="py-2 pr-4 text-[var(--muted)]">{row.scheduled_date ? new Date(row.scheduled_date).toLocaleDateString('es-CO') : '-'}</td>
+                      <td className="py-2 pr-4 text-[var(--muted-ink)]">{row.scheduled_date ? new Date(row.scheduled_date).toLocaleDateString('es-CO') : '-'}</td>
                       <td className="py-2 pr-4">{row.technician}</td>
                       <td className="py-2">{row.result || '-'}</td>
                     </tr>
@@ -409,7 +409,7 @@ export default function AdminReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">Usuario</th>
                     <th className="py-2 pr-4">Rol</th>
                     <th className="py-2 pr-4">Ultima actividad</th>
@@ -421,7 +421,7 @@ export default function AdminReportesPage() {
                     <tr key={i} className="border-b last:border-b-0">
                       <td className="py-2 pr-4 font-medium text-[var(--ink)]">{row.user}</td>
                       <td className="py-2 pr-4 text-[var(--ink-2)]">{ROLE_LABELS[row.role] || row.role}</td>
-                      <td className="py-2 pr-4 text-[var(--muted)]">{row.last_activity ? new Date(row.last_activity).toLocaleString('es-CO') : '-'}</td>
+                      <td className="py-2 pr-4 text-[var(--muted-ink)]">{row.last_activity ? new Date(row.last_activity).toLocaleString('es-CO') : '-'}</td>
                       <td className="py-2 text-right font-bold">{row.total_actions}</td>
                     </tr>
                   ))}
@@ -540,7 +540,7 @@ function ScheduledReportsSection() {
     <div className="space-y-4 mt-8">
       <div>
         <h2 className="text-xl font-bold text-[var(--ink)]">Reportes Programados</h2>
-        <p className="text-[var(--muted)] text-sm">Configure el envio automatico de reportes por correo electronico (diario a las 08:00).</p>
+        <p className="text-[var(--muted-ink)] text-sm">Configure el envio automatico de reportes por correo electronico (diario a las 08:00).</p>
       </div>
 
       <div className="space-y-4">
@@ -560,7 +560,7 @@ function ScheduledReportsSection() {
                   </label>
                   <span className="font-medium text-[var(--ink)]">Reporte de {label}</span>
                 </div>
-                <p className="text-sm text-[var(--muted)] ml-12">{description}</p>
+                <p className="text-sm text-[var(--muted-ink)] ml-12">{description}</p>
               </div>
             </div>
             {configs[key]?.enabled && (

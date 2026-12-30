@@ -167,7 +167,7 @@ export default function AdminRolesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Configuracion de Roles y Permisos</h1>
-          <p className="text-[var(--muted)] text-sm">Gestiona los roles del sistema y sus permisos</p>
+          <p className="text-[var(--muted-ink)] text-sm">Gestiona los roles del sistema y sus permisos</p>
         </div>
         <button
           onClick={openCreate}
@@ -197,7 +197,7 @@ export default function AdminRolesPage() {
         ) : !roles?.length ? (
           <div className="nw-card card-pad text-center">
             <Shield className="w-12 h-12 text-[var(--faint)] mx-auto mb-3" />
-            <p className="text-[var(--muted)]">No hay roles configurados</p>
+            <p className="text-[var(--muted-ink)]">No hay roles configurados</p>
           </div>
         ) : (
           roles.map((role, idx) => (
@@ -215,10 +215,10 @@ export default function AdminRolesPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm text-[var(--muted)]">{role.description || 'Sin descripcion'}</p>
+                  <p className="text-sm text-[var(--muted-ink)]">{role.description || 'Sin descripcion'}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0 ml-4">
-                  <span className="flex items-center gap-1 text-xs text-[var(--muted)]" title="Usuarios asignados">
+                  <span className="flex items-center gap-1 text-xs text-[var(--muted-ink)]" title="Usuarios asignados">
                     <Users className="w-3.5 h-3.5" />
                     {role.users_count}
                   </span>
@@ -280,7 +280,7 @@ export default function AdminRolesPage() {
                 onChange={e => setFormName(e.target.value)}
                 disabled={editingRole?.is_system}
                 placeholder="Ej: Supervisor de soporte"
-                className="nw-input disabled:bg-[var(--surface-3)] disabled:text-[var(--muted)]"
+                className="nw-input disabled:bg-[var(--surface-3)] disabled:text-[var(--muted-ink)]"
               />
             </div>
 
@@ -322,7 +322,7 @@ export default function AdminRolesPage() {
                           <button
                             type="button"
                             onClick={() => toggleGroup(group)}
-                            className="text-[var(--muted)] hover:text-[var(--ink-2)] shrink-0"
+                            className="text-[var(--muted-ink)] hover:text-[var(--ink-2)] shrink-0"
                           >
                             {isExpanded
                               ? <ChevronDown className="w-4 h-4" />

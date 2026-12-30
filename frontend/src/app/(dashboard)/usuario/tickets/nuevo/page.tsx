@@ -106,7 +106,7 @@ export default function NuevoTicketPage() {
           <CheckCircle className="w-8 h-8 text-[var(--selva-500)]" />
         </div>
         <h1 className="text-2xl font-bold text-[var(--ink)] mb-2">Solicitud enviada exitosamente</h1>
-        <p className="text-[var(--muted)] mb-6">Tu ticket ha sido registrado y será asignado a un técnico. Recibirás notificaciones sobre su estado.</p>
+        <p className="text-[var(--muted-ink)] mb-6">Tu ticket ha sido registrado y será asignado a un técnico. Recibirás notificaciones sobre su estado.</p>
         <div className="flex justify-center gap-3">
           <Link href="/usuario" className="nw-btn">Volver al inicio</Link>
           <Link href="/usuario/tickets" className="nw-btn primary">Ver mis tickets</Link>
@@ -118,7 +118,7 @@ export default function NuevoTicketPage() {
   return (
     <div className="max-w-3xl mx-auto">
       {/* Breadcrumb */}
-      <nav className="text-xs text-[var(--muted)] mb-4 flex items-center gap-1">
+      <nav className="text-xs text-[var(--muted-ink)] mb-4 flex items-center gap-1">
         <Link href="/usuario" className="hover:text-[var(--ink-2)]">Inicio</Link>
         <span className="text-[var(--faint)]">›</span>
         <Link href="/usuario/tickets" className="hover:text-[var(--ink-2)]">Mis Tickets</Link>
@@ -149,7 +149,7 @@ export default function NuevoTicketPage() {
               >
                 <cfg.icon className={`w-5 h-5 ${cfg.iconColor}`} />
                 <p className="font-medium text-[var(--ink)] mt-2">{cfg.label}</p>
-                <p className="text-xs text-[var(--muted)] mt-0.5">{cfg.desc}</p>
+                <p className="text-xs text-[var(--muted-ink)] mt-0.5">{cfg.desc}</p>
               </button>
             ))}
           </div>

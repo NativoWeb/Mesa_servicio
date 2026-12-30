@@ -123,7 +123,7 @@ export default function InventarioDashboardPage() {
       <div className="page-head">
         <div>
           <h1>Inventario de Activos TI</h1>
-          <p className="text-[var(--muted)] mt-1.5">Gestion del parque tecnologico institucional</p>
+          <p className="text-[var(--muted-ink)] mt-1.5">Gestion del parque tecnologico institucional</p>
         </div>
         <Link href="/inventario/nuevo" className="nw-btn primary">
           Registrar nuevo equipo
@@ -139,7 +139,7 @@ export default function InventarioDashboardPage() {
           { label: 'Dados de Baja', value: dashboard?.assets.decommissioned ?? '-', color: 'text-[var(--med)]' },
         ].map((s) => (
           <div key={s.label} className="nw-card nw-card--raised card-pad hover:shadow-[var(--el-3)] transition-shadow">
-            <p className="text-xs text-[var(--muted)] uppercase tracking-wider">{s.label}</p>
+            <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">{s.label}</p>
             <p className={`text-2xl font-bold mt-1 ${s.color}`}>{s.value}</p>
           </div>
         ))}
@@ -206,7 +206,7 @@ export default function InventarioDashboardPage() {
             {/* Limpiar seleccion */}
             <button
               onClick={() => setSelectedIds(new Set())}
-              className="px-3 py-1.5 text-sm text-[var(--muted)] hover:text-[var(--ink-2)] transition-colors"
+              className="px-3 py-1.5 text-sm text-[var(--muted-ink)] hover:text-[var(--ink-2)] transition-colors"
             >
               Limpiar
             </button>
@@ -257,10 +257,10 @@ export default function InventarioDashboardPage() {
                         className="rounded border-[var(--line-2)] accent-[var(--selva-500)]"
                       />
                     </td>
-                    <td className="p-3 font-mono text-xs text-[var(--muted)]">{a.asset_code}</td>
+                    <td className="p-3 font-mono text-xs text-[var(--muted-ink)]">{a.asset_code}</td>
                     <td className="p-3">
                       <p className="font-medium text-[var(--ink)]">{a.name}</p>
-                      <p className="text-xs text-[var(--muted)]">{a.holder?.name || '-'}</p>
+                      <p className="text-xs text-[var(--muted-ink)]">{a.holder?.name || '-'}</p>
                     </td>
                     <td className="p-3 text-[var(--ink-2)] capitalize">{a.category}</td>
                     <td className="p-3 font-mono text-xs text-[var(--ink-2)]">{a.serial}</td>

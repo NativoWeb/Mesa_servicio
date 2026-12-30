@@ -70,7 +70,7 @@
   --selva-900:#08261b; --selva-800:#0c3324; --selva-700:#0f3d2b; --selva-600:#16503a; --selva-500:#1f6a4c;
   --lima-500:#b8d432; --lima-400:#c9e25a; --lima-300:#dcef93; --lima-100:#f2f9d6; --lima-ink:#1d3a0a;
   --canvas:#f2f5f1; --surface:#ffffff; --surface-2:#f7f9f6; --surface-3:#eef2ec;
-  --ink:#14231b; --ink-2:#3a4a41; --muted:#66756c; --faint:#94a199;
+  --ink:#14231b; --ink-2:#3a4a41; --muted-ink:#66756c; --faint:#94a199;
   --line:#e1e7e0; --line-2:#cfd8ce;
   --crit:#cf3b35; --crit-bg:#fdeceb; --high:#e2742a; --high-bg:#fdf0e6; --med:#c99a0e; --med-bg:#fbf5dc;
   --low:#2f8f57; --low-bg:#e5f4ea; --info:#2d76b0; --info-bg:#e6f0f8; --violet:#6b55c4; --violet-bg:#efecfa;
@@ -141,7 +141,7 @@
 
 .dark {
   --canvas:#0b1310; --surface:#121c17; --surface-2:#16221c; --surface-3:#1c2a23;
-  --ink:#e8efe9; --ink-2:#c3cfc7; --muted:#93a39a; --faint:#6c7c73;
+  --ink:#e8efe9; --ink-2:#c3cfc7; --muted-ink:#93a39a; --faint:#6c7c73;
   --line:#22312a; --line-2:#2e4037;
   --crit-bg:#3a1716; --high-bg:#3a2414; --med-bg:#352d10; --low-bg:#13301f; --info-bg:#132a3b; --violet-bg:#231d3d;
   --lima-100:#25300c;
@@ -288,7 +288,7 @@
   font-variant-numeric: tabular-nums;
 }
 .kpi-label {
-  color: var(--muted);
+  color: var(--muted-ink);
   font-size: 13px;
   margin-top: 6px;
   font-weight: 550;
@@ -509,7 +509,7 @@ table.nw-table tbody tr:nth-child(even):hover {
   border-radius: 9px;
   font-weight: 650;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -535,7 +535,7 @@ table.nw-table tbody tr:nth-child(even):hover {
   padding: 12px 18px;
   border-top: 1px solid var(--line);
   font-size: 13px;
-  color: var(--muted);
+  color: var(--muted-ink);
 }
 .pager .pages { display: flex; gap: 4px; }
 .pager .pages button {
@@ -646,7 +646,7 @@ table.nw-table tbody tr:nth-child(even):hover {
   border: 0;
   background: none;
   font-weight: 650;
-  color: var(--muted);
+  color: var(--muted-ink);
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
@@ -689,7 +689,7 @@ table.nw-table tbody tr:nth-child(even):hover {
 .tl::before { content: ""; position: absolute; left: -23px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--selva-500); }
 .tl b { font-size: 13.5px; font-weight: 700; display: block; }
 .tl p { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
-.tl small { color: var(--muted); font-size: 12px; }
+.tl small { color: var(--muted-ink); font-size: 12px; }
 
 /* Banner */
 .banner { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; border: 1px solid; font-size: 13.5px; }
@@ -1005,7 +1005,7 @@ textarea[data-slot="input"] {
   padding: 0 14px !important;
   border-radius: 0 !important;
   font-weight: 650 !important;
-  color: var(--muted) !important;
+  color: var(--muted-ink) !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
@@ -1093,12 +1093,8 @@ table.nw-table {
 }
 
 /* Header: MAYUSCULAS + tracking para separarlo tipograficamente del cuerpo.
-   OJO con el color: NO se puede usar var(--muted) aqui. El token se declara
-   dos veces en :root — como hex en la paleta y despues como triplete HSL de
-   shadcn — y gana el triplete, que no es un <color> valido: la declaracion
-   se descarta y el texto hereda negro puro. Se deriva de --ink-2, que no
-   colisiona, mezclado con el fondo del propio header para quedar por debajo
-   del peso visual de los datos (y funciona igual en claro y en oscuro). */
+   El color se deriva de --ink-2 mezclado con el fondo del propio header, para
+   quedar por debajo del peso visual de los datos sin bajar de 4.5:1. */
 table.nw-table thead th {
   position: sticky;
   top: 0;
@@ -1154,7 +1150,7 @@ table.nw-table thead th.sticky { background: var(--surface-3); z-index: 3; }
   font-size: 11px !important;
   text-transform: uppercase !important;
   letter-spacing: .07em !important;
-  /* var(--muted) es una declaracion muerta aqui: ver nota en table.nw-table th */
+  /* Mismo color que table.nw-table th: ver nota alli */
   color: color-mix(in srgb, var(--ink-2) 85%, var(--surface-3)) !important;
   padding: 14px 16px !important;
   background: var(--surface-3) !important;

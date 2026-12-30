@@ -33,7 +33,7 @@ export default function AdminDashboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-[var(--ink)]">Panel de Administracion del Sistema</h1>
-        <p className="text-[var(--muted)] text-sm">Gestion centralizada de la Mesa de Servicio TI.</p>
+        <p className="text-[var(--muted-ink)] text-sm">Gestion centralizada de la Mesa de Servicio TI.</p>
       </div>
 
       {/* System KPIs */}
@@ -46,7 +46,7 @@ export default function AdminDashboardPage() {
           { label: 'Mantenimientos Mes', value: maintenances.pending_this_month, color: 'text-[var(--violet)]' },
         ].map((s) => (
           <div key={s.label} className="nw-card nw-card--raised card-pad hover:shadow-[var(--el-3)] transition-shadow">
-            <p className="text-xs text-[var(--muted)] uppercase tracking-wider">{s.label}</p>
+            <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">{s.label}</p>
             <p className={`text-2xl font-bold mt-1 ${s.color}`}>{s.value}</p>
           </div>
         ))}

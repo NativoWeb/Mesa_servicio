@@ -12,7 +12,7 @@ export function StatsCard({ label, value, icon, trend, trendUp, color = "text-[v
     <div className="bg-[var(--surface)] rounded-xl border p-4 hover:shadow-[var(--el-2)] transition-shadow">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-xs text-[var(--muted)] uppercase tracking-wider">{label}</p>
+          <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">{label}</p>
           <p className={`text-2xl font-bold mt-1 ${color}`}>{value}</p>
           {trend && (
             <p className={`text-xs mt-1 ${trendUp ? "text-[var(--selva-500)]" : "text-[var(--crit)]"}`}>

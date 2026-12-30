@@ -275,7 +275,7 @@ export default function LiderReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">Tecnico</th>
                     <th className="py-2 pr-4">Sede</th>
                     <th className="py-2 pr-4 text-right">Abiertos</th>
@@ -321,7 +321,7 @@ export default function LiderReportesPage() {
                 <div className="nw-table-wrap">
                 <table className="nw-table w-full text-sm">
                   <thead>
-                    <tr className="text-left text-[var(--muted)] border-b">
+                    <tr className="text-left text-[var(--muted-ink)] border-b">
                       <th className="py-2 pr-4">Prioridad</th>
                       <th className="py-2 pr-4 text-right">Total</th>
                       <th className="py-2 pr-4 text-right">Cumplidos</th>
@@ -361,7 +361,7 @@ export default function LiderReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">ID</th>
                     <th className="py-2 pr-4">Activo</th>
                     <th className="py-2 pr-4">Tipo</th>
@@ -374,11 +374,11 @@ export default function LiderReportesPage() {
                 <tbody>
                   {(Array.isArray(maintDetailed) ? maintDetailed : []).map((row) => (
                     <tr key={row.id} className="border-b last:border-b-0">
-                      <td className="py-2 pr-4 font-mono text-[var(--muted)]">#{row.id}</td>
+                      <td className="py-2 pr-4 font-mono text-[var(--muted-ink)]">#{row.id}</td>
                       <td className="py-2 pr-4 text-[var(--ink)]">{row.asset_name}</td>
                       <td className="py-2 pr-4">{MAINT_TYPE_LABELS[row.type] || row.type}</td>
                       <td className="py-2 pr-4">{MAINT_STATUS_LABELS[row.status] || row.status}</td>
-                      <td className="py-2 pr-4 text-[var(--muted)]">{row.scheduled_date ? new Date(row.scheduled_date).toLocaleDateString('es-CO') : '-'}</td>
+                      <td className="py-2 pr-4 text-[var(--muted-ink)]">{row.scheduled_date ? new Date(row.scheduled_date).toLocaleDateString('es-CO') : '-'}</td>
                       <td className="py-2 pr-4">{row.technician}</td>
                       <td className="py-2">{row.result || '-'}</td>
                     </tr>
@@ -402,7 +402,7 @@ export default function LiderReportesPage() {
               <div className="nw-table-wrap">
               <table className="nw-table w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[var(--muted)] border-b">
+                  <tr className="text-left text-[var(--muted-ink)] border-b">
                     <th className="py-2 pr-4">Usuario</th>
                     <th className="py-2 pr-4">Rol</th>
                     <th className="py-2 pr-4">Ultima actividad</th>
@@ -414,7 +414,7 @@ export default function LiderReportesPage() {
                     <tr key={i} className="border-b last:border-b-0">
                       <td className="py-2 pr-4 font-medium text-[var(--ink)]">{row.user}</td>
                       <td className="py-2 pr-4 text-[var(--ink-2)]">{ROLE_LABELS[row.role] || row.role}</td>
-                      <td className="py-2 pr-4 text-[var(--muted)]">{row.last_activity ? new Date(row.last_activity).toLocaleString('es-CO') : '-'}</td>
+                      <td className="py-2 pr-4 text-[var(--muted-ink)]">{row.last_activity ? new Date(row.last_activity).toLocaleString('es-CO') : '-'}</td>
                       <td className="py-2 text-right font-bold">{row.total_actions}</td>
                     </tr>
                   ))}

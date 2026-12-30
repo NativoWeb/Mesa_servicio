@@ -51,7 +51,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
-        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
+        <p className="text-sm text-[var(--muted-ink)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
         <Link href="/lider/tickets" className="nw-btn primary">Volver a tickets</Link>
       </div>
     );
@@ -64,7 +64,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
           {status === 404 ? 'Ticket no encontrado' : status === 403 ? 'Acceso denegado' : 'Error al cargar'}
         </h2>
-        <p className="text-sm text-[var(--muted)] mb-6">
+        <p className="text-sm text-[var(--muted-ink)] mb-6">
           {status === 404 ? `No existe un ticket con el ID #${numericId}.` : status === 403 ? 'No tienes permisos para ver este ticket.' : 'Ocurrio un error inesperado.'}
         </p>
         <Link href="/lider/tickets" className="nw-btn primary">Volver a tickets</Link>
@@ -127,7 +127,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Breadcrumb */}
-      <nav className="text-xs text-[var(--muted)] flex items-center gap-1">
+      <nav className="text-xs text-[var(--muted-ink)] flex items-center gap-1">
         <Link href="/lider" className="hover:text-[var(--ink-2)]">Panel</Link>
         <span className="text-[var(--faint)]">/</span>
         <Link href="/lider/tickets" className="hover:text-[var(--ink-2)]">Tickets</Link>
@@ -138,12 +138,12 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
       {/* Header */}
       <div>
         <div className="flex items-center gap-2 text-sm mb-1">
-          <span className="font-mono text-[var(--muted)] font-semibold">TICKET #{ticket.id}</span>
+          <span className="font-mono text-[var(--muted-ink)] font-semibold">TICKET #{ticket.id}</span>
           <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${sCfg?.color || ''}`}>{sCfg?.label || ticket.status}</span>
           <span className={`text-xs px-2.5 py-0.5 rounded-full font-medium ${pCfg?.color || ''}`}>{pCfg?.label || ticket.priority}</span>
         </div>
         <h1 className="text-xl font-bold text-[var(--ink)]">{ticket.title}</h1>
-        <div className="flex items-center gap-4 mt-2 text-sm text-[var(--muted)]">
+        <div className="flex items-center gap-4 mt-2 text-sm text-[var(--muted-ink)]">
           <span>Solicitante: <strong className="text-[var(--ink)]">{ticket.requester?.name || 'N/A'}</strong></span>
           <span>Creado: <strong className="text-[var(--ink)]">{format(new Date(ticket.created_at), 'dd/MM/yyyy HH:mm', { locale: es })}</strong></span>
         </div>
@@ -162,7 +162,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
           {ticket.status === 'closed' ? (
             <div className="nw-card p-5">
               <h3 className="font-semibold text-[var(--ink)] text-sm mb-3">Ticket Cerrado</h3>
-              <p className="text-sm text-[var(--muted)] mb-3">Este ticket fue cerrado. Puedes reabrirlo si es necesario.</p>
+              <p className="text-sm text-[var(--muted-ink)] mb-3">Este ticket fue cerrado. Puedes reabrirlo si es necesario.</p>
               <button
                 onClick={() => {
                   updateTicket.mutateAsync({ id: ticketId, status: 'open' })
@@ -227,7 +227,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
                 </button>
               </div>
               {ticket.assignee && (
-                <p className="text-xs text-[var(--muted)] mt-2">
+                <p className="text-xs text-[var(--muted-ink)] mt-2">
                   Actualmente asignado a: <strong>{ticket.assignee.name}</strong>
                 </p>
               )}
@@ -381,7 +381,7 @@ export default function LiderTicketDetailPage({ params }: { params: Promise<{ id
                   <button
                     type="button"
                     onClick={() => setShowLinkAsset(false)}
-                    className="text-xs text-[var(--muted)] hover:text-[var(--ink-2)] mt-2"
+                    className="text-xs text-[var(--muted-ink)] hover:text-[var(--ink-2)] mt-2"
                   >
                     Cancelar
                   </button>

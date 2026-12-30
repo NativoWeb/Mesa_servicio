@@ -109,7 +109,7 @@ export function AssetSearchInput({ value, onChange, label = 'Equipo relacionado'
                     <p className="text-sm font-medium text-[var(--ink)] truncate">
                       <span className="font-mono text-[var(--selva-500)]">[{asset.asset_code}]</span> {asset.name}
                     </p>
-                    <p className="text-xs text-[var(--muted)] truncate">
+                    <p className="text-xs text-[var(--muted-ink)] truncate">
                       {asset.category}
                       {asset.serial_number ? ` — Serial: ${asset.serial_number}` : ''}
                       {asset.campus ? ` — ${asset.campus}` : ''}

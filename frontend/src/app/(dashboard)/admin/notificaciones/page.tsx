@@ -36,7 +36,7 @@ export default function AdminNotificacionesPage() {
     <div>
       <div className="page-head">
         <div>
-          <p className="text-xs text-[var(--muted)] uppercase tracking-wider">Administración</p>
+          <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">Administración</p>
           <h1>Notificaciones</h1>
           <p>Toda la actividad del sistema</p>
         </div>
@@ -71,7 +71,7 @@ export default function AdminNotificacionesPage() {
                 </div>
                 <p className="text-sm font-semibold text-[var(--ink)] mt-1">{n.description}</p>
                 {n.causer && (
-                  <p className="text-xs text-[var(--muted)] mt-1">Por: {n.causer.name}</p>
+                  <p className="text-xs text-[var(--muted-ink)] mt-1">Por: {n.causer.name}</p>
                 )}
                 <p className="text-xs text-[var(--faint)] mt-2">
                   {formatDistanceToNow(new Date(n.created_at), { locale: es, addSuffix: true })}

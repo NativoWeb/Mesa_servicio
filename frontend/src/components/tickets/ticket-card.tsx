@@ -11,7 +11,7 @@ interface TicketCardProps {
 }
 
 const priorityColors = {
-  low: "bg-[var(--surface-3)] text-[var(--muted)]",
+  low: "bg-[var(--surface-3)] text-[var(--muted-ink)]",
   medium: "bg-[var(--med-bg)] text-[var(--med)]",
   high: "bg-[var(--high-bg)] text-[var(--high)]",
   critical: "bg-[var(--crit-bg)] text-[var(--crit)]",
@@ -36,11 +36,11 @@ export function TicketCard({ ticketNumber, title, category, priority, status, da
       <p className="text-xs text-[var(--faint)] uppercase tracking-wider">{category}</p>
       <h3 className="font-medium text-[var(--ink)] mt-1 text-sm leading-snug">{title}</h3>
       <div className="flex items-center justify-between mt-3 pt-3 border-t">
-        <span className="text-xs text-[var(--muted)]">{status}</span>
+        <span className="text-xs text-[var(--muted-ink)]">{status}</span>
         <span className="text-xs text-[var(--faint)]">{date}</span>
       </div>
       {assignee && (
-        <p className="text-xs text-[var(--muted)] mt-2 flex items-center gap-1"><User className="w-3 h-3 inline" /> {assignee}</p>
+        <p className="text-xs text-[var(--muted-ink)] mt-2 flex items-center gap-1"><User className="w-3 h-3 inline" /> {assignee}</p>
       )}
     </div>
   );

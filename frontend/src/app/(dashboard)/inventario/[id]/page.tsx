@@ -64,7 +64,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
-        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de activo valido.</p>
+        <p className="text-sm text-[var(--muted-ink)] mb-6">El identificador &quot;{id}&quot; no es un ID de activo valido.</p>
         <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
       </div>
     );
@@ -76,7 +76,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
       return (
         <div className="max-w-2xl mx-auto text-center py-20">
           <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Activo no encontrado</h2>
-          <p className="text-sm text-[var(--muted)] mb-6">No existe un activo con el ID #{numericId}.</p>
+          <p className="text-sm text-[var(--muted-ink)] mb-6">No existe un activo con el ID #{numericId}.</p>
           <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
         </div>
       );
@@ -85,7 +85,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
       return (
         <div className="max-w-2xl mx-auto text-center py-20">
           <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Acceso denegado</h2>
-          <p className="text-sm text-[var(--muted)] mb-6">No tienes permisos para ver este activo.</p>
+          <p className="text-sm text-[var(--muted-ink)] mb-6">No tienes permisos para ver este activo.</p>
           <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
         </div>
       );
@@ -93,7 +93,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">Error al cargar</h2>
-        <p className="text-sm text-[var(--muted)] mb-6">Ocurrio un error inesperado al cargar el activo.</p>
+        <p className="text-sm text-[var(--muted-ink)] mb-6">Ocurrio un error inesperado al cargar el activo.</p>
         <Link href="/inventario" className="nw-btn primary">Volver al inventario</Link>
       </div>
     );
@@ -166,7 +166,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
   return (
     <div>
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-[var(--muted)] mb-4">
+      <div className="flex items-center gap-2 text-sm text-[var(--muted-ink)] mb-4">
         <Link href="/inventario" className="hover:text-[var(--selva-500)] hover:underline">Inventario</Link>
         <span>/</span>
         <span className="text-[var(--ink)] font-medium">{asset.asset_code}</span>
@@ -181,7 +181,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
           <div>
             <h1 className="text-xl font-bold text-[var(--ink)]">{asset.name}</h1>
             <div className="flex items-center gap-2 mt-1">
-              <span className="font-mono text-xs text-[var(--muted)]">{asset.asset_code}</span>
+              <span className="font-mono text-xs text-[var(--muted-ink)]">{asset.asset_code}</span>
               <span className={`nw-badge ${sCfg?.color || ''}`}>{sCfg?.label || asset.status}</span>
             </div>
           </div>
@@ -204,63 +204,63 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
         <div className="nw-card card-pad mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-lg text-[var(--ink)]">Editar Activo</h2>
-            <button onClick={() => setEditing(false)} className="text-[var(--muted)] hover:text-[var(--ink)]">
+            <button onClick={() => setEditing(false)} className="text-[var(--muted-ink)] hover:text-[var(--ink)]">
               <X className="w-5 h-5" />
             </button>
           </div>
           <div className="form-grid">
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Nombre</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Nombre</label>
               <input className="nw-input" value={form.name} onChange={(e) => updateField('name', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Marca</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Marca</label>
               <input className="nw-input" value={form.brand} onChange={(e) => updateField('brand', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Modelo</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Modelo</label>
               <input className="nw-input" value={form.model} onChange={(e) => updateField('model', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Serial</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Serial</label>
               <input className="nw-input" value={form.serial} onChange={(e) => updateField('serial', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Categoria</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Categoria</label>
               <select className="nw-input" value={form.category} onChange={(e) => updateField('category', e.target.value)}>
                 {CATEGORY_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Estado</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Estado</label>
               <select className="nw-input" value={form.status} onChange={(e) => updateField('status', e.target.value)}>
                 {STATUS_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Sede</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Sede</label>
               <select className="nw-input" value={form.campus} onChange={(e) => updateField('campus', e.target.value)}>
                 <option value="">Seleccionar sede</option>
                 {CAMPUSES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Ubicacion</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Ubicacion</label>
               <input className="nw-input" value={form.location} onChange={(e) => updateField('location', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Cuentadante</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Cuentadante</label>
               <select className="nw-input" value={form.holder_id} onChange={(e) => updateField('holder_id', e.target.value)}>
                 <option value="">Sin asignar</option>
                 {holdersData?.data?.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
               </select>
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Fecha de compra</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Fecha de compra</label>
               <input type="date" className="nw-input" value={form.purchase_date} onChange={(e) => updateField('purchase_date', e.target.value)} />
             </div>
             <div className="field">
-              <label className="text-xs text-[var(--muted)] uppercase tracking-wide">Vencimiento garantia</label>
+              <label className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Vencimiento garantia</label>
               <input type="date" className="nw-input" value={form.warranty_expiry} onChange={(e) => updateField('warranty_expiry', e.target.value)} />
             </div>
           </div>
@@ -290,7 +290,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
                 { label: 'Garantía', value: asset.warranty_expiry ? format(parseLocalDate(asset.warranty_expiry), 'dd/MM/yyyy') : 'Sin garantía' },
               ].map(item => (
                 <div key={item.label}>
-                  <p className="text-xs text-[var(--muted)] uppercase tracking-wide">{item.label}</p>
+                  <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">{item.label}</p>
                   <p className="text-sm font-medium text-[var(--ink)] mt-1">{item.value}</p>
                 </div>
               ))}
@@ -327,7 +327,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
                         <div className="w-3 h-3 bg-[var(--surface)] rounded-full" />
                       </div>
                       <div className="pb-2">
-                        <p className="text-xs text-[var(--muted)] font-mono">{m.started_at ? format(new Date(m.started_at), 'dd/MM/yyyy') : format(new Date(m.created_at), 'dd/MM/yyyy')}</p>
+                        <p className="text-xs text-[var(--muted-ink)] font-mono">{m.started_at ? format(new Date(m.started_at), 'dd/MM/yyyy') : format(new Date(m.created_at), 'dd/MM/yyyy')}</p>
                         <p className="text-sm font-semibold text-[var(--ink)] mt-0.5">{MAINT_TYPE_LABELS[m.type] || m.type}</p>
                         <p className="text-sm text-[var(--ink-2)] mt-0.5">{m.description || m.observations || 'Sin descripción'}</p>
                         {m.technician && <p className="text-xs text-[var(--faint)] mt-1">Técnico: {m.technician.name}</p>}
@@ -346,7 +346,7 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
             <h2 className="font-semibold mb-4">Responsabilidad</h2>
             <div className="space-y-4">
               <div>
-                <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Cuentadante</p>
+                <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Cuentadante</p>
                 {asset.holder ? (
                   <div className="flex items-center gap-3 mt-2">
                     <div className="w-8 h-8 bg-[var(--low-bg)] rounded-full flex items-center justify-center text-sm font-bold text-[var(--selva-500)]">
@@ -360,13 +360,13 @@ export default function DetalleActivoPage({ params }: { params: Promise<{ id: st
               </div>
               {asset.next_maintenance && (
                 <div>
-                  <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Próximo Mantenimiento</p>
+                  <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Próximo Mantenimiento</p>
                   <p className="text-sm font-medium text-[var(--ink)] mt-1">{format(parseLocalDate(asset.next_maintenance), 'dd/MM/yyyy')}</p>
                 </div>
               )}
               {asset.warranty_expiry && (
                 <div>
-                  <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Garantía</p>
+                  <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Garantía</p>
                   <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${parseLocalDate(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
                     {parseLocalDate(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'}
                   </span>

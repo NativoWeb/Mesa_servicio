@@ -44,7 +44,7 @@ export default function ForgotPasswordPage() {
               <span className="text-xl font-bold text-[var(--ink)]">Mesa de Servicio TI</span>
             </div>
             <h1 className="text-2xl font-bold text-[var(--ink)]">Recuperar contrasena</h1>
-            <p className="text-[var(--muted)] text-sm mt-1">
+            <p className="text-[var(--muted-ink)] text-sm mt-1">
               Ingresa tu correo institucional y te enviaremos un enlace para restablecer tu contrasena.
             </p>
           </div>

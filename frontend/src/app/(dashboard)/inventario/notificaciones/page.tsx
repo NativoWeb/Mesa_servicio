@@ -31,7 +31,7 @@ export default function InventarioNotificacionesPage() {
     <div>
       <div className="page-head">
         <div>
-          <p className="text-xs text-[var(--muted)] uppercase tracking-wider">Inventario</p>
+          <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">Inventario</p>
           <h1>Notificaciones</h1>
           <p>Actividad de activos y mantenimientos</p>
         </div>
@@ -66,7 +66,7 @@ export default function InventarioNotificacionesPage() {
                 </div>
                 <p className="text-sm font-semibold text-[var(--ink)] mt-1">{n.description}</p>
                 {n.causer && (
-                  <p className="text-xs text-[var(--muted)] mt-1">Por: {n.causer.name}</p>
+                  <p className="text-xs text-[var(--muted-ink)] mt-1">Por: {n.causer.name}</p>
                 )}
                 <p className="text-xs text-[var(--faint)] mt-2">
                   {formatDistanceToNow(new Date(n.created_at), { locale: es, addSuffix: true })}

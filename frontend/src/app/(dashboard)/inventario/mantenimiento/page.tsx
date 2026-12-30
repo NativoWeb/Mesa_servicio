@@ -27,7 +27,7 @@ export default function MantenimientosPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Mantenimientos</h1>
-          <p className="text-[var(--muted)]">Historial y registro de mantenimientos</p>
+          <p className="text-[var(--muted-ink)]">Historial y registro de mantenimientos</p>
         </div>
         <Link href="/inventario/mantenimiento/nuevo" className="bg-[var(--lima-500)] hover:bg-[var(--lima-400)] text-[var(--lima-ink)] px-4 py-2 rounded-lg text-sm font-medium transition-colors">
           Registrar mantenimiento
@@ -39,12 +39,12 @@ export default function MantenimientosPage() {
         <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
-              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Activo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Tipo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Tecnico</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Fecha</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
+              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">ID</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Activo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Tipo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Tecnico</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Fecha</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
             </tr>
           </thead>
           <tbody>
@@ -59,7 +59,7 @@ export default function MantenimientosPage() {
                 const sLabel = m.status ? STATUS_LABELS[m.status] : null;
                 return (
                   <tr key={m.id} className="border-b transition-colors">
-                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">#{m.id}</td>
+                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted-ink)]">#{m.id}</td>
                     <td className="p-3 text-[var(--ink)] font-medium">{m.asset?.name || `Activo #${m.asset_id}`}</td>
                     <td className="p-3 text-[var(--ink-2)]">{TYPE_LABELS[m.type] || m.type}</td>
                     <td className="p-3 text-[var(--ink-2)]">{m.technician?.name || '-'}</td>
@@ -79,7 +79,7 @@ export default function MantenimientosPage() {
         </table>
         </div>
         {data && data.last_page > 1 && (
-          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted-ink)]">
             <span>Pagina {data.current_page} de {data.last_page}</span>
             <div className="flex gap-1">
               <button disabled={data.current_page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded border hover:bg-[var(--surface-2)] disabled:opacity-50">Anterior</button>

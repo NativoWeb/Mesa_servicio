@@ -144,7 +144,7 @@ function MensajeriaForm() {
                   ))}
                 </select>
                 {activeTemplates.some(t => t.variables && t.variables.length > 0) && (
-                  <p className="text-xs text-[var(--muted)] mt-1">Las variables entre llaves se pueden editar despues de aplicar la plantilla</p>
+                  <p className="text-xs text-[var(--muted-ink)] mt-1">Las variables entre llaves se pueden editar despues de aplicar la plantilla</p>
                 )}
               </div>
             )}
@@ -200,7 +200,7 @@ function MensajeriaForm() {
               <div key={m.id} className="flex items-center justify-between p-3 rounded-lg border">
                 <div>
                   <p className="text-sm font-medium text-[var(--ink)]">{m.subject}</p>
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="text-xs text-[var(--muted-ink)]">
                     {m.channel === 'email' ? 'Email' : m.channel === 'sms' ? 'SMS' : 'Email + SMS'}
                     {' · '}{m.sender?.name || 'N/A'}
                     {' · '}{formatDistanceToNow(new Date(m.created_at), { locale: es, addSuffix: true })}

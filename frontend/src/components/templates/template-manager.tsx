@@ -323,7 +323,7 @@ export default function TemplateManager() {
       ) : templates.length === 0 ? (
         <div className="nw-card p-12 text-center">
           <p className="text-[var(--faint)] text-lg mb-1">No hay plantillas</p>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-[var(--muted-ink)]">
             {search.trim()
               ? 'No se encontraron plantillas con ese criterio de busqueda.'
               : 'Crea tu primera plantilla con el boton de arriba.'}
@@ -363,7 +363,7 @@ export default function TemplateManager() {
                       </div>
                     );
                   })()}
-                  <p className="text-xs text-[var(--muted)] mt-2">
+                  <p className="text-xs text-[var(--muted-ink)] mt-2">
                     {tpl.creator?.name ? `Por ${tpl.creator.name} · ` : ''}
                     {formatDistanceToNow(new Date(tpl.created_at), { locale: es, addSuffix: true })}
                   </p>

@@ -166,7 +166,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
-        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
+        <p className="text-sm text-[var(--muted-ink)] mb-6">El identificador &quot;{id}&quot; no es un ID de ticket valido.</p>
         <Link href="/usuario/tickets" className="nw-btn primary">Volver a mis tickets</Link>
       </div>
     );
@@ -176,7 +176,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
     return (
       <div className="max-w-5xl mx-auto text-center py-20">
         <svg className="animate-spin h-8 w-8 mx-auto text-[var(--selva-500)] mb-3" viewBox="0 0 24 24" fill="none"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" /></svg>
-        <p className="text-sm text-[var(--muted)]">Cargando ticket...</p>
+        <p className="text-sm text-[var(--muted-ink)]">Cargando ticket...</p>
       </div>
     );
   }
@@ -189,7 +189,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
           {is404 ? 'Ticket no encontrado' : is403 ? 'Acceso denegado' : 'Error al cargar'}
         </h2>
-        <p className="text-sm text-[var(--muted)] mb-6">
+        <p className="text-sm text-[var(--muted-ink)] mb-6">
           {is404 ? `No existe un ticket con el ID #${numericId}.` : is403 ? 'No tienes permisos para ver este ticket.' : 'Ocurrio un error inesperado.'}
         </p>
         <Link href="/usuario/tickets" className="nw-btn primary">Volver a mis tickets</Link>
@@ -207,7 +207,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Breadcrumb */}
-      <nav className="text-xs text-[var(--muted)] flex items-center gap-1">
+      <nav className="text-xs text-[var(--muted-ink)] flex items-center gap-1">
         <Link href="/usuario" className="hover:text-[var(--ink-2)]">Inicio</Link>
         <span className="text-[var(--faint)]">&rsaquo;</span>
         <Link href="/usuario/tickets" className="hover:text-[var(--ink-2)]">Mis Tickets</Link>
@@ -218,12 +218,12 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
       {/* Header */}
       <div>
         <div className="flex items-center gap-2 text-sm mb-1">
-          <span className="font-mono text-[var(--muted)]">ID {displayId}</span>
+          <span className="font-mono text-[var(--muted-ink)]">ID {displayId}</span>
           <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${statusColorMap[ticket.status] || 'bg-[var(--surface-3)] text-[var(--ink-2)]'}`}>{statusLabelMap[ticket.status] || ticket.status}</span>
           <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${priorityColorMap[ticket.priority] || 'bg-[var(--surface-3)] text-[var(--ink-2)]'}`}>{priorityLabelMap[ticket.priority] || ticket.priority}</span>
         </div>
         <h1 className="text-xl font-bold text-[var(--ink)]">{ticket.title}</h1>
-        <div className="flex items-center gap-4 mt-2 text-sm text-[var(--muted)]">
+        <div className="flex items-center gap-4 mt-2 text-sm text-[var(--muted-ink)]">
           <span>Técnico asignado: <strong className="text-[var(--ink)]">{assigneeName}</strong></span>
           <span>Fecha de reporte: <strong className="text-[var(--ink)]">{dateStr}</strong></span>
         </div>
@@ -235,7 +235,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
           {/* Description */}
           <div className="nw-card card-pad">
             <h2 className="font-semibold text-[var(--ink)] flex items-center gap-2 mb-3">
-              <FileText className="w-4 h-4 text-[var(--muted)]" /> Tu Descripción
+              <FileText className="w-4 h-4 text-[var(--muted-ink)]" /> Tu Descripción
             </h2>
             <p className="text-sm text-[var(--ink-2)] whitespace-pre-line leading-relaxed">{ticket.description}</p>
           </div>
@@ -255,7 +255,7 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
                     </div>
                     <div className="pb-4">
                       <p className="text-sm font-medium text-[var(--ink)]">{e.type}</p>
-                      <p className="text-xs text-[var(--muted)]">{e.description}</p>
+                      <p className="text-xs text-[var(--muted-ink)]">{e.description}</p>
                       <p className="text-[11px] text-[var(--faint)] mt-0.5">{new Date(e.created_at).toLocaleString('es-CO')}</p>
                     </div>
                   </div>
@@ -341,10 +341,10 @@ export default function UsuarioTicketDetailPage({ params }: { params: Promise<{ 
                   <span className="font-mono text-[var(--selva-500)]">[{ticket.asset.asset_code}]</span> {ticket.asset.name}
                 </p>
                 {(ticket.asset.serial_number || ticket.asset.serial) && (
-                  <p className="text-xs text-[var(--muted)]">Serial: {ticket.asset.serial_number || ticket.asset.serial}</p>
+                  <p className="text-xs text-[var(--muted-ink)]">Serial: {ticket.asset.serial_number || ticket.asset.serial}</p>
                 )}
                 {ticket.asset.campus && (
-                  <p className="text-xs text-[var(--muted)]">Sede: {ticket.asset.campus}</p>
+                  <p className="text-xs text-[var(--muted-ink)]">Sede: {ticket.asset.campus}</p>
                 )}
                 <p className="text-xs text-[var(--faint)] capitalize">{ticket.asset.category}</p>
               </div>

@@ -28,7 +28,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
     return (
       <div className="max-w-2xl mx-auto text-center py-20">
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">ID no valido</h2>
-        <p className="text-sm text-[var(--muted)] mb-6">El identificador &quot;{id}&quot; no es un ID de equipo valido.</p>
+        <p className="text-sm text-[var(--muted-ink)] mb-6">El identificador &quot;{id}&quot; no es un ID de equipo valido.</p>
         <Link href="/cuentadante" className="nw-btn primary">Volver a mis equipos</Link>
       </div>
     );
@@ -41,7 +41,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
         <h2 className="text-xl font-bold text-[var(--ink)] mb-2">
           {status === 404 ? 'Equipo no encontrado' : status === 403 ? 'Acceso denegado' : 'Error al cargar'}
         </h2>
-        <p className="text-sm text-[var(--muted)] mb-6">
+        <p className="text-sm text-[var(--muted-ink)] mb-6">
           {status === 404 ? `No existe un equipo con el ID #${numericId}.` : status === 403 ? 'No tienes permisos para ver este equipo.' : 'Ocurrio un error inesperado.'}
         </p>
         <Link href="/cuentadante" className="nw-btn primary">Volver a mis equipos</Link>
@@ -68,7 +68,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
   return (
     <div>
       {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-sm text-[var(--muted)] mb-4">
+      <div className="flex items-center gap-2 text-sm text-[var(--muted-ink)] mb-4">
         <Link href="/cuentadante" className="hover:text-[var(--selva-500)] hover:underline">Dashboard</Link>
         <span>/</span>
         <span className="text-[var(--ink)] font-medium">Hoja de Vida - {asset.name}</span>
@@ -94,7 +94,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
           <div>
             <h1 className="text-xl font-bold text-[var(--ink)]">{asset.name}</h1>
             <div className="flex items-center gap-2 mt-1">
-              <span className="font-mono text-xs text-[var(--muted)]">{asset.asset_code}</span>
+              <span className="font-mono text-xs text-[var(--muted-ink)]">{asset.asset_code}</span>
               <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${sCfg?.color || ''}`}>{sCfg?.label || asset.status}</span>
             </div>
           </div>
@@ -117,7 +117,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
                 { label: 'Ubicación', value: `${asset.campus}${asset.location ? ', ' + asset.location : ''}` },
               ].map((item) => (
                 <div key={item.label}>
-                  <p className="text-xs text-[var(--muted)] uppercase tracking-wide">{item.label}</p>
+                  <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">{item.label}</p>
                   <p className="text-sm font-medium text-[var(--ink)] mt-1">{item.value}</p>
                 </div>
               ))}
@@ -146,7 +146,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
             <h2 className="font-semibold mb-4">Estado & Responsabilidad</h2>
             <div className="space-y-4">
               <div>
-                <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Cuentadante actual</p>
+                <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Cuentadante actual</p>
                 {asset.holder ? (
                   <div className="flex items-center gap-3 mt-2">
                     <div className="w-8 h-8 bg-[var(--low-bg)] rounded-full flex items-center justify-center text-sm font-bold text-[var(--selva-500)]">
@@ -160,7 +160,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
               </div>
               {asset.warranty_expiry && (
                 <div>
-                  <p className="text-xs text-[var(--muted)] uppercase tracking-wide">Garantía</p>
+                  <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wide">Garantía</p>
                   <span className={`inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${parseLocalDate(asset.warranty_expiry) > new Date() ? 'bg-[var(--low-bg)] text-[var(--selva-500)]' : 'bg-[var(--crit-bg)] text-[var(--crit)]'}`}>
                     {parseLocalDate(asset.warranty_expiry) > new Date() ? 'Vigente' : 'Vencida'} - {format(parseLocalDate(asset.warranty_expiry), 'dd/MM/yyyy')}
                   </span>
@@ -186,7 +186,7 @@ export default function HojaDeVidaEquipoPage({ params }: { params: Promise<{ id:
                     <div className="w-3 h-3 bg-[var(--surface)] rounded-full" />
                   </div>
                   <div className="pb-2">
-                    <p className="text-xs text-[var(--muted)] font-mono">
+                    <p className="text-xs text-[var(--muted-ink)] font-mono">
                       {m.started_at ? format(new Date(m.started_at), 'dd/MM/yyyy') : format(new Date(m.created_at), 'dd/MM/yyyy')}
                     </p>
                     <p className="text-sm font-semibold text-[var(--ink)] mt-0.5">{MAINT_TYPE_LABELS[m.type] || m.type}</p>

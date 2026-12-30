@@ -18,19 +18,19 @@ export default function TecnicoEquiposPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-[var(--ink)]">Equipos vinculados a mis tickets</h1>
-      <p className="text-[var(--muted)] mb-6">Activos del inventario asociados a tus tickets asignados.</p>
+      <p className="text-[var(--muted-ink)] mb-6">Activos del inventario asociados a tus tickets asignados.</p>
 
       <div className="bg-[var(--surface)] rounded-xl border border-[var(--line)] overflow-hidden">
         <div className="nw-table-wrap">
         <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--line)] bg-[var(--surface-2)]">
-              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">Codigo Activo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Nombre</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Ticket</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Categoria</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Sede</th>
-              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted)] text-xs uppercase">Estado Ticket</th>
+              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Codigo Activo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Nombre</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Ticket</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Categoria</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Sede</th>
+              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado Ticket</th>
             </tr>
           </thead>
           <tbody>
@@ -58,7 +58,7 @@ export default function TecnicoEquiposPage() {
                     <td className="p-3 text-[var(--ink)] font-medium max-w-[200px] truncate">{asset.name}</td>
                     <td className="p-3">
                       <Link href={`/tecnico/tickets/${t.id}`} className="font-mono text-[var(--selva-500)] hover:underline">#{t.id}</Link>
-                      <p className="text-xs text-[var(--muted)] truncate max-w-[180px]">{t.title}</p>
+                      <p className="text-xs text-[var(--muted-ink)] truncate max-w-[180px]">{t.title}</p>
                     </td>
                     <td className="p-3 text-[var(--ink-2)] capitalize">{asset.category}</td>
                     <td className="p-3 text-[var(--ink-2)]">{asset.campus || t.campus || '-'}</td>

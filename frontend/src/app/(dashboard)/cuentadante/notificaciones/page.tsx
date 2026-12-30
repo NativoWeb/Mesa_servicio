@@ -34,7 +34,7 @@ export default function CuentadanteNotificacionesPage() {
     <div>
       <div className="page-head">
         <div>
-          <p className="text-xs text-[var(--muted)] uppercase tracking-wider">Centro de Alertas</p>
+          <p className="text-xs text-[var(--muted-ink)] uppercase tracking-wider">Centro de Alertas</p>
           <h1>Notificaciones</h1>
           <p>Alertas sobre tus equipos asignados</p>
         </div>
@@ -72,7 +72,7 @@ export default function CuentadanteNotificacionesPage() {
                 </div>
                 <p className="text-sm font-semibold text-[var(--ink)] mt-1">{n.description}</p>
                 {n.causer && (
-                  <p className="text-xs text-[var(--muted)] mt-1">Realizado por: {n.causer.name}</p>
+                  <p className="text-xs text-[var(--muted-ink)] mt-1">Realizado por: {n.causer.name}</p>
                 )}
                 <p className="text-xs text-[var(--faint)] mt-2">
                   {formatDistanceToNow(new Date(n.created_at), { locale: es, addSuffix: true })}

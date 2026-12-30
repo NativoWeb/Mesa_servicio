@@ -98,7 +98,7 @@ export default function AdminTenantsPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Tenants (Instituciones)</h1>
-          <p className="text-[var(--muted)]">Gestion de instituciones registradas en el sistema multitenant</p>
+          <p className="text-[var(--muted-ink)]">Gestion de instituciones registradas en el sistema multitenant</p>
         </div>
         <button
           onClick={() => setShowCreate(!showCreate)}
@@ -206,7 +206,7 @@ export default function AdminTenantsPage() {
                       {PLAN_LABELS[tenant.data?.plan || 'basic'] || tenant.data?.plan || 'Basico'}
                     </span>
                   </td>
-                  <td className="p-3 text-[var(--muted)] text-xs">{formatDate(tenant.created_at)}</td>
+                  <td className="p-3 text-[var(--muted-ink)] text-xs">{formatDate(tenant.created_at)}</td>
                   <td className="p-3 pr-6">
                     <button
                       onClick={() => handleDelete(tenant.id, tenant.data?.name || tenant.id)}

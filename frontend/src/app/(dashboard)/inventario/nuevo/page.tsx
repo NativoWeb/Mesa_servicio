@@ -19,7 +19,7 @@ function Section({ num, title, desc, children, isOpen, onToggle }: {
         <span className="w-7 h-7 bg-[var(--lima-500)] text-[var(--lima-ink)] rounded-full flex items-center justify-center text-xs font-bold shrink-0">{num}</span>
         <div className="flex-1">
           <h2 className="font-semibold text-[var(--ink)] text-sm">{title}</h2>
-          <p className="text-xs text-[var(--muted)]">{desc}</p>
+          <p className="text-xs text-[var(--muted-ink)]">{desc}</p>
         </div>
         <span className={`text-[var(--faint)] transition-transform ${isOpen ? 'rotate-180' : ''}`}>&#x25BE;</span>
       </button>
@@ -96,7 +96,7 @@ export default function NuevoEquipoPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
-        <nav className="text-xs text-[var(--muted)] flex items-center gap-1 mb-1">
+        <nav className="text-xs text-[var(--muted-ink)] flex items-center gap-1 mb-1">
           <Link href="/inventario" className="hover:text-[var(--ink-2)]">Inventario</Link>
           <span className="text-[var(--faint)]">&rsaquo;</span>
           <span className="text-[var(--ink-2)] font-medium">Registrar nuevo equipo</span>

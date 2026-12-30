@@ -33,7 +33,7 @@ export default function NotificacionesPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-[var(--ink)]">Notificaciones</h1>
-      <p className="text-[var(--muted)] mb-6">Actualizaciones sobre tus solicitudes de soporte</p>
+      <p className="text-[var(--muted-ink)] mb-6">Actualizaciones sobre tus solicitudes de soporte</p>
 
       <div className="space-y-3">
         {isLoading ? (
@@ -67,7 +67,7 @@ export default function NotificacionesPage() {
                 </div>
                 <p className="text-sm font-medium text-[var(--ink)] mt-1">{n.description}</p>
                 {n.causer && (
-                  <p className="text-xs text-[var(--muted)] mt-1">Por: {n.causer.name}</p>
+                  <p className="text-xs text-[var(--muted-ink)] mt-1">Por: {n.causer.name}</p>
                 )}
                 <p className="text-xs text-[var(--faint)] mt-1">
                   {formatDistanceToNow(new Date(n.created_at), { locale: es, addSuffix: true })}
@@ -80,7 +80,7 @@ export default function NotificacionesPage() {
 
       {/* Paginacion */}
       {data && data.last_page > 1 && (
-        <div className="mt-4 flex items-center justify-between text-xs text-[var(--muted)]">
+        <div className="mt-4 flex items-center justify-between text-xs text-[var(--muted-ink)]">
           <span>Pagina {data.current_page} de {data.last_page} ({data.total} notificaciones)</span>
           <div className="flex gap-1">
             <button

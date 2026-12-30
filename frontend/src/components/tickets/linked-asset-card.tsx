@@ -23,10 +23,10 @@ export function LinkedAssetCard({ asset, linkTo }: LinkedAssetCardProps) {
           </p>
         </div>
         {(asset.serial_number || asset.serial) && (
-          <p className="text-xs text-[var(--muted)]">Serial: {asset.serial_number || asset.serial}</p>
+          <p className="text-xs text-[var(--muted-ink)]">Serial: {asset.serial_number || asset.serial}</p>
         )}
         {asset.campus && (
-          <p className="text-xs text-[var(--muted)]">Sede: {asset.campus}</p>
+          <p className="text-xs text-[var(--muted-ink)]">Sede: {asset.campus}</p>
         )}
         <p className="text-xs text-[var(--faint)] capitalize">{asset.category}</p>
       </div>

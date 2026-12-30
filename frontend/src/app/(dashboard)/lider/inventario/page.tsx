@@ -50,7 +50,7 @@ function MaintenanceView() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Mantenimientos</h1>
-          <p className="text-[var(--muted)]">Historial y seguimiento de mantenimientos de activos</p>
+          <p className="text-[var(--muted-ink)]">Historial y seguimiento de mantenimientos de activos</p>
         </div>
       </div>
 
@@ -59,12 +59,12 @@ function MaintenanceView() {
         <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
-              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">ID</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Activo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Tipo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Fecha inicio</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
-              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted)] text-xs uppercase">Tecnico</th>
+              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">ID</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Activo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Tipo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Fecha inicio</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
+              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Tecnico</th>
             </tr>
           </thead>
           <tbody>
@@ -84,10 +84,10 @@ function MaintenanceView() {
                 const mStatus = MAINTENANCE_STATUS_CONFIG[m.status || ''];
                 return (
                   <tr key={m.id} className="border-b transition-colors">
-                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">#{m.id}</td>
+                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted-ink)]">#{m.id}</td>
                     <td className="p-3">
                       <p className="font-medium text-[var(--ink)]">{m.asset?.name || `Activo #${m.asset_id}`}</p>
-                      {m.asset?.asset_code && <p className="text-xs text-[var(--muted)]">{m.asset.asset_code}</p>}
+                      {m.asset?.asset_code && <p className="text-xs text-[var(--muted-ink)]">{m.asset.asset_code}</p>}
                     </td>
                     <td className="p-3 text-[var(--ink-2)]">{MAINTENANCE_TYPE_LABELS[m.type] || m.type}</td>
                     <td className="p-3 text-[var(--ink-2)] text-xs">
@@ -109,7 +109,7 @@ function MaintenanceView() {
         </table>
         </div>
         {data && data.last_page > 1 && (
-          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted-ink)]">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} registros)</span>
             <div className="flex gap-1">
               <button disabled={data.current_page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded border hover:bg-[var(--surface-2)] disabled:opacity-50">Anterior</button>
@@ -142,7 +142,7 @@ function AssetsView() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Inventario de Activos TI</h1>
-          <p className="text-[var(--muted)]">Consulta y gestiona los activos tecnologicos de todas las sedes</p>
+          <p className="text-[var(--muted-ink)]">Consulta y gestiona los activos tecnologicos de todas las sedes</p>
         </div>
       </div>
 
@@ -154,7 +154,7 @@ function AssetsView() {
           { label: 'Dados de Baja', value: dashboard?.assets.decommissioned ?? '-', color: 'text-[var(--ink-2)]' },
         ].map(s => (
           <div key={s.label} className="bg-[var(--surface)] rounded-xl border p-4">
-            <p className="text-xs text-[var(--muted)] uppercase">{s.label}</p>
+            <p className="text-xs text-[var(--muted-ink)] uppercase">{s.label}</p>
             <p className={`text-2xl font-bold mt-1 ${s.color}`}>{s.value}</p>
           </div>
         ))}
@@ -177,12 +177,12 @@ function AssetsView() {
         <table className="nw-table w-full text-sm">
           <thead>
             <tr className="border-b bg-[var(--surface-2)]">
-              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted)] text-xs uppercase">Codigo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Equipo</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Serial</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Sede</th>
-              <th className="text-left p-3 font-semibold text-[var(--muted)] text-xs uppercase">Estado</th>
-              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted)] text-xs uppercase">Acciones</th>
+              <th className="text-left p-3 pl-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Codigo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Equipo</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Serial</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Sede</th>
+              <th className="text-left p-3 font-semibold text-[var(--muted-ink)] text-xs uppercase">Estado</th>
+              <th className="text-left p-3 pr-6 font-semibold text-[var(--muted-ink)] text-xs uppercase">Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -197,10 +197,10 @@ function AssetsView() {
                 const sCfg = ASSET_STATUS_CONFIG[a.status as keyof typeof ASSET_STATUS_CONFIG];
                 return (
                   <tr key={a.id} className="border-b transition-colors">
-                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted)]">{a.asset_code}</td>
+                    <td className="p-3 pl-6 font-mono text-xs text-[var(--muted-ink)]">{a.asset_code}</td>
                     <td className="p-3">
                       <p className="font-medium text-[var(--ink)]">{a.name}</p>
-                      <p className="text-xs text-[var(--muted)]">{a.brand} {a.model}</p>
+                      <p className="text-xs text-[var(--muted-ink)]">{a.brand} {a.model}</p>
                     </td>
                     <td className="p-3 font-mono text-xs text-[var(--ink-2)]">{a.serial}</td>
                     <td className="p-3 text-[var(--ink-2)]">{a.campus}</td>
@@ -218,7 +218,7 @@ function AssetsView() {
         </table>
         </div>
         {data && data.last_page > 1 && (
-          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="p-3 border-t flex items-center justify-between text-xs text-[var(--muted-ink)]">
             <span>Pagina {data.current_page} de {data.last_page} ({data.total} activos)</span>
             <div className="flex gap-1">
               <button disabled={data.current_page <= 1} onClick={() => setPage(p => p - 1)} className="px-3 py-1 rounded border hover:bg-[var(--surface-2)] disabled:opacity-50">Anterior</button>

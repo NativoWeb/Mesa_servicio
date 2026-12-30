@@ -116,10 +116,10 @@ export default function AdminSlaPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-[var(--ink)]">Configuracion de Tiempos SLA</h1>
-            <p className="text-[var(--muted)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
+            <p className="text-[var(--muted-ink)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
           </div>
         </div>
-        <div className="bg-[var(--surface)] rounded-xl border p-8 text-center text-[var(--muted)]">Cargando configuracion SLA...</div>
+        <div className="bg-[var(--surface)] rounded-xl border p-8 text-center text-[var(--muted-ink)]">Cargando configuracion SLA...</div>
       </div>
     );
   }
@@ -130,7 +130,7 @@ export default function AdminSlaPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-[var(--ink)]">Configuracion de Tiempos SLA</h1>
-            <p className="text-[var(--muted)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
+            <p className="text-[var(--muted-ink)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
           </div>
         </div>
         <div className="bg-[var(--surface)] rounded-xl border p-8 text-center text-[var(--crit)]">Error al cargar la configuracion SLA.</div>
@@ -143,7 +143,7 @@ export default function AdminSlaPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[var(--ink)]">Configuracion de Tiempos SLA</h1>
-          <p className="text-[var(--muted)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
+          <p className="text-[var(--muted-ink)] text-sm">Define los tiempos de respuesta y resolucion por prioridad</p>
         </div>
         <button
           onClick={handleToggleEdit}

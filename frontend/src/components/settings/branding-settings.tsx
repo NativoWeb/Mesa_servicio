@@ -207,7 +207,7 @@ export default function BrandingSettings() {
               className="nw-input"
               maxLength={10}
             />
-            <p className="text-xs text-[var(--muted)] mt-1">
+            <p className="text-xs text-[var(--muted-ink)] mt-1">
               Se muestra en el sidebar y como iniciales del logo
             </p>
           </div>
@@ -320,7 +320,7 @@ function ColorPicker({
         style={{ appearance: 'none', WebkitAppearance: 'none' }}
       />
       <div className="flex-1 min-w-0">
-        <p className="text-xs text-[var(--muted)] mb-0.5 truncate">{label}</p>
+        <p className="text-xs text-[var(--muted-ink)] mb-0.5 truncate">{label}</p>
         <input
           type="text"
           value={value}
@@ -405,7 +405,7 @@ function FileUploadZone({
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="flex flex-col items-center gap-2 w-full py-4 text-[var(--muted)]"
+            className="flex flex-col items-center gap-2 w-full py-4 text-[var(--muted-ink)]"
           >
             <Upload className="w-6 h-6" />
             <span className="text-sm">Arrastra o haz clic para subir</span>
